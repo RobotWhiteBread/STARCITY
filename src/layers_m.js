@@ -3,8 +3,13 @@ const SG={at:0,key:''};
 function sgUsed(){try{return JSON.parse(localStorage.getItem('sc_use')||'{}')||{}}catch(e){return {}}}
 function sgUse(k){try{const j=sgUsed();j[k]=(j[k]||0)+1;j._t=Date.now();localStorage.setItem('sc_use',JSON.stringify(j))}catch(e){}}
 const layOn=(id,q)=>{dlSet(id,true,q)};
-// a layer entry in a topic: tapping it again takes the layer off, so a topic's layers can be stacked and unstacked from the row
-const LY=(id,label)=>[label,()=>{const L=DL.get(id);dlSet(id,!(L&&L.on))},id];
+// a layer entry in a topic shows that layer on its own: the other data layers go off, so the view says one thing at a time.
+// Tapping it again takes it off. 'Bring back' in the list of what is on restores the ones it cleared, and 'Layers on this map'
+// (Menu, then Data) adds layers together without clearing anything. Road closures stay, because they are about getting around safely.
+const LYKEEP=new Set(['closures']),FOC={prev:null};
+function dlFocus(id){const L=DL.get(id);if(L&&L.on){dlSet(id,false);return}const off=dlOn.filter(o=>o.id!==id&&!LYKEEP.has(o.id)).map(o=>o.id);for(const o of off)dlSet(o,false);dlSet(id,true);
+  FOC.prev=off.length?{id,off}:null;if(off.length)hintShow('Showing '+(L?L.def.t:'this layer')+' on its own. '+off.length+' other layer'+(off.length===1?' was':'s were')+' switched off: tap Bring back in the list of what is on to show them together.',7000)}
+const LY=(id,label)=>[label,()=>dlFocus(id),id];
 // what each reason for coming opens: a short card of one-tap actions
 const INTENT=[
  ['home','My home and block','Search your address or tap your house. Its card leads with the assessed value and an estimate of this year\'s property tax. From there: who represents that spot, the trees the city looks after on your street, and the nearest bus.',
@@ -16,7 +21,7 @@ const INTENT=[
  ['hall','City Hall and votes','Who represents any spot, how the council works, what is on its way to a vote, and how every precinct has voted since 2012.',
   [['How the council works',()=>councilOpen(0)],['What is on its way to a vote',()=>councilOpen(4)],['Speak at a meeting',()=>councilOpen(3)],['Who votes in city elections',()=>turnoutOpen()],['NU Board of Regents',()=>regentsCard()],['The university: outcomes and cost',()=>unlOpen(0)],['Follow the money',()=>moneyCard()],['Every district at one spot',()=>civArm()],['How Lincoln voted',()=>setVotes(true)],LY('polls','Polling places')]],
  ['money','Values and taxes','Every property\'s assessed value as a bar, a tax estimate for every tax district at the 2025 levy, recent sales, and the statistics for whatever part of the city is in view. Tax figures are estimates from value and levy, not bills.',
-  [['Property finder: filter every building',()=>finderOpen()],['Value over time: 20 years in a graph',()=>valOpen(0)],['Compare areas side by side',()=>cpaOpen()],['Real estate map: tap to switch and explore',()=>reMap(0)],LY('pv','Every property as a value bar'),['Taxes by district',()=>openSheet(TAXS,0)],['The numbers for this view',()=>openSheet(NUMS,0)],['Compare everything here',()=>openSheet(CMPS,0)],['New sales and where',()=>openSheet(SALESS,0)],['Rents',()=>rentCard()],LY('redlines','1930s redlining lines'),['Switch real estate on',()=>setRE(true)]]],
+  [['Property finder: filter every building',()=>finderOpen()],['Value over time: 20 years in a graph',()=>valOpen(0)],['Compare areas side by side',()=>cpaOpen()],['Real estate map: tap to switch and explore',()=>reMap(0)],LY('pv','Every property as a value bar'),['Taxes by district',()=>openSheet(TAXS,0)],['The numbers for this view',()=>openSheet(NUMS,0)],['Compare everything here',()=>openSheet(CMPS,0)],['Home sales: trends, neighborhoods, market',()=>openSheet(SALESS,0)],['Rents',()=>rentCard()],LY('redlines','1930s redlining lines'),['Switch real estate on',()=>setRE(true)]]],
  ['nature','Birds, trees and sky','Which birds are here this month and which are passing through, every tree on the city\'s list, floodplain and salt marsh, and tonight\'s sky over Lincoln with the planets and satellites that are up.',
   [['Birds here this month',()=>openSheet(BIRDSS,0)],LY('trees','City trees'),['Tonight\'s sky',()=>scopeStart()],LY('flood100','Floodplain'),LY('saline','Saline wetlands'),LY('prairie','Native grasslands')]],
  ['story','History and culture','The first peoples of this place and the names they left on its streets, the Capitol and what is carved on it, Nebraska volleyball\'s home, public art, and what it is like to play in Lincoln.',
