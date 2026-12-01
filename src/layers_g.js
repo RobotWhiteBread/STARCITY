@@ -1,8 +1,8 @@
 
 // =====================================================================================================
 // Links on every building, the volleyball storm, and the life of the city that is just for fun:
-// lake monsters, fish, Sasquatch, cattle, a combine and an ice cream cone on East Campus, falcons and
-// hawks at the Capitol. Also the Capitol's thunderbird band, a note on whose homelands these are, and
+// lake monsters, fish, Sasquatch, cattle, a combine and an ice cream cone on East Campus, peregrine falcons
+// at the Capitol. Also the Capitol's thunderbird band, a note on whose homelands these are, and
 // the airport. Everything invented is labeled as invented on its card.
 // =====================================================================================================
 const polyArea=r=>{let a=0;for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length];a+=p[0]*q[1]-q[0]*p[1]}return Math.abs(a)/2};
@@ -175,7 +175,7 @@ function stepFarm(dt,now,sc){if(!CR.cows)return;CR.cows.forEach((c,i)=>{const dx
   const Pth=CR.path;if(!Pth||!CR.comb)return;const a=Pth.pts[Pth.i],b=Pth.pts[Pth.i+1];if(!b){Pth.i=0;Pth.f=0;CR.stub.count=0;return}
   const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;Pth.f+=5.5*dt/L;if(Pth.f>=1){Pth.f=0;Pth.i++;if(L<12&&CR.stub.count<CR.stub.instanceMatrix.count){lP.set(a[0],hAt(a[0],a[1])+.75,a[1]);lQ.setFromAxisAngle(lUp,Math.atan2(b[0]-a[0],b[1]-a[1])+Math.PI/2);lS.setScalar(1);lM.compose(lP,lQ,lS);CR.stub.setMatrixAt(CR.stub.count++,lM);CR.stub.instanceMatrix.needsUpdate=true}return}
   const x=a[0]+(b[0]-a[0])*Pth.f,z=a[1]+(b[1]-a[1])*Pth.f;CR.comb.position.set(x,hAt(x,z)+.4,z);if(L<12)CR.comb.rotation.y=Math.atan2(-(b[0]-a[0]),-(b[1]-a[1]));CR.comb.scale.setScalar(sc(x,z,320,5))}
-// ---- the Capitol: the thunderbird band under the dome, the falcon nest box on the tower, falcons and hawks in the air
+// ---- the Capitol: the thunderbird band under the dome, the falcon nest box on the tower, the falcons in the air
 function thunderTex(){const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');x.fillStyle='#cdbf9c';x.fillRect(0,0,256,96);x.fillStyle='#8a6b3d';x.fillRect(0,0,256,7);x.fillRect(0,89,256,7);
   const t=(pts,col)=>{x.fillStyle=col;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill()};
   t([[128,22],[150,44],[128,82],[106,44]],'#1f5f8b');for(const s of [-1,1]){t([[128+s*14,34],[128+s*112,24],[128+s*112,36],[128+s*88,36],[128+s*88,48],[128+s*64,48],[128+s*64,60],[128+s*40,60],[128+s*40,70],[128+s*18,56]],'#b23a2e');t([[128+s*20,38],[128+s*104,30],[128+s*104,33],[128+s*22,44]],'#d9a520')}
@@ -186,15 +186,14 @@ function capitolExtras(mat){const g=LM.capG;if(!g)return;const tb=new THREE.Mesh
   labels.push({t:'Thunderbird mosaics',sub:'eight, circling the drum under the dome',x:LM.capTop.x,y:g.position.y+112,z:LM.capTop.z,k:3,pri:645,near:0,far:620});
   g.userData.info[1]+=' Under the dome, eight thunderbird mosaics circle the drum, and a peregrine falcon nest box sits outside the 18th floor.';g.userData.act={label:'Thunderbirds, falcons, homelands',fn:capitolMore};
   const bird=(c,c2)=>boxes([[.34,.3,1.3,0,0,0,c],[1.7,.07,.72,-1,0,.02,c],[1.7,.07,.72,1,0,.02,c],[.5,.06,.55,0,0,.85,c2],[.26,.26,.3,0,.04,-.74,c2]]);
-  CR.capB=[new THREE.InstancedMesh(bird(0x4a5560,0x2e353c),mat,2),new THREE.InstancedMesh(bird(0x7a5230,0xb5552b),mat,2)];
+  CR.capB=[new THREE.InstancedMesh(bird(0x4a5560,0x2e353c),mat,2)];
   CR.capB[0].userData.info=['Peregrine falcons','Real falcons live on this tower. A nest box went up outside the 18th floor in 1991 and a pair first raised chicks in 2005. Nebraska Game and Parks runs a nest camera in spring. The two circling here are an animation, drawn bigger than life so you can find them.'];
-  CR.capB[1].userData.info=['Red-tailed hawks','Two hawks ride the air above the Capitol grounds. An animation for fun, drawn bigger than life.'];
-  for(const m of CR.capB){m.frustumCulled=false;scene.add(m);pickables.push(m)}CR.capL=[{t:'Peregrine falcons',x:0,y:0,z:0,k:3,pri:360,near:0,far:1500},{t:'Red-tailed hawks',x:0,y:0,z:0,k:3,pri:350,near:0,far:2200}]}
+  for(const m of CR.capB){m.frustumCulled=false;scene.add(m);pickables.push(m)}CR.capL=[{t:'Peregrine falcons',x:0,y:0,z:0,k:3,pri:360,near:0,far:1500}]}
 function stepCapitol(dt,now,sc){if(!CR.capB)return;const cx=LM.capTop.x,cz=LM.capTop.z,gy=LM.capG.position.y,T=now*.001;
-  for(let k=0;k<4;k++){const hawk=k>1,j=k%2,w=hawk?.16:.55+.1*j,th=T*w*(j?-1:1)+j*2.4+(hawk?1:0),R=hawk?210+50*Math.sin(T*.13+j*3):34+14*Math.sin(T*.4+j*2),x=cx+Math.cos(th)*R,z=cz+Math.sin(th)*R,y=gy+(hawk?170+26*Math.sin(T*.11+j):96+16*Math.sin(T*.5+j*1.7));
+  for(let k=0;k<2;k++){const hawk=false,j=k%2,w=hawk?.16:.55+.1*j,th=T*w*(j?-1:1)+j*2.4+(hawk?1:0),R=hawk?210+50*Math.sin(T*.13+j*3):34+14*Math.sin(T*.4+j*2),x=cx+Math.cos(th)*R,z=cz+Math.sin(th)*R,y=gy+(hawk?170+26*Math.sin(T*.11+j):96+16*Math.sin(T*.5+j*1.7));
     const s=sc(x,z,hawk?300:240,hawk?12:9)*(hawk?1.5:1.1),dir=j?-1:1,hx=-Math.sin(th)*dir,hz=Math.cos(th)*dir;lP.set(x,y,z);lE.set(0,Math.atan2(-hx,-hz),(hawk?.28:.5)*dir+(hawk?0:Math.sin(now*.02+j)*.25),'YXZ');lQ.setFromEuler(lE);lS.setScalar(s);lM.compose(lP,lQ,lS);CR.capB[hawk?1:0].setMatrixAt(j,lM);
     if(j===0){const l=CR.capL[hawk?1:0];l.x=x;l.y=y+2.4*s;l.z=z;lifeLabels.push(l)}}
-  CR.capB[0].instanceMatrix.needsUpdate=true;CR.capB[1].instanceMatrix.needsUpdate=true}
+  CR.capB[0].instanceMatrix.needsUpdate=true}
 function capitolMore(){menuCard('capitol',()=>showCard('Thunderbirds, falcons and homelands','Beneath the Sower, a band of eight thunderbird mosaics circles the tower. Hartley Burr Alexander, who planned the Capitol\'s art in the 1920s, insisted that the story of Nebraska include its first people. The Capitol\'s own guide says the thunderbird speaks to how much water matters to the people who farm here, past, present and future. '
   +'This is Otoe-Missouria homeland: the City of Lincoln has formally recognized the Otoe-Missouria as the original stewards of the land that became Lancaster County. They were moved to a reservation on the Big Blue River in 1854 and to Indian Territory, now Oklahoma, in 1880 and 1881, and they return each September for Otoe-Missouria Day. The University of Nebraska also names the Pawnee, Ponca, Omaha, Dakota, Lakota, Arapaho, Cheyenne and Kaw peoples, and the relocated Ho-Chunk, Iowa and Sac and Fox peoples, as peoples of this land. '
   +'The falcons are real too: peregrines have nested on the tower since 2005. The band drawn on this model is a simple stand-in, not a copy of the mosaic.',undefined,undefined,
