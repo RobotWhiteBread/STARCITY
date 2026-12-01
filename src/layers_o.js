@@ -45,24 +45,16 @@ function cmpDraw(){const M=CMPM(),A=M.find(q=>q.m===CMP.a),B=M.find(q=>q.m===CMP
 const CMPS={title:'Compare <i>everything</i>',tabs:['In this circle','Two at once'],html:cmpHTML,click:e=>{const c=e.target.closest('[data-cm]'),l=e.target.closest('[data-l]'),n=e.target.closest('[data-s]');
   if(c){const v=c.dataset.cm;if(v==='recount')openSheet(CMPS,0);else if(v==='tab1')openSheet(CMPS,1);else if(v==='draw')cmpDraw();else{const p=v.split(':');if(p[0]==='a')CMP.a=p[1];else if(p[0]==='b')CMP.b=p[1];else{CMP.a=p[1];CMP.b=p[2];cmpDraw();return}openSheet(CMPS,1)}return}
   if(n){openSheet(NUMS,0);return}if(l&&l.dataset.l){const L=DL.get(l.dataset.l);if(L){dlSet(L.id,!L.on);hintShow(L.def.t+(L.on?' is on. It overlaps whatever else is showing.':' is off.'),3500)}}}};
-// ---- when the map's clock says night: the birds roost in the trees, the dogs and the zoo sleep, the lake monster dozes on the surface and the fish stop jumping
+// ---- when the map's clock says night: the day birds stop flying, the dogs and the zoo sleep, the lake monster dozes on the surface and the fish stop jumping
 const SLEEP={roost:[],key:'',n:0};
 const sleepy=()=>U.uNight.value>.62;
 const NIGHTBIRD=/owl|nighthawk|poorwill|whip-poor-will|woodcock/i,WATERBIRD=/goose|swan|crane|pelican|cormorant|ibis|duck|teal|mallard|wigeon|shoveler|pintail|merganser|scaup|bufflehead|goldeneye|gadwall|canvasback|redhead|scoter|coot|grebe|loon|gull|tern|sandpiper|plover|yellowlegs|dowitcher|killdeer|phalarope|avocet|godwit|dunlin|sanderling|snipe|stilt|turnstone|willet|curlew|whimbrel|heron|egret|bittern|rail|sora|kingfisher/i;
 function sleepZ(x,z,h,sub,now,i){const u=(now*.00035+(i||0)*.37)%1;lifeLabels.push({t:u<.34?'z':u<.67?'z z':'z z Z',sub,x,y:hAt(x,z)+h+u*h*.35,z,k:16,pri:566,near:0,far:3200})}
 // at night only the night birds fly; the rest are asleep
 function birdNightPool(m){const p=birdPool(m),k=p.filter(q=>NIGHTBIRD.test(q.c));k.tot=k.reduce((a,q)=>a+q.p,0);k.all=p.all;return k}
-function roostPick(){const t=controls.target,d=camera.position.distanceTo(t),R=Math.min(1100,Math.max(140,d*.6)),key=Math.round(t.x/(R*.35))+','+Math.round(t.z/(R*.35))+','+Math.round(Math.log(R)*3);if(key===SLEEP.key)return;SLEEP.key=key;
-  const N=mobile?14:26,cand=[],m=birdMonth(),pool=birdPool(m).filter(q=>!NIGHTBIRD.test(q.c)&&!WATERBIRD.test(q.c));SLEEP.roost=[];if(!pool.length)return;
-  if(TR.X){const G=TR.G,C=TR.C,c0=Math.floor((t.x+(TR.H||8192))/C),r0=Math.floor((t.z+(TR.H||8192))/C),rc=Math.ceil(R/C);for(let r=Math.max(0,r0-rc);r<=Math.min(G-1,r0+rc);r++)for(let c=Math.max(0,c0-rc);c<=Math.min(G-1,c0+rc);c++)for(let i=TR.cs[r*G+c];i<TR.cs[r*G+c+1]&&cand.length<4000;i++){const x=TR.X[2*i],z=TR.X[2*i+1];if((x-t.x)**2+(z-t.z)**2<R*R&&!TR.con[TR.kk[i]])cand.push([x,z,treeH(i)])}}
-  if(cand.length<N&&LM.treePts)for(let i=0;i<LM.treePts.length&&cand.length<4000;i++){const p=LM.treePts[i];if((p[0]-t.x)**2+(p[1]-t.z)**2<R*R)cand.push([p[0],p[1],9+5*rnd(i*5+1)])}
-  if(!cand.length)return;const tot=pool.reduce((a,q)=>a+q.p,0);for(let j=0;j<Math.min(N,cand.length);j++){const c=cand[Math.floor(rnd(j*31+Math.round(t.x/50)+7)*cand.length)];let r=rnd(j*53+11)*tot,q=pool[0];for(const w of pool){if((r-=w.p)<=0){q=w;break}}
-    const b=BIRDS.find(x=>x[1]===q.s)||birdLook(q.c,q.s);SLEEP.roost.push({x:c[0],z:c[1],h:c[2],c:q.c,ws:Math.min(9,b[5]),col:new THREE.Color(b[7]),a:rnd(j*7+1)*6.28})}}
-// roosting birds are drawn after the flocks, with wings folded, on the crown of a tree
-function roostBirds(k,now,sc){if(!sleepy()){SLEEP.key='';return k}for(const f of flocks)if(!NIGHTBIRD.test(f.b[0]))f.life=Math.min(f.life,f.t+2);roostPick();const s=Math.min(9,Math.max(1.2,sc*.55));let n=0;
-  for(const r of SLEEP.roost){if(k>=420)break;const w=r.ws*s*.5,y=hAt(r.x,r.z)+r.h*.97+Math.sin(now*.0012+r.a)*.04*w;lP.set(r.x,y,r.z);lQ.setFromAxisAngle(lUp,r.a);lS.set(w*.36,w,w*.9);lM.compose(lP,lQ,lS);birdMesh.setMatrixAt(k,lM);birdMesh.setColorAt(k,r.col);k++;
-    if(n<(mobile?4:7)){sleepZ(r.x,r.z,r.h+2.2*s,r.c+', asleep in a tree',now,n);n++}}
-  return k}
+// at night the daytime birds from real reports go to roost: their flocks end, and only night birds keep flying.
+// No birds are drawn roosting in the trees, because those would not be tied to a real iNaturalist report.
+function roostBirds(k,now,sc){if(!sleepy())return k;for(const f of flocks)if(!NIGHTBIRD.test(f.b[0]))f.life=Math.min(f.life,f.t+2);return k}
 function zooSleep(z,dt,now){for(const q of z.gir){q.neck.rotation.x+=(-1.25-q.neck.rotation.x)*Math.min(1,dt*2);for(const l of q.legs)l.rotation.x+=(0-l.rotation.x)*Math.min(1,dt*4);q.g.position.set(q.x,hAt(q.x,q.z)-1.1,q.z);q.g.rotation.y=q.h;bedAt(q.x,hAt(q.x,q.z),q.z,2.3,q.h,0xffe2a8)}
   z.let.length=0;z.lm.count=0;z.lm.instanceMatrix.needsUpdate=true;
   if(z.pen){const Pn=z.pen;for(let i=0;i<Pn.list.length;i++){const q=Pn.list[i];lP.set(q.x,hAt(q.x,q.z)+.42,q.z);lE.set(-1.35,q.h,0,'YXZ');lQ.setFromEuler(lE);lS.setScalar(1.7);lM.compose(lP,lQ,lS);Pn.m.setMatrixAt(i,lM);bedAt(q.x,hAt(q.x,q.z),q.z,.62,q.h,0xcfe8ff)}Pn.m.instanceMatrix.needsUpdate=true;sleepZ(Pn.px,Pn.pz,4,'Penguins asleep',now,1)}
