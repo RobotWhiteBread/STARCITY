@@ -4,15 +4,15 @@
 
 ## Summary
 
-Lincoln's realized flood losses are mostly rainfall-driven and fall disproportionately outside the regulated floodplain, while the regulatory and insurance apparatus is riverine and SFHA-centric. Five findings support that, each reproducible from the queries in the Method section.
+Most of Lincoln's flood insurance claims are coded as rainfall, and nearly a third come from outside the regulated floodplain, while the maps and most of the insurance follow the creeks. The larger payments are still inside the floodplain: 88% of the dollars ever paid went to claims there. Five findings support that, each reproducible from the queries in the Method section.
 
-1. **Most paid claims are not riverine.** Of 275 NFIP claims on record for the City of Lincoln, 165 (60%) carry cause-of-damage code 4, accumulation of rainfall or snowmelt. Only 47 (17%) are coded 2, overflow of a stream, river or lake. The effective FIRM maps riverine Salt Creek flooding.
+1. **Most claims are not riverine.** Of 275 NFIP claims on record for the City of Lincoln, 165 (60%) carry cause-of-damage code 4, accumulation of rainfall or snowmelt. Only 47 (17%) are coded 2, overflow of a stream, river or lake. The effective FIRM maps riverine Salt Creek flooding.
 2. **Nearly a third of claims came from outside the SFHA, and policies have not followed.** 81 of 275 claims (29.5%) were rated in Zone X, B or C, accounting for $304,549 of payments. Yet only 109 of 929 in-force policies (11.7%) are rated outside the SFHA. Claims outside the mapped floodplain run at roughly 2.5 times the share of policies covering it.
 3. **The 0.2% band carries almost as much assessed value as the SFHA on a quarter of the land.** Inside the city limits the 1% floodplain covers 11,457 acres and touches $4.45 billion in assessed value. The 0.2% band covers 3,115 acres and touches $3.81 billion. Per mapped acre that is $1,221,837 against $388,268, a ratio of 3.1 to 1. Neither figure is a damage estimate and both are upper bounds. The ratio does not survive the strict wholly-inside test, which is set out in full below rather than left out.
-4. **One two-day event is nearly the entire loss history.** 107 of the 275 claims fall on 6 and 7 May 2015, and 2015 accounts for $2.28 million of the $2.63 million ever paid in Lincoln, or 87%. Any trend analysis on this record is really an analysis of one storm.
+4. **One year, and mostly one storm, is nearly the entire loss history.** 107 of the 275 claims fall on 6 and 7 May 2015, and 2015 accounts for $2.28 million of the $2.63 million ever paid in Lincoln, or 87%. Any trend analysis on this record is mostly an analysis of that year.
 5. **No repetitive-loss property has been mitigated.** FEMA lists 7 multiple-loss properties in Lincoln, including 1 severe repetitive loss, with 21 losses between them. The mitigated count is zero, and only 4 currently carry insurance. Two of the 7 sit outside the SFHA.
 
-The practical implication is that mapped-floodplain acreage is a weak proxy for where Lincoln actually takes flood damage. Mitigation and outreach targeted on the SFHA line will miss a large share of the loss history.
+The practical implication is that the mapped floodplain captures most of the dollars and misses nearly a third of the claims. Mitigation and outreach that stop at the SFHA line will miss those households, and creek-focused work will miss the rainfall behind most claims.
 
 ## Checked against an outside figure
 
@@ -63,13 +63,13 @@ Two further error modes to watch for in any donut-shaped flood polygon set: summ
 
 FEMA's own data dictionary for `causeOfDamage` defines code 4 as accumulation of rainfall or snowmelt and code 2 as stream, river or lake overflow. Lincoln's 275 claims split 165 to code 4 and 47 to code 2, with 63 coded other or left uncoded. Every Lincoln record carries a single code, so none of this is an artifact of the multiple-code combinations the field permits.
 
-That is the central tension in this report. The effective FIRM is a riverine product: it maps Salt Creek and its tributaries at the 1% and 0.2% annual chance discharges. The dominant cause of Lincoln's paid claims is water that never reached a mapped channel.
+That is the central tension in this report. The effective FIRM is a riverine product: it maps Salt Creek and its tributaries at the 1% and 0.2% annual chance discharges. The most common cause recorded on Lincoln's claims is accumulated rainfall or snowmelt, not a stream leaving its banks.
 
 ### The loss record is one storm
 
 Total paid across all 275 claims is $2,630,621, of which $1,885,301 is building and $745,320 contents. Increased Cost of Compliance payments are zero. Only 138 of the 275 claims resulted in any payment at all.
 
-Of that total, $2,284,520, or 87%, falls in 2015, and 107 of the year's 117 claims landed on 6 and 7 May. A 48-year record in which one two-day event carries 87% of the dollars will not support a trend, a return-period fit, or an average annual loss figure. It supports one statement: Lincoln's insured flood losses are driven by short, intense rainfall.
+Of that total, $2,284,520, or 87%, falls in 2015, and 107 of the year's 117 claims landed on 6 and 7 May. A 48-year record in which one year carries 87% of the dollars will not support a trend, a return-period fit, or an average annual loss figure. It supports one statement: Lincoln's insured flood losses are dominated by rare, intense storms.
 
 The National Weather Service's own account of that event records that the flooding was largely contained within the levee system inside Lincoln, with parks and low-lying areas taking the water. That is the levee working in a storm well short of the 1% event, and it is part of why the claims that did arrive cluster where the levee offers nothing.
 
@@ -126,7 +126,7 @@ Taking both bands together and removing the 2,202 parcels that overlap both, **8
 
 Assessed value overlapping either band is **$5.64 billion, 12.71% of the city's $44.38 billion.** The wholly-inside subset is 4,957 parcels and $2.22 billion. The defensible combined range is therefore $2.22 billion to $5.64 billion, and the Limits section explains why even the lower figure is not a damage estimate.
 
-One dollar in eight of Lincoln's assessed value sits in the mapped floodplain.
+One dollar in eight of Lincoln's assessed value is on a parcel that touches the mapped floodplain. One dollar in twenty is on a parcel wholly inside it.
 
 ## What is actually in Lincoln's floodplain
 
@@ -265,7 +265,7 @@ That sharpens how the rainfall gap should be stated. It is not that Lincoln maps
 | Area-weighted parcel clip | Replaces the 3.6x bracket on the 1% floodplain, and the 11.4x bracket on the 0.2% band, with point estimates | Local geometry clip outside the REST API | Medium |
 | Detailed study for Zone A | 56% of the countywide SFHA has no base flood elevation. Inside the city it is 1.2%, or 140 acres | FEMA map revision | Beyond local scope |
 
-The first row is the recommendation. Lincoln's regulatory floodplain describes riverine Salt Creek flooding, its CRS Class 5 standing is among the best in the state, and its levee carries a known and disclosed 2% design limit. None of that addresses the mechanism behind most of its paid claims.
+The first row is the recommendation. Lincoln's regulatory floodplain describes riverine Salt Creek flooding, its CRS Class 5 standing is among the best in the state, and its levee carries a known and disclosed 2% design limit. None of that addresses the mechanism behind most of its claims.
 
 ## What to focus on
 
@@ -276,7 +276,7 @@ The findings above point to different actions depending on who is holding them. 
 These are the items that need a policy choice or a budget line.
 
 - **Extend local floodplain standards into the 0.2% band.** $3.81 billion of assessed value overlaps 3,115 acres of shaded Zone X inside the city, where federal rules impose no mandatory insurance purchase, no substantial improvement trigger and no floodway standard. Most of that value straddles the line rather than sitting squarely inside it, which is an argument for a standard that applies at the edge. Communities may adopt stricter local standards there, and the CRS program gives credit for doing so.
-- **Fund a rainfall flood study.** Sixty percent of paid claims are rainfall or snowmelt accumulation, a mechanism the FIRM does not model anywhere. Until that water is mapped, no capital project or ordinance can be aimed at the cause of most of Lincoln's flood damage. The minimum flood corridor is the nearest existing tool, and a fixed-width buffer is not a model of where water goes.
+- **Fund a rainfall flood study.** Sixty percent of claims are rainfall or snowmelt accumulation, a mechanism the FIRM does not model anywhere. Until that water is mapped, no capital project or ordinance can be aimed at the most common cause of Lincoln's flood claims. The minimum flood corridor is the nearest existing tool, and a fixed-width buffer is not a model of where water goes.
 - **Mitigate the seven repetitive-loss properties.** Seven properties, one of them severe repetitive loss, have produced 21 losses between them and none has been mitigated. FEMA's Flood Mitigation Assistance program prioritizes exactly these. Seven is a fundable number.
 - **Decide the levee posture deliberately.** The Salt Creek system is non-accredited at a 50-year design standard. The realistic options are pursuing accreditation, which is expensive, or formally communicating residual risk to the people living behind it, which is not. Doing neither is also a decision.
 - **Protect the CRS Class 5 standing.** Lincoln has held a CRS classification since October 1991 and is currently Class 5, which discounts SFHA premiums by 25%. The city's 929 in-force policies carry $759,921 in annual premium, and that rating is re-verified periodically.
@@ -295,7 +295,7 @@ These are operational and affect day-to-day administration.
 ### For residents
 
 - **Being outside the floodplain is not the same as being safe.** Nearly 30% of Lincoln's flood claims came from Zones X, B and C, outside the mapped floodplain, while only 12% of flood policies cover those zones.
-- **Most flood damage here is rainfall, not Salt Creek.** Sixty percent of claims are rainfall or snowmelt accumulation: water that pools, backs up and cannot drain, rather than a creek leaving its banks. A property can take that damage without being near a channel.
+- **Most flood claims here are rainfall, not Salt Creek.** Sixty percent of claims are rainfall or snowmelt accumulation: water that pools, backs up and cannot drain, rather than a creek leaving its banks. A property can take that damage without being near a channel.
 - **Homeowners insurance does not cover flood.** Flood coverage is a separate NFIP or private policy. Outside the SFHA it is usually inexpensive, and that is where the coverage gap is widest.
 - **In the floodplain, the city's CRS rating cuts premiums by 25%.** That discount exists because of floodplain management work the city does, and it applies to NFIP policies written in Lincoln.
 - **Know your zone, and know your home's age.** A house built before April 1971 predates Lincoln's first flood map and has no elevation requirement behind it. More than half the floodplain's residential structures with a recorded date fall in that group.

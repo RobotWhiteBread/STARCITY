@@ -1,6 +1,6 @@
 # Where Lincoln's Property Value Lives
 
-*Published November 21, 2026 by STARCITY, starcitylincoln.org. Data retrieved November 21, 2026 unless a section says otherwise.*
+*Published December 7, 2026 by STARCITY, starcitylincoln.org. Data retrieved November 21, 2026 unless a section says otherwise.*
 
 ## Summary
 
@@ -8,7 +8,7 @@ Lincoln's 2026 assessment roll puts **$44.4 billion** of value on **102,700 parc
 
 1. **Houses carry the roll.** Improved residential parcels are 85.2% of the parcels and **62.3% of the value**, $27.63 billion. Improved commercial property is 6.9% of the parcels and 35.0% of the value.
 2. **Value is concentrated.** The 100 most valuable parcels hold 9.3% of all assessed value. The top 1% of parcels (1,027) hold 24.8%. Half the city's value sits on 14.8% of its parcels.
-3. **A tenth of the land holds 42% of the value.** Rank every acre by the value on it, and the top 10% of parcel land holds 42.2% of the city's assessed value. The bottom half holds 3.6%.
+3. **A tenth of the land holds 42% of the value.** Rank every assessed acre by the value on it, and the top 10% of that land holds 42.2% of the city's assessed value. The bottom half holds 3.6%.
 4. **Downtown is in a class of its own.** The assessor's downtown commercial district is assessed at **$7.9 million an acre**. The large commercial districts on the east and south sides run $0.79 to $0.98 million an acre.
 5. **Small lots out-produce large ones.** The fifth of houses on the smallest lots are assessed at $3.9 million an acre. The fifth on the largest lots are assessed at $1.1 million an acre.
 
@@ -79,7 +79,7 @@ Downtown and the Haymarket together hold $1.67 billion on 247 acres. The east ce
 
 ### Houses by lot size
 
-Sorting the city's improved residential parcels by lot size and cutting them into five equal groups:
+Sorting the city's improved residential parcels by lot size and cutting them into five equal groups. Condominium units stacked on one outline have no lot of their own and are left out, so the groups add to $27.32 billion of the $27.63 billion in the class table:
 
 | Lot size group | Lot size | Median value | Total value | Acres used | Value per acre |
 |---|---|---|---|---|---|
@@ -148,7 +148,7 @@ Lincoln's 58 neighborhood associations cover about half the city's land, mostly 
 
 ## What a median home pays
 
-The county's own TIF layer records a consolidated levy of **$1.766448 per $100** of value for the Lincoln tax district in tax year 2024. Applied to the 2026 median improved residential value of $276,900, that is about **$4,890 a year** before the homestead exemption and state property tax credits. The 2026 levy will differ. This is a yardstick, not a bill.
+The consolidated levy for Lincoln's main tax district in tax year 2025 was **$1.666284 per $100** of value, from the Nebraska Department of Revenue. Applied to the 2026 median improved residential value of $276,900, that is about **$4,614 a year** before the homestead exemption and state property tax credits. The 2026 levy will differ. This is a yardstick, not a bill.
 
 ## What these numbers are not
 
@@ -187,7 +187,7 @@ Retrieved November 21, 2026.
 | Lancaster County Assessor, published by City of Lincoln and Lancaster County GIS | Tax parcels (`Assessor/TaxParcels/MapServer/0`): parcel shape, 2026 assessed value, class, assessor neighborhood code, tax district | [gis.lincoln.ne.gov](https://gis.lincoln.ne.gov/public/rest/services) |
 | City of Lincoln GIS | City limits (`Planning/LincolnLimits/MapServer/3`) | [gis.lincoln.ne.gov](https://gis.lincoln.ne.gov/public/rest/services) |
 | City of Lincoln GIS | Neighborhood associations (`UrbanDevelopment/NeighborhoodAssociations/MapServer/0`) | [gis.lincoln.ne.gov](https://gis.lincoln.ne.gov/public/rest/services) |
-| City of Lincoln GIS, hosted services | TIF district table (`TIF_Dasboard_Districts`), for the 2024 consolidated levy | [gis.lincoln.ne.gov](https://gis.lincoln.ne.gov/hosted/rest/services/Hosted) |
+| Nebraska Department of Revenue, Property Assessment Division | 2025 consolidated levy for Lincoln's main tax district | [revenue.nebraska.gov](https://revenue.nebraska.gov/PAD) |
 
 ## Where to go from here
 

@@ -66,7 +66,7 @@ def chart_claims():
         f"<text x='52' y='49' fill='{C_DIM}'>{rain} of {total} NFIP claims coded as "
         f"rainfall or snowmelt accumulation, {lo} to {hi}</text>",
         f"<text x='736' y='76' text-anchor='end' font-size='11' fill='{C_DIM}'>"
-        "6 and 7 May 2015 alone: 107 claims and 87% of all dollars ever paid</text>",
+        "6 and 7 May 2015: 107 claims. All of 2015: 87% of dollars ever paid</text>",
         f"<line x1='{px(2015)+bw/2:.1f}' y1='82' x2='{px(2015)+bw/2:.1f}' y2='98' "
         f"stroke='{C_AXIS}' stroke-width='1'/>",
         "<g>",
@@ -271,8 +271,8 @@ SHELL = """<!DOCTYPE html>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Lincoln Floodplain Exposure and Flood Loss">
 <meta property="og:description" content="Most of Lincoln's flood claims are rainfall, not Salt Creek, and nearly a third come from outside the mapped floodplain. A technical report built from public data.">
-<meta property="og:url" content="https://robotwhitebread.github.io/STARCITY/floodplain.html">
-<meta property="og:image" content="https://robotwhitebread.github.io/STARCITY/og.jpg">
+<meta property="og:url" content="https://starcitylincoln.org/floodplain.html">
+<meta property="og:image" content="https://starcitylincoln.org/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:dark}
