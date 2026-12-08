@@ -2,7 +2,7 @@
 
 ## Home sales, November 2025 to November 2026
 
-*Published November 21, 2026 by STARCITY, starcitylincoln.org. Data retrieved November 21, 2026 unless a section says otherwise.*
+*Published December 7, 2026 by STARCITY, starcitylincoln.org. Data retrieved November 21, 2026 unless a section says otherwise.*
 
 ## Summary
 
@@ -12,7 +12,7 @@ The county's sales file holds **3,340 valid residential sales** inside Lincoln's
 2. **The entry level is thin.** 9.3% of sales closed under $200,000. 15.2% closed at $500,000 or more.
 3. **New construction is a large share of the market.** 348 sales, 10.4% of the total, were homes built in 2025 or 2026, at a median of $469,450.
 4. **Price per square foot is flat across size until the largest homes.** Every size group under about 1,792 square feet sold for $253 to $260 a square foot. The largest fifth sold for $216.
-5. **Homes sold for more than their assessment.** 83% of sales closed above the assessed value, by a median of $24,975.
+5. **Homes sold for more than their assessment.** 83% of sales closed above the assessed value. Across all sales, the median difference was $24,975.
 
 ## Price bands
 

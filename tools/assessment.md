@@ -1,12 +1,12 @@
 # Who Lincoln Over-Assesses, and Who It Does Not
 
-*Published November 21, 2026 by STARCITY, starcitylincoln.org. Data retrieved November 21, 2026 unless a section says otherwise.*
+*Published December 7, 2026 by STARCITY, starcitylincoln.org. Data retrieved November 21, 2026 unless a section says otherwise.*
 
 ## Summary
 
 On sales made after the 2026 values were set, Lincoln's assessments pass two of the profession's three headline tests and miss the third, the one about fairness between cheaper and more expensive homes. A second check on November 22, 2026 found that the miss comes from newly built homes, and that with them set aside all three pass. **The state's official study, which uses earlier sales, finds all three within the standard.** Both results are set out below, and readers should weigh them together.
 
-Across **3,340 valid residential sales inside the city limits in 2025 and 2026**, each carrying both a sale price and the assessed value in force, the assessment ratio behaves like this:
+Across **3,340 valid residential sales inside the city limits from November 2025 to November 2026**, each carrying both a sale price and the assessed value in force, the assessment ratio behaves like this:
 
 1. **The level is sound.** The median ratio is **0.920**, inside the International Association of Assessing Officers' acceptable range of 0.90 to 1.10.
 2. **The consistency is sound.** The coefficient of dispersion is **12.6**, inside the IAAO standard of 15 or less for older, mixed residential areas. Most of Lincoln is assessed consistently.
@@ -68,7 +68,7 @@ This is a standard sales ratio study, the same instrument an assessment office i
 | --- | --- |
 | Source | Lancaster County Assessor property sales, via Lincoln GIS |
 | Records | 3,430 sales inside Lincoln's corporate limit, of which 3,340 residential and 90 commercial |
-| Period | 2025 and 2026 |
+| Period | November 23, 2025 to November 16, 2026 |
 | Validity | every record carries SaleValidityCode 01, the county's own arm's-length flag |
 | Ratio | assessed value divided by sale price, per sale |
 
@@ -82,7 +82,7 @@ Three measures, and what each is for:
 
 Nebraska's assessment date is 1 January. These sales happen through the following year. If the market rises during the year, later sales produce lower ratios automatically, with no error by the assessor. That means **the 0.920 level should not be read as deliberate under-assessment**, and it is why this report does not lead with it.
 
-It does not explain the gradient. Market movement affects cheap and expensive homes in the same period alike, so it cannot produce a 13 point spread between the bottom decile and the top. The gradient is the finding; the level is confounded and is reported rather than interpreted.
+It may explain part of the gradient. If prices rose at the same pace for cheap and expensive homes, a rising market could not produce a 13 point spread between the bottom decile and the top. If expensive homes rose faster, it would produce some of it, and this paper cannot separate the two. Newly built homes account for much of the spread, as the section above shows. The level is confounded by the market and is reported rather than interpreted.
 
 ## The gradient
 
@@ -172,8 +172,8 @@ Both measures run further from standard than residential. A PRD of 1.261 is far 
 
 - **Not a claim about any individual property.** A ratio study describes a population. A single house can sit anywhere in the distribution for entirely legitimate reasons.
 - **Not a measure of whether your taxes are too high.** It measures whether your share is proportionate to your neighbour's. Total levy is set by budgets, not by the assessor.
-- **Not based on an assessment-date-matched sample.** See the caveat above. The level is confounded by market movement; the gradient is not.
-- **Two years of sales.** Neighborhood cells run from 20 to 180 sales. The citywide figures are solid, the neighborhood rows are indicative.
+- **Not based on an assessment-date-matched sample.** See the caveat above. The level is confounded by market movement, and the gradient may be in part.
+- **One year of sales.** Neighborhood cells run from 20 to 180 sales. The citywide figures are solid, the neighborhood rows are indicative.
 - **Sales the county flagged valid.** Every record carries code 01. No independent screen for distressed or related-party transactions was applied on top.
 
 ## What to do with it
@@ -213,4 +213,4 @@ Retrieved November 21, 2026.
 
 ---
 
-A companion study, [Lincoln Floodplain Exposure and Flood Loss](floodplain.html), maps every parcel against the FEMA floodplain and the NFIP claim record. It finds that 8.09% of Lincoln's parcels and 12.71% of its assessed value sit in the mapped floodplain, and that most of the city's realized flood losses fall outside it.
+A companion study, [Lincoln Floodplain Exposure and Flood Loss](floodplain.html), maps every parcel against the FEMA floodplain and the NFIP claim record. It finds that parcels touching the mapped floodplain are 8.09% of Lincoln's parcels and 12.71% of its assessed value, and that 29.5% of the city's flood insurance claims came from outside it.
