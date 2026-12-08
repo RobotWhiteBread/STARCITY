@@ -113,11 +113,11 @@ def chart_claims():
 # ---------------------------------------------------------------- chart two
 
 LAND = [
-    ("Commercial, unimproved", 47.3, 9.2, "9,330 acres", "$411.2M"),
-    ("Commercial, improved", 33.2, 70.2, "6,544 acres", "$3,124.8M"),
-    ("Residential, unimproved", 7.3, 0.4, "1,430 acres", "$19.4M"),
-    ("Agricultural", 7.1, 0.3, "1,407 acres", "$11.7M"),
-    ("Residential, improved", 4.0, 19.8, "793 acres", "$881.1M"),
+    ("Commercial, unimproved", 47.6, 9.2, "9,322 acres", "$411.2M"),
+    ("Commercial, improved", 33.1, 70.2, "6,475 acres", "$3,124.8M"),
+    ("Residential, unimproved", 7.3, 0.4, "1,429 acres", "$19.4M"),
+    ("Agricultural", 7.2, 0.3, "1,407 acres", "$11.7M"),
+    ("Residential, improved", 3.8, 19.8, "741 acres", "$881.1M"),
     ("None on record", 1.1, 0.0, "207 acres", "$0"),
 ]
 DEV = {"Commercial, improved", "Residential, improved"}
@@ -126,8 +126,8 @@ DEV = {"Commercial, improved", "Residential, improved"}
 def chart_land():
     left, right, y0, rowh, barh, maxp = 200, 690, 96, 46, 16, 80
     bx = lambda p: p / maxp * (right - left)
-    dev_v = sum(r[2] for r in LAND if r[0] in DEV)
-    dev_a = sum(r[1] for r in LAND if r[0] in DEV)
+    dev_v = 90.1  # from unrounded values, not the rounded rows above
+    dev_a = 36.8
     o = [
         "<svg viewBox='0 0 760 380' role='img' "
         "aria-label='Nine tenths of the floodplain value sits on improved parcels' "
@@ -325,7 +325,7 @@ footer{max-width:860px;margin:0 auto;padding:24px 22px 70px;color:#8c8676;
 <nav class="bar"><div><a href="./">&#8592; STARCITY</a><span>Lincoln, Nebraska in 3D</span></div></nav>
 <main>
 <h1>Lincoln Floodplain Exposure and Flood Loss</h1>
-<p class="sub">Salt Creek watershed, Lancaster County, Nebraska &#183; November 16, 2026</p>
+<p class="sub">Salt Creek watershed, Lancaster County, Nebraska &#183; December 7, 2026</p>
 __BODY__
 </main>
 <footer>
@@ -383,13 +383,13 @@ if __name__ == "__main__":
     charts = [] if "nocharts" in flags else [chart_claims(), chart_land()]
     body = convert(md, charts)
     title = sys.argv[4] if len(sys.argv) > 4 else "Lincoln Floodplain Exposure and Flood Loss"
-    sub = sys.argv[5] if len(sys.argv) > 5 else "Salt Creek watershed, Lancaster County, Nebraska &#183; November 16, 2026"
+    sub = sys.argv[5] if len(sys.argv) > 5 else "Salt Creek watershed, Lancaster County, Nebraska &#183; December 7, 2026"
     shell = SHELL
     if "light" in flags:
         shell = re.sub(r"<style>.*?</style>", "<style>" + LIGHT_CSS + "</style>",
                        shell, flags=re.S)
     shell = (shell.replace("Lincoln Floodplain Exposure and Flood Loss", title)
-                  .replace("Salt Creek watershed, Lancaster County, Nebraska &#183; November 16, 2026", sub))
+                  .replace("Salt Creek watershed, Lancaster County, Nebraska &#183; December 7, 2026", sub))
     page = shell.replace("__BODY__", body)
     with open(dst, "w", encoding="utf-8") as f:
         f.write(page)

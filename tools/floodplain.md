@@ -1,6 +1,6 @@
 # Lincoln Floodplain Exposure and Flood Loss
 
-*Published November 21, 2026 by STARCITY, starcitylincoln.org. Data retrieved November 21, 2026 unless a section says otherwise.*
+*Published December 7, 2026 by STARCITY, starcitylincoln.org. Data retrieved November 21, 2026 unless a section says otherwise.*
 
 ## Summary
 
@@ -85,7 +85,7 @@ Seven claims between 1981 and 1986 are coded 1, tidal water overflow, in a landl
 
 ## The 0.2% band is where the value sits, and where the policies are not
 
-The 0.2% annual chance band holds assessed value comparable to the full Special Flood Hazard Area while occupying about a twelfth of the land. This is the finding most likely to be new to a reader who works from SFHA parcel counts.
+The 0.2% annual chance band holds assessed value comparable to the full Special Flood Hazard Area while occupying about 27% as much land. This is the finding most likely to be new to a reader who works from SFHA parcel counts.
 
 | Measure | 1% SFHA | 0.2% band |
 | --- | --- | --- |
@@ -130,35 +130,35 @@ One dollar in eight of Lincoln's assessed value sits in the mapped floodplain.
 
 ## What is actually in Lincoln's floodplain
 
-&#91;embedded content: Lancaster County Assessor parcels joined to the FEMA 1% floodplain clipped to the Lincoln corporate limit · 6,046 parcels, 19,712 parcel acres, queried 21 November 2026\]
+&#91;embedded content: Lancaster County Assessor parcels joined to the FEMA 1% floodplain clipped to the Lincoln corporate limit · 6,046 parcels, 19,580 parcel acres with stacked condominium land counted once, queried 21 November 2026\]
 
 Inside the city, the 1% floodplain is a commercial corridor with a large unimproved margin. It is not a farm corridor.
 
 | Assessor class | Parcels | Parcel acres | Share of acres | Share of value |
 | --- | --- | --- | --- | --- |
-| Commercial Unimproved | 978 | 9,330 | 47.3% | 9.2% |
-| Commercial Improved | 1,424 | 6,544 | 33.2% | 70.2% |
-| Residential Unimproved | 391 | 1,430 | 7.3% | 0.4% |
-| Residential Improved | 3,150 | 793 | 4.0% | 19.8% |
+| Commercial Unimproved | 978 | 9,322 | 47.6% | 9.2% |
+| Commercial Improved | 1,424 | 6,475 | 33.1% | 70.2% |
+| Residential Unimproved | 391 | 1,429 | 7.3% | 0.4% |
+| Residential Improved | 3,150 | 741 | 3.8% | 19.8% |
 | Ag Improved | 9 | 339 | 1.7% | 0.1% |
-| Ag Unimproved | 26 | 1,068 | 5.4% | 0.1% |
+| Ag Unimproved | 26 | 1,068 | 5.5% | 0.1% |
 | None on record | 68 | 207 | 1.1% | 0.0% |
 
-Two things stand out.
+Condominium records that share one outline split its acreage equally, so the land is counted once. Two things stand out.
 
-**Unimproved land is 60% of the acreage and 9.7% of the value.** The floodplain still has a large undeveloped margin, which is the outcome floodplain management aims for, and a reader scanning only for dollars at risk would pass over it.
+**Unimproved land is 60% of the acreage and 9.8% of the value.** The floodplain still has a large undeveloped margin, which is the outcome floodplain management aims for, and a reader scanning only for dollars at risk would pass over it.
 
-**Commercial Improved property is 33.2% of the acreage and 70.2% of the value.** Just 1,424 parcels carry roughly seven dollars in ten of Lincoln's floodplain exposure. If mitigation money follows value, it follows those parcels.
+**Commercial Improved property is 33.1% of the acreage and 70.2% of the value.** Just 1,424 parcels carry roughly seven dollars in ten of Lincoln's floodplain exposure. If mitigation money follows value, it follows those parcels.
 
 ### Why the agricultural share is so small
 
-Agricultural land in the 1% floodplain amounts to **1,407 acres, 7.1% of the parcel acreage, holding $11.7 million, or 0.3% of the value.** The large agricultural parcels along Salt Creek lie outside the corporate limit and belong to a county analysis rather than a city one. Inside Lincoln the floodplain is substantially developed, and 90.1% of the value on floodplain parcels sits on improved land.
+Agricultural land in the 1% floodplain amounts to **1,407 acres, 7.2% of the parcel acreage, holding $11.7 million, or 0.3% of the value.** The large agricultural parcels along Salt Creek lie outside the corporate limit and belong to a county analysis rather than a city one. Inside Lincoln the floodplain is substantially developed, and 90.2% of the value on floodplain parcels sits on improved land.
 
 ## Pre-FIRM housing, and why the claim record hides it
 
 Lincoln's initial FIRM identified date is **27 April 1971**, taken from FEMA's Community Information System row for CID 315273. The column mapping was verified against two control communities before the date was used: Omaha, which shows a blank initial FHBM and an initial FIRM of 08 May 1971, and Alda, which carries all three dates. Lincoln's row shows a blank initial FHBM, initial FIRM 04/27/71, current effective map 04/16/13, regular emergency date 04/23/71, CRS entry 10/01/91, and current CRS class 5 at a 25% discount.
 
-Against that date, **1,793 of the 3,151 floodplain parcels carrying a residential year built predate the first flood map, or 56.9%.** The median year built across them is 1964, seven years before the regulatory boundary. Those 1,793 parcels carry $369.8 million in assessed value against $516.7 million for the 1,358 post-FIRM parcels.
+Against that date, **1,793 of the 3,146 floodplain parcels carrying a residential year built predate the first flood map, or 57.0%.** The median year built across them is 1964, seven years before the regulatory boundary. Those 1,793 parcels carry $369.8 million in assessed value against $513.7 million for the 1,353 post-FIRM parcels.
 
 ### The record and the stock disagree sharply
 
@@ -167,13 +167,13 @@ Against that date, **1,793 of the 3,151 floodplain parcels carrying a residentia
 | Post-FIRM | 164 ($2,108k) | 77 ($288k) | 241 | 87.6% |
 | Pre-FIRM | 30 ($218k) | 4 ($17k) | 34 | 12.4% |
 
-Pre-FIRM structures make up 56.9% of the floodplain's dated residential stock but only 12.4% of its claimants. That is a discrepancy of more than four-fold and it points one way.
+Pre-FIRM structures make up 57.0% of the floodplain's dated residential stock but only 12.4% of its claimants. That is a discrepancy of more than four-fold and it points one way.
 
 The most likely explanation is insurance visibility rather than physical risk. Mandatory purchase attaches to federally backed mortgages, and the oldest housing is the most likely to be owned outright, so pre-FIRM structures are systematically under-represented in any NFIP-derived dataset. Their losses are absorbed privately, through disaster assistance, or not at all, and they never enter the claims file.
 
-This matters for mitigation targeting. A program scoped from claims data will concentrate on post-FIRM construction, which is elevated to the standard in force when it was built, and will systematically skip the pre-FIRM stock that has no elevation requirement behind it. The 466 pre-FIRM structures identified here are a candidate list that the claim record will never surface.
+This matters for mitigation targeting. A program scoped from claims data will concentrate on post-FIRM construction, which is elevated to the standard in force when it was built, and will systematically skip the pre-FIRM stock that has no elevation requirement behind it. The 1,793 pre-FIRM parcels identified here are a candidate list that the claim record will never surface.
 
-Two honest caveats. The policy extract pulled for this report carries no pre-FIRM flag, so the under-insurance step is an inference from the mandatory purchase rule and not a measured penetration rate; confirming it needs the pre-FIRM field from the policy file. And the 56.9% covers residential structures only, for reasons the next section sets out.
+Two honest caveats. The policy extract pulled for this report carries no pre-FIRM flag, so the under-insurance step is an inference from the mandatory purchase rule and not a measured penetration rate; confirming it needs the pre-FIRM field from the policy file. And the 57.0% covers residential structures only, for reasons the next section sets out.
 
 ## Data defects worth knowing about
 
@@ -181,9 +181,9 @@ Anyone rebuilding this analysis from the same sources will hit these. Several ar
 
 | Defect | Effect | Workaround |
 | --- | --- | --- |
-| Assessor `RESYRBLT` is heavily defaulted to round years | In the floodplain parcels, 1900 appears 370 times, 1910 164 times and 1920 144 times. Round decade years are 1,055 of 3,151 records, 33.5% | Use the field only for a pre-FIRM or post-FIRM split, never for a median, a decade histogram, or a depreciation curve |
+| Assessor `RESYRBLT` is heavily defaulted to round years | In the floodplain parcels, 1900 appears 370 times, 1910 164 times and 1920 144 times. Round decade years are 1,054 of 3,146 records, 33.5% | Use the field only for a pre-FIRM or post-FIRM split, never for a median, a decade histogram, or a depreciation curve |
 | `USEDSCRP` comes back empty | The Assessor parcel service lists a land use description field in its schema and returns null on every record, so a land use breakdown by use code is not available from it | Use `CLASSDSCRP`, which is populated, or join the use code from a different Assessor service |
-| `RESYRBLT` is residential-only | 2,958 of the 6,109 floodplain parcels carry no year at all, 48.4%. Some are genuinely unimproved, but every improved commercial, public and institutional parcel is also blank, because the field only ever describes residential structures | Join building-level records, or treat all non-residential vintage as unknown rather than absent |
+| `RESYRBLT` is residential-only | 2,900 of the 6,046 floodplain parcels carry no year at all, 48.0%. Some are genuinely unimproved, but 1,422 of the 1,424 Commercial Improved parcels are also blank, because the field describes residential structures | Join building-level records, or treat all non-residential vintage as unknown rather than absent |
 | `reportedCity` is redacted in `NfipClaims` | Every Lancaster County record returns the literal string `Currently Unavailable`, so a city-name filter silently returns zero rows rather than an error | Filter on `nfipRatedCommunityNumber eq '315273'` or `countyCode eq '31109'` |
 | `FimaNfipClaims` no longer exists | The OpenFEMA v2 endpoint returns HTTP 404 | The dataset is `NfipClaims` v3; enumerate current names from `api/open/v1/DataSets` |
 | Sentinel construction dates | `originalConstructionDate` in the Lincoln claims file ranges from 1492 to 2013 | Screen the lower tail before computing any age statistic |
@@ -217,7 +217,7 @@ The assessment basis also distorts across classes. Nebraska assesses most real p
 
 Nothing here counts buildings. A parcel may hold none, one, or many, and the gap runs both ways. Condominium units are the clearest case: 8,310 floodplain parcel records sit on 8,135 distinct building footprints, so a single building can carry many separate assessment records. In the other direction, a large unimproved commercial parcel is one record and no structure at all, and unimproved land is 60% of the floodplain acreage. Parcel counts in this report are counts of assessment records, not of buildings or of households.
 
-### No elevations, and nearly half the SFHA has no base flood elevation at all
+### No structure elevations, though nearly all of the city's SFHA has a base flood elevation
 
 There are no first-floor elevations in this analysis and no depth grid, so nothing here identifies which structures take water in a 1% event. A house with three feet of freeboard and one three feet below BFE are counted identically.
 
@@ -262,8 +262,8 @@ That sharpens how the rainfall gap should be stated. It is not that Lincoln maps
 | Confirm the levee mapping treatment | Decides whether these polygons describe residual risk or mapped hazard | FIS hydraulics narrative for the Salt Creek reach | Low |
 | Structure-level join with first-floor elevations | Converts exposure into something a benefit-cost analysis can use | Building footprints plus elevation certificates | High |
 | Pre-FIRM flag from the policy file | Turns the under-insurance inference into a measured penetration rate | `NfipPolicies` v3 pre-FIRM field | Low |
-| Area-weighted parcel clip | Replaces the 4.5x bracket with a point estimate | Local geometry clip outside the REST API | Medium |
-| Detailed study for Zone A | 42.7% of SFHA acreage has no base flood elevation | FEMA map revision | Beyond local scope |
+| Area-weighted parcel clip | Replaces the 3.6x bracket on the 1% floodplain, and the 11.4x bracket on the 0.2% band, with point estimates | Local geometry clip outside the REST API | Medium |
+| Detailed study for Zone A | 56% of the countywide SFHA has no base flood elevation. Inside the city it is 1.2%, or 140 acres | FEMA map revision | Beyond local scope |
 
 The first row is the recommendation. Lincoln's regulatory floodplain describes riverine Salt Creek flooding, its CRS Class 5 standing is among the best in the state, and its levee carries a known and disclosed 2% design limit. None of that addresses the mechanism behind most of its paid claims.
 
@@ -285,10 +285,10 @@ These are the items that need a policy choice or a budget line.
 
 These are operational and affect day-to-day administration.
 
-- **Reconcile floodplain acreage to a jurisdictional boundary.** Acreage computed on a coordinate rectangle, as here, will not match any figure the city, county or LPSNRD publishes. Agreeing on one boundary makes every future number comparable.
+- **Reconcile floodplain acreage to a jurisdictional boundary.** The figures here are clipped to the corporate limit. Acreage for the county, the extraterritorial jurisdiction or the LPSNRD district describes a different area and will not match. Agreeing on one boundary makes every future number comparable.
 - **Do not use the assessor year-built field for substantial improvement work.** Round decade years make up 33.5% of floodplain records carrying a date, and 1900 alone appears 370 times. Construction date drives substantial improvement and substantial damage determinations, and this field cannot carry that weight.
-- **Close the non-residential construction-date gap.** Roughly 270 improved non-residential parcels in the SFHA carry no construction date at all, including 137 Service and 136 Public Use records. Building-level records are needed before those parcels can be administered consistently.
-- **Recognize that Zone A permitting has no elevation to work against.** 11,976 acres, 42.7% of the mapped SFHA, is approximate study with no base flood elevation determined. Staff issuing permits there have no published BFE to apply.
+- **Close the non-residential construction-date gap.** Of the 1,424 Commercial Improved parcels touching the SFHA, 1,422 carry no construction date in the parcel layer. Building-level records are needed before those parcels can be administered consistently.
+- **Know where Zone A permitting has no elevation to work against.** Inside the city that is 140 acres, 1.2% of the SFHA, mapped by approximate study with no base flood elevation determined. Countywide it is 38,669 acres, or 56%, so the question grows as the city annexes outward.
 - **Build an elevation certificate repository.** Only 18 of 275 claims carry an elevation difference against BFE. Every certificate captured at permit time compounds in value, supports future mitigation applications, and earns CRS credit.
 - **Inspect the 67 levee drainage penetrations, starting with the seven rated Unacceptable.** All 67 already carry a station, length, barrel size, material, gate type, status and an inspection score in the city's own GIS layer, and none of them is rated Acceptable. Penetrations and their closures are a standard levee failure mode, and the inventory exists today.
 
