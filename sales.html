@@ -45,6 +45,34 @@ figcaption{color:#6b7280;font-size:8.5pt;margin-top:.4em;line-height:1.4}
 footer{margin-top:1.8em;padding-top:.8em;color:#6b7280;font-size:8.5pt;
  border-top:1px solid #d8dce2}
 @page{margin:16mm 15mm}
+@media screen{
+ body{font-size:17px;line-height:1.62;-webkit-text-size-adjust:100%}
+ nav.bar{display:block;border-bottom:1px solid #d8dce2;background:#fff}
+ nav.bar div{max-width:860px;margin:0 auto;padding:11px 22px;display:flex;gap:14px;align-items:baseline;font-size:14px}
+ nav.bar a{text-decoration:none;font-weight:600;letter-spacing:.06em}
+ nav.bar span{color:#5c6270}
+ main{max-width:860px;margin:0 auto;padding:30px 22px 40px}
+ h1{font-size:2.05rem;margin:.4em 0 .15em}
+ .sub{font-size:1rem;margin:0 0 1.8em}
+ h2{font-size:1.42rem;margin:2.1em 0 .55em;padding-top:1.1em}
+ h3{font-size:1.08rem;margin:1.7em 0 .4em}
+ li{margin:.42em 0}
+ .tw{overflow-x:auto;margin:1.3em 0}
+ table{font-size:.88rem;min-width:460px}
+ th,td{padding:9px 13px}
+ .chart{margin:1.7em 0;overflow-x:auto}
+ .chart svg{min-width:600px}
+ figcaption{font-size:.82rem}
+ footer{max-width:860px;margin:0 auto;padding:24px 22px 70px;font-size:.84rem}
+}
+@media screen and (max-width:620px){
+ body{font-size:16px}
+ h1{font-size:1.6rem}
+ h2{font-size:1.22rem}
+ main{padding:22px 16px 40px}
+ nav.bar div{padding-left:16px;padding-right:16px}
+ footer{padding:24px 16px 60px}
+}
 </style>
 </head>
 <body>
@@ -90,11 +118,11 @@ footer{margin-top:1.8em;padding-top:.8em;color:#6b7280;font-size:8.5pt;
 <p>Sales are the Lancaster County Assessor's published sales layer, 3,761 records countywide dated November 23, 2025 through November 16, 2026. This paper uses the 3,430 located inside Lincoln's corporate limit, of which 3,340 are residential. Price per square foot, floor area, structure type and year built are the county's fields. Neighborhood was assigned by matching each sale's parcel number to the 2026 parcel layer and locating that parcel inside the city's neighborhood association boundaries. The assessment comparison uses the assessed value carried on each sale record. A fuller treatment of assessed value against sale price is in the companion paper on assessment equity.</p>
 <h2>Sources</h2>
 <p>Retrieved November 21, 2026.</p>
-<div class='tw'><table><thead><tr><th>Source</th><th>What was used</th><th>Link</th></tr></thead><tbody><tr><td>Lancaster County Assessor, published by City of Lincoln and Lancaster County GIS</td><td>Property sales layer (<code>Assessor/PropertySales/MapServer/0</code>): sale price, date, price per square foot, floor area, structure type, year built</td><td><a href="https://gis.lincoln.ne.gov/public/rest/services" rel="noopener">gis.lincoln.ne.gov</a></td></tr><tr><td>Lancaster County Assessor, same service</td><td>Tax parcels (<code>Assessor/TaxParcels/MapServer/0</code>), to place each sale and count the housing stock</td><td><a href="https://gis.lincoln.ne.gov/public/rest/services" rel="noopener">gis.lincoln.ne.gov</a></td></tr><tr><td>City of Lincoln GIS</td><td>City limits and neighborhood association boundaries</td><td><a href="https://gis.lincoln.ne.gov/public/rest/services" rel="noopener">gis.lincoln.ne.gov</a></td></tr></tbody></table></div>
+<div class='tw'><table><thead><tr><th>Source</th><th>What was used</th><th>Link</th></tr></thead><tbody><tr><td>Lancaster County Assessor, published by City of Lincoln and Lancaster County GIS</td><td>Property sales layer (<code>Assessor/PropertySales/MapServer/0</code>): sale price, date, price per square foot, floor area, structure type, year built</td><td><a href="https://gis.lincoln.ne.gov/portal/apps/webappviewer/index.html?id=8875ae0dfec743bebcda4f4271e067d1" rel="noopener">County sales map</a></td></tr><tr><td>Lancaster County Assessor, same service</td><td>Tax parcels (<code>Assessor/TaxParcels/MapServer/0</code>), to place each sale and count the housing stock</td><td><a href="https://opendata.lincoln.ne.gov/datasets/e311ff702f1b491997a770607633ab07" rel="noopener">opendata.lincoln.ne.gov</a></td></tr><tr><td>City of Lincoln GIS</td><td>City limits and neighborhood association boundaries</td><td><a href="https://opendata.lincoln.ne.gov/" rel="noopener">opendata.lincoln.ne.gov</a></td></tr></tbody></table></div>
 <h2>Where to go from here</h2>
 <div class='tw'><table><thead><tr><th>If you want to</th><th>Go to</th></tr></thead><tbody><tr><td>Look up a single sale or property</td><td><a href="https://orion.lancaster.ne.gov/" rel="noopener">Lancaster County property records</a></td></tr><tr><td>See listings, days on market and asking prices</td><td>A licensed real estate agent or the local multiple listing service. Those are not public records</td></tr><tr><td>See sales on the map</td><td><a href="index.html">starcitylincoln.org</a>, under Real estate, then "New sales and where"</td></tr><tr><td>Rerun this study</td><td>The scripts are in the project repository under tools/analysis</td></tr></tbody></table></div>
 <hr>
-<p><strong>The STARCITY papers.</strong> <a href="floodplain.html">Floodplain exposure and flood loss</a> · <a href="assessment.html">Who Lincoln over-assesses</a> · <a href="taxbase.html">Where Lincoln's property value lives</a> · <a href="sales.html">What sold in Lincoln</a> · <a href="tif.html">Lincoln's TIF districts by the numbers</a> · <a href="index.html">The map</a></p>
+<p><strong>The STARCITY papers.</strong> <a href="passing-on.html">What passes on in Lancaster County</a> · <a href="floodplain.html">Floodplain exposure and flood loss</a> · <a href="assessment.html">Who Lincoln over-assesses</a> · <a href="taxbase.html">Where Lincoln's property value lives</a> · <a href="sales.html">What sold in Lincoln</a> · <a href="tif.html">Lincoln's TIF districts by the numbers</a> · <a href="index.html">The map</a></p>
 </main>
 <footer>
 Built from public data: City of Lincoln and Lancaster County GIS, and OpenFEMA.

@@ -45,6 +45,34 @@ figcaption{color:#6b7280;font-size:8.5pt;margin-top:.4em;line-height:1.4}
 footer{margin-top:1.8em;padding-top:.8em;color:#6b7280;font-size:8.5pt;
  border-top:1px solid #d8dce2}
 @page{margin:16mm 15mm}
+@media screen{
+ body{font-size:17px;line-height:1.62;-webkit-text-size-adjust:100%}
+ nav.bar{display:block;border-bottom:1px solid #d8dce2;background:#fff}
+ nav.bar div{max-width:860px;margin:0 auto;padding:11px 22px;display:flex;gap:14px;align-items:baseline;font-size:14px}
+ nav.bar a{text-decoration:none;font-weight:600;letter-spacing:.06em}
+ nav.bar span{color:#5c6270}
+ main{max-width:860px;margin:0 auto;padding:30px 22px 40px}
+ h1{font-size:2.05rem;margin:.4em 0 .15em}
+ .sub{font-size:1rem;margin:0 0 1.8em}
+ h2{font-size:1.42rem;margin:2.1em 0 .55em;padding-top:1.1em}
+ h3{font-size:1.08rem;margin:1.7em 0 .4em}
+ li{margin:.42em 0}
+ .tw{overflow-x:auto;margin:1.3em 0}
+ table{font-size:.88rem;min-width:460px}
+ th,td{padding:9px 13px}
+ .chart{margin:1.7em 0;overflow-x:auto}
+ .chart svg{min-width:600px}
+ figcaption{font-size:.82rem}
+ footer{max-width:860px;margin:0 auto;padding:24px 22px 70px;font-size:.84rem}
+}
+@media screen and (max-width:620px){
+ body{font-size:16px}
+ h1{font-size:1.6rem}
+ h2{font-size:1.22rem}
+ main{padding:22px 16px 40px}
+ nav.bar div{padding-left:16px;padding-right:16px}
+ footer{padding:24px 16px 60px}
+}
 </style>
 </head>
 <body>
@@ -170,7 +198,7 @@ footer{margin-top:1.8em;padding-top:.8em;color:#6b7280;font-size:8.5pt;
 <ul><li><strong>Being outside the floodplain is not the same as being safe.</strong> Nearly 30% of Lincoln's flood claims came from Zones X, B and C, outside the mapped floodplain, while only 12% of flood policies cover those zones.</li><li><strong>Most flood claims here are rainfall, not Salt Creek.</strong> Sixty percent of claims are rainfall or snowmelt accumulation: water that pools, backs up and cannot drain, rather than a creek leaving its banks. A property can take that damage without being near a channel.</li><li><strong>Homeowners insurance does not cover flood.</strong> Flood coverage is a separate NFIP or private policy. Outside the SFHA it is usually inexpensive, and that is where the coverage gap is widest.</li><li><strong>In the floodplain, the city's CRS rating cuts premiums by 25%.</strong> That discount exists because of floodplain management work the city does, and it applies to NFIP policies written in Lincoln.</li><li><strong>Know your zone, and know your home's age.</strong> A house built before April 1971 predates Lincoln's first flood map and has no elevation requirement behind it. More than half the floodplain's residential structures with a recorded date fall in that group.</li><li><strong>One storm can be the whole story.</strong> 107 of Lincoln's 275 recorded flood claims landed on two days, 6 and 7 May 2015. Flood risk here is not a steady drip; it arrives all at once and then is quiet for years.</li></ul>
 <h2>Sources and verification log</h2>
 <h3>Sources</h3>
-<div class='tw'><table><thead><tr><th>Source</th><th>Link</th></tr></thead><tbody><tr><td>City of Lincoln and Lancaster County GIS REST services</td><td><a href="https://gis.lincoln.ne.gov/public/rest/services" rel="noopener">gis.lincoln.ne.gov</a></td></tr><tr><td>OpenFEMA dataset catalog</td><td><a href="https://www.fema.gov/api/open/v1/DataSets" rel="noopener">api/open/v1/DataSets</a></td></tr><tr><td>FEMA Community Information System, Nebraska</td><td><a href="https://www.fema.gov/cis/NE.html" rel="noopener">fema.gov/cis/NE.html</a></td></tr><tr><td>USACE National Levee Database</td><td><a href="https://levees.sec.usace.army.mil/" rel="noopener">levees.sec.usace.army.mil</a></td></tr><tr><td>Nebraska assessment levels, 350 NAC ch. 10</td><td><a href="https://www.law.cornell.edu/regulations/nebraska/350-Neb-Admin-Code-ch-10-SS-003" rel="noopener">Neb. Admin. Code ch. 10 § 003</a></td></tr><tr><td>National Weather Service, significant Nebraska floods</td><td><a href="https://www.weather.gov/safety/flood-states-ne" rel="noopener">weather.gov/safety/flood-states-ne</a></td></tr><tr><td>NWS Omaha, 7 May 2015 event archive</td><td><a href="https://www.weather.gov/oax/event_archive_20150507" rel="noopener">weather.gov/oax/event_archive_20150507</a></td></tr></tbody></table></div>
+<div class='tw'><table><thead><tr><th>Source</th><th>Link</th></tr></thead><tbody><tr><td>City of Lincoln and Lancaster County GIS REST services</td><td><a href="https://opendata.lincoln.ne.gov/" rel="noopener">opendata.lincoln.ne.gov</a></td></tr><tr><td>OpenFEMA dataset catalog</td><td><a href="https://www.fema.gov/api/open/v1/DataSets" rel="noopener">api/open/v1/DataSets</a></td></tr><tr><td>FEMA Community Information System, Nebraska</td><td><a href="https://www.fema.gov/cis/NE.html" rel="noopener">fema.gov/cis/NE.html</a></td></tr><tr><td>USACE National Levee Database</td><td><a href="https://levees.sec.usace.army.mil/" rel="noopener">levees.sec.usace.army.mil</a></td></tr><tr><td>Nebraska assessment levels, 350 NAC ch. 10</td><td><a href="https://www.law.cornell.edu/regulations/nebraska/350-Neb-Admin-Code-ch-10-SS-003" rel="noopener">Neb. Admin. Code ch. 10 § 003</a></td></tr><tr><td>National Weather Service, significant Nebraska floods</td><td><a href="https://www.weather.gov/safety/flood-states-ne" rel="noopener">weather.gov/safety/flood-states-ne</a></td></tr><tr><td>NWS Omaha, 7 May 2015 event archive</td><td><a href="https://www.weather.gov/oax/event_archive_20150507" rel="noopener">weather.gov/oax/event_archive_20150507</a></td></tr></tbody></table></div>
 <h3>Checks that passed</h3>
 <ul><li><strong>Area method.</strong> Areas are taken in EPSG:5070, an equal-area projection, with interior rings subtracted. Service <code>Shape_Area</code> values are not used: these layers publish in Web Mercator, which overstates area at this latitude by roughly three quarters.</li><li><strong>FEMA date provenance.</strong> The Community Information System column order was verified against two controls before Lincoln's row was read: Omaha, with a blank initial FHBM and an initial FIRM of 08 May 1971, and Alda, carrying all three dates.</li><li><strong>Join reproducibility.</strong> The parcel join was run twice, once counting any geometric intersection and once requiring more than one square metre of overlap. The two differed by 103 parcels out of 8,413, which is the set that shares a boundary line with a flood polygon without overlapping it. The stricter result is the one reported.</li><li><strong>Pagination integrity.</strong> Paged record totals were checked against the server's own <code>returnCountOnly</code> figure for each layer. The parcel layer reported 122,748 records and 122,748 were received.</li></ul>
 <h3>Checks that constrained the findings</h3>

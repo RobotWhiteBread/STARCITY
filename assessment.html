@@ -45,6 +45,34 @@ figcaption{color:#6b7280;font-size:8.5pt;margin-top:.4em;line-height:1.4}
 footer{margin-top:1.8em;padding-top:.8em;color:#6b7280;font-size:8.5pt;
  border-top:1px solid #d8dce2}
 @page{margin:16mm 15mm}
+@media screen{
+ body{font-size:17px;line-height:1.62;-webkit-text-size-adjust:100%}
+ nav.bar{display:block;border-bottom:1px solid #d8dce2;background:#fff}
+ nav.bar div{max-width:860px;margin:0 auto;padding:11px 22px;display:flex;gap:14px;align-items:baseline;font-size:14px}
+ nav.bar a{text-decoration:none;font-weight:600;letter-spacing:.06em}
+ nav.bar span{color:#5c6270}
+ main{max-width:860px;margin:0 auto;padding:30px 22px 40px}
+ h1{font-size:2.05rem;margin:.4em 0 .15em}
+ .sub{font-size:1rem;margin:0 0 1.8em}
+ h2{font-size:1.42rem;margin:2.1em 0 .55em;padding-top:1.1em}
+ h3{font-size:1.08rem;margin:1.7em 0 .4em}
+ li{margin:.42em 0}
+ .tw{overflow-x:auto;margin:1.3em 0}
+ table{font-size:.88rem;min-width:460px}
+ th,td{padding:9px 13px}
+ .chart{margin:1.7em 0;overflow-x:auto}
+ .chart svg{min-width:600px}
+ figcaption{font-size:.82rem}
+ footer{max-width:860px;margin:0 auto;padding:24px 22px 70px;font-size:.84rem}
+}
+@media screen and (max-width:620px){
+ body{font-size:16px}
+ h1{font-size:1.6rem}
+ h2{font-size:1.22rem}
+ main{padding:22px 16px 40px}
+ nav.bar div{padding-left:16px;padding-right:16px}
+ footer{padding:24px 16px 60px}
+}
 </style>
 </head>
 <body>
@@ -125,7 +153,7 @@ footer{margin-top:1.8em;padding-top:.8em;color:#6b7280;font-size:8.5pt;
 <p>The first version of this paper said assessments fail the equity standard. Running the same sales through the University of Chicago's open method showed that result depends on homes built in 2024 or later, many assessed before they were finished. With those set aside the standard is met. The summary, the comparison section and the advice to the council were rewritten to say so. The figures for all 3,340 sales are unchanged and still shown.</p>
 <h2>Sources</h2>
 <p>Retrieved November 21, 2026.</p>
-<div class='tw'><table><thead><tr><th>Source</th><th>What was used</th><th>Link</th></tr></thead><tbody><tr><td>Lancaster County Assessor, published by City of Lincoln and Lancaster County GIS</td><td>Property sales layer (<code>Assessor/PropertySales/MapServer/0</code>): sale price, sale date, validity code, assessed value, structure type, year built, neighborhood group</td><td><a href="https://gis.lincoln.ne.gov/public/rest/services" rel="noopener">gis.lincoln.ne.gov</a></td></tr><tr><td>City of Lincoln GIS</td><td>City limits (<code>Planning/LincolnLimits/MapServer/3</code>), used to keep sales inside the corporate limit</td><td><a href="https://gis.lincoln.ne.gov/public/rest/services" rel="noopener">gis.lincoln.ne.gov</a></td></tr><tr><td>City of Lincoln GIS</td><td>1930s Home Owners' Loan Corporation grade areas (<code>Planning/CompPlan2050/MapServer/5</code>)</td><td><a href="https://gis.lincoln.ne.gov/public/rest/services" rel="noopener">gis.lincoln.ne.gov</a></td></tr><tr><td>International Association of Assessing Officers</td><td>Standard on Ratio Studies: the acceptable ranges for level, COD and PRD</td><td><a href="https://www.iaao.org/" rel="noopener">iaao.org</a></td></tr></tbody></table></div>
+<div class='tw'><table><thead><tr><th>Source</th><th>What was used</th><th>Link</th></tr></thead><tbody><tr><td>Lancaster County Assessor, published by City of Lincoln and Lancaster County GIS</td><td>Property sales layer (<code>Assessor/PropertySales/MapServer/0</code>): sale price, sale date, validity code, assessed value, structure type, year built, neighborhood group</td><td><a href="https://gis.lincoln.ne.gov/portal/apps/webappviewer/index.html?id=8875ae0dfec743bebcda4f4271e067d1" rel="noopener">County sales map</a></td></tr><tr><td>City of Lincoln GIS</td><td>City limits (<code>Planning/LincolnLimits/MapServer/3</code>), used to keep sales inside the corporate limit</td><td><a href="https://opendata.lincoln.ne.gov/datasets/7b8320305fb849ae9bf67a2a76102a64" rel="noopener">opendata.lincoln.ne.gov</a></td></tr><tr><td>City of Lincoln GIS</td><td>1930s Home Owners' Loan Corporation grade areas (<code>Planning/CompPlan2050/MapServer/5</code>)</td><td><a href="https://opendata.lincoln.ne.gov/" rel="noopener">opendata.lincoln.ne.gov</a></td></tr><tr><td>International Association of Assessing Officers</td><td>Standard on Ratio Studies: the acceptable ranges for level, COD and PRD</td><td><a href="https://www.iaao.org/" rel="noopener">iaao.org</a></td></tr></tbody></table></div>
 <h2>Where to go from here</h2>
 <div class='tw'><table><thead><tr><th>If you want to</th><th>Go to</th></tr></thead><tbody><tr><td>Look up your own assessed value</td><td><a href="https://orion.lancaster.ne.gov/" rel="noopener">Lancaster County property records</a></td></tr><tr><td>Protest a valuation</td><td>Lancaster County Board of Equalization, through the County Clerk at <a href="https://www.lancaster.ne.gov/" rel="noopener">lancaster.ne.gov</a>. Nebraska's protest window is in June</td></tr><tr><td>Ask how values are set</td><td>Lancaster County Assessor/Register of Deeds, through <a href="https://www.lancaster.ne.gov/" rel="noopener">lancaster.ne.gov</a></td></tr><tr><td>See the state's own measurement of the county</td><td>Nebraska Department of Revenue, Property Assessment Division, Reports and Opinions, at <a href="https://revenue.nebraska.gov/PAD" rel="noopener">revenue.nebraska.gov</a></td></tr><tr><td>Rerun this study</td><td>The scripts are in the project repository under tools/analysis</td></tr></tbody></table></div>
 <hr>

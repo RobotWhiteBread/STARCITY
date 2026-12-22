@@ -45,16 +45,44 @@ figcaption{color:#6b7280;font-size:8.5pt;margin-top:.4em;line-height:1.4}
 footer{margin-top:1.8em;padding-top:.8em;color:#6b7280;font-size:8.5pt;
  border-top:1px solid #d8dce2}
 @page{margin:16mm 15mm}
+@media screen{
+ body{font-size:17px;line-height:1.62;-webkit-text-size-adjust:100%}
+ nav.bar{display:block;border-bottom:1px solid #d8dce2;background:#fff}
+ nav.bar div{max-width:860px;margin:0 auto;padding:11px 22px;display:flex;gap:14px;align-items:baseline;font-size:14px}
+ nav.bar a{text-decoration:none;font-weight:600;letter-spacing:.06em}
+ nav.bar span{color:#5c6270}
+ main{max-width:860px;margin:0 auto;padding:30px 22px 40px}
+ h1{font-size:2.05rem;margin:.4em 0 .15em}
+ .sub{font-size:1rem;margin:0 0 1.8em}
+ h2{font-size:1.42rem;margin:2.1em 0 .55em;padding-top:1.1em}
+ h3{font-size:1.08rem;margin:1.7em 0 .4em}
+ li{margin:.42em 0}
+ .tw{overflow-x:auto;margin:1.3em 0}
+ table{font-size:.88rem;min-width:460px}
+ th,td{padding:9px 13px}
+ .chart{margin:1.7em 0;overflow-x:auto}
+ .chart svg{min-width:600px}
+ figcaption{font-size:.82rem}
+ footer{max-width:860px;margin:0 auto;padding:24px 22px 70px;font-size:.84rem}
+}
+@media screen and (max-width:620px){
+ body{font-size:16px}
+ h1{font-size:1.6rem}
+ h2{font-size:1.22rem}
+ main{padding:22px 16px 40px}
+ nav.bar div{padding-left:16px;padding-right:16px}
+ footer{padding:24px 16px 60px}
+}
 </style>
 </head>
 <body>
 <nav class="bar"><div><a href="./">&#8592; STARCITY</a><span>Lincoln, Nebraska in 3D</span></div></nav>
 <main>
 <h1>The STARCITY Papers</h1>
-<p class="sub">Lincoln, Nebraska · December 7, 2026</p>
+<p class="sub">Lincoln, Nebraska · December 22, 2026</p>
 <h2>Lincoln, measured from its own public data</h2>
 <p>Each paper below takes a public dataset the city or county already publishes and adds it up in a way that is hard to do by hand. Every one states its method and its limits. None names a property owner or an address. The campaign paper names donors and committees only as the state publishes them.</p>
-<div class='tw'><table><thead><tr><th>Paper</th><th>What it finds</th><th>Read</th></tr></thead><tbody><tr><td><strong>Floodplain exposure and flood loss</strong></td><td>8,310 parcels and $5.64 billion of assessed value, 12.71% of the roll, touch the mapped floodplain.</td><td><a href="floodplain.html">Web</a> · <a href="Lincoln-Floodplain-Report.pdf">PDF</a></td></tr><tr><td><strong>Who Lincoln over-assesses, and who it does not</strong></td><td>Assessments pass the level and consistency standards. The equity standard fails only when newly built homes are counted; without them it passes, with a small tilt left at the two ends of the market.</td><td><a href="assessment.html">Web</a> · <a href="Lincoln-Assessment-Equity.pdf">PDF</a></td></tr><tr><td><strong>Where Lincoln's property value lives</strong></td><td>A tenth of the parcel land holds 42% of the assessed value. Downtown is assessed at $7.9 million an acre.</td><td><a href="taxbase.html">Web</a> · <a href="Lincoln-Property-Value.pdf">PDF</a></td></tr><tr><td><strong>What sold in Lincoln</strong></td><td>3,340 home sales in twelve months at a median of $320,000. Fewer than one in ten closed under $200,000.</td><td><a href="sales.html">Web</a> · <a href="Lincoln-Home-Sales.pdf">PDF</a></td></tr><tr><td><strong>Lincoln's TIF districts by the numbers</strong></td><td>89 active projects hold $1.29 billion of excess value, about $22.9 million a year in property tax at the 2024 levy.</td><td><a href="tif.html">Web</a> · <a href="Lincoln-TIF.pdf">PDF</a></td></tr><tr><td><strong>Who paid for Lincoln's city campaigns</strong></td><td>$1,068,502 in independent spending is on file for the 2023 and 2025 mayor and City Council races, from 8 groups. For 3 of them the public record stops at the group's name.</td><td><a href="campaign.html">Web</a></td></tr><tr><td><strong>Lincoln and the rest of Lancaster County</strong></td><td>Lincoln holds 83% of the county's assessed value on 11% of its parcel land. Homes outside the city pay a lower rate and a higher typical bill.</td><td><a href="county.html">Web</a></td></tr><tr><td><strong>Votes and the ground they come from</strong></td><td>Eighteen votes from 2011 to 2025. Party races follow home value. Local taxes and bonds do not. Turnout in city elections is half again higher where homes cost more.</td><td><a href="votes.html">Web</a></td></tr></tbody></table></div>
+<div class='tw'><table><thead><tr><th>Paper</th><th>What it finds</th><th>Read</th></tr></thead><tbody><tr><td><strong>Floodplain exposure and flood loss</strong></td><td>8,310 parcels and $5.64 billion of assessed value, 12.71% of the roll, touch the mapped floodplain.</td><td><a href="floodplain.html">Web</a> · <a href="Lincoln-Floodplain-Report.pdf">PDF</a></td></tr><tr><td><strong>Who Lincoln over-assesses, and who it does not</strong></td><td>Assessments pass the level and consistency standards. The equity standard fails only when newly built homes are counted; without them it passes, with a small tilt left at the two ends of the market.</td><td><a href="assessment.html">Web</a> · <a href="Lincoln-Assessment-Equity.pdf">PDF</a></td></tr><tr><td><strong>Where Lincoln's property value lives</strong></td><td>A tenth of the parcel land holds 42% of the assessed value. Downtown is assessed at $7.9 million an acre.</td><td><a href="taxbase.html">Web</a> · <a href="Lincoln-Property-Value.pdf">PDF</a></td></tr><tr><td><strong>What sold in Lincoln</strong></td><td>3,340 home sales in twelve months at a median of $320,000. Fewer than one in ten closed under $200,000.</td><td><a href="sales.html">Web</a> · <a href="Lincoln-Home-Sales.pdf">PDF</a></td></tr><tr><td><strong>Lincoln's TIF districts by the numbers</strong></td><td>89 active projects hold $1.29 billion of excess value, about $22.9 million a year in property tax at the 2024 levy.</td><td><a href="tif.html">Web</a> · <a href="Lincoln-TIF.pdf">PDF</a></td></tr><tr><td><strong>What passes on in Lancaster County</strong></td><td>In 2025, 37% of title changes had no sale, and the most common route was into a trust. At least $666 million passed to heirs in a year.</td><td><a href="passing-on.html">Web</a> · <a href="Lincoln-What-Passes-On.pdf">PDF</a></td></tr><tr><td><strong>Who paid for Lincoln's city campaigns</strong></td><td>$1,068,502 in independent spending is on file for the 2023 and 2025 mayor and City Council races, from 8 groups. For 3 of them the public record stops at the group's name.</td><td><a href="campaign.html">Web</a></td></tr><tr><td><strong>Lincoln and the rest of Lancaster County</strong></td><td>Lincoln holds 83% of the county's assessed value on 11% of its parcel land. Homes outside the city pay a lower rate and a higher typical bill.</td><td><a href="county.html">Web</a></td></tr><tr><td><strong>Votes and the ground they come from</strong></td><td>Eighteen votes from 2011 to 2025. Party races follow home value. Local taxes and bonds do not. Turnout in city elections is half again higher where homes cost more.</td><td><a href="votes.html">Web</a></td></tr></tbody></table></div>
 <p>Each paper carries its own publication date and the date its data was retrieved, and each ends with its sources and where to go next.</p>
 <p><strong><a href="gaps.html">Where the city's data stops</a></strong>, and what would fill each gap.</p>
 <p><strong><a href="verification.html">How these papers were checked</a></strong>, including what the checks found and what was corrected.</p>
