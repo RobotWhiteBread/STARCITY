@@ -268,6 +268,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lincoln Floodplain Exposure and Flood Loss · STARCITY</title>
 <meta name="description" content="Where Lincoln, Nebraska actually takes flood damage: 275 NFIP claims, the 1% and 0.2% floodplains joined to every parcel, and what city council, city staff and residents should focus on. Built from City of Lincoln GIS and OpenFEMA data.">
+<link rel="canonical" href="https://starcitylincoln.org/floodplain.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Lincoln Floodplain Exposure and Flood Loss">
 <meta property="og:description" content="Most of Lincoln's flood claims are rainfall, not Salt Creek, and nearly a third come from outside the mapped floodplain. A technical report built from public data.">

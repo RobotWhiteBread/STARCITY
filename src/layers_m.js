@@ -50,10 +50,24 @@ function sgList(){const n=lincolnNow(),h=n.sec/3600,out=[],U=sgUsed(),nowMs=Date
 // once a topic is chosen the row becomes that topic: every one of its views stays one tap away and its layers stack, with any other layer and the compare table at the end
 function sgTopic(){const I=INTENT.find(q=>q[0]===SG.topic);if(!I)return null;const out=[{t:'‹ All',c:'ctx',fn:()=>{SG.topic=null;sgDraw(true)}}];for(const [label,fn,id] of I[3]){const L=id?DL.get(id):null;out.push({t:label,c:(L&&L.on)||(!id&&SG.pick===SG.topic+'|'+label)?'on':'',fn:()=>{if(!id)SG.pick=SG.topic+'|'+label;fn();setTimeout(()=>sgDraw(true),80)}})}
   out.push({t:'+ Any layer',c:'ctx',fn:()=>openSheet(LAYS,0)});if(SG.topic!=='data')out.push({t:'Compare',c:'ctx',fn:()=>openSheet(CMPS,0)});return out}
-function sgDraw(force){const now=performance.now();if(!force&&now-SG.at<(SG.topic?900:30000))return;SG.at=now;const L=(SG.topic&&sgTopic())||sgList(),key=L.map(q=>q.t+(q.c||'')).join('|');if(key===SG.key)return;SG.key=key;const host=$('sugg');host.textContent='';
-  for(const q of L){const b=document.createElement('button');b.className='btn'+(q.c?' '+q.c:'');b.textContent=q.t;b.onclick=()=>{lastInput=performance.now();q.fn()};host.appendChild(b)}}
+// ---- a row of buttons wider than the screen: arrows at both ends, plus drag, wheel, swipe and the arrow keys
+function slideRow(id,what){const r=$(id);if(!r||r.slSync)return;const w=document.createElement('div');w.className='slw';r.parentNode.insertBefore(w,r);w.appendChild(r);r.classList.add('slr');
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mk=(c,t,label)=>{const b=document.createElement('button');b.className='slb '+c;b.setAttribute('aria-label',label);b.innerHTML='<span aria-hidden="true">'+t+'</span>';w.appendChild(b);return b},L=mk('l','‹','Show earlier '+what),R=mk('r','›','Show more '+what);
+  const room=()=>r.scrollWidth-r.clientWidth,go=dir=>{const step=Math.max(160,r.clientWidth*.72),x=Math.max(0,Math.min(room(),r.scrollLeft+dir*step));r.scrollTo({left:x<70?0:x>room()-70?room():x,behavior:calm?'auto':'smooth'});lastInput=performance.now()};
+  r.slSync=()=>{const m=room(),a=m>4&&r.scrollLeft>4,b=m>4&&r.scrollLeft<m-4;L.classList.toggle('on',a);R.classList.toggle('on',b);r.style.setProperty('--fl',a?'30px':'0px');r.style.setProperty('--fr',b?'30px':'0px')};
+  L.onclick=()=>go(-1);R.onclick=()=>go(1);r.addEventListener('scroll',r.slSync,{passive:true});addEventListener('resize',r.slSync);if(window.ResizeObserver)new ResizeObserver(r.slSync).observe(r);
+  r.addEventListener('wheel',e=>{if(room()<5)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;e.preventDefault();r.scrollLeft+=e.deltaMode===1?d*32:d},{passive:false});
+  // a mouse can drag the row. A short press still clicks the button under it
+  let s=null,moved=false;r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||room()<5)return;s={x:e.clientX,l:r.scrollLeft,id:e.pointerId};moved=false});
+  addEventListener('pointermove',e=>{if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x;if(!moved&&Math.abs(dx)>6){moved=true;r.classList.add('drag')}if(moved)r.scrollLeft=s.l-dx});
+  const end=e=>{if(!s||e.pointerId!==s.id)return;s=null;if(moved){r.classList.remove('drag');setTimeout(()=>{moved=false},60)}};addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  r.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);r.addEventListener('dragstart',e=>e.preventDefault());
+  r.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const B=[...r.querySelectorAll('button')],k=B.indexOf(document.activeElement)+(e.key==='ArrowRight'?1:-1);e.stopPropagation();e.preventDefault();if(B[k]){B[k].focus({preventScroll:true});B[k].scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'})}});
+  r.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches(':focus-visible')){const a=e.target.getBoundingClientRect(),b=r.getBoundingClientRect();if(a.left<b.left+40)r.scrollLeft-=b.left+40-a.left;else if(a.right>b.right-40)r.scrollLeft+=a.right-b.right+40}});r.slSync()}
+function sgDraw(force){const now=performance.now();if(!force&&now-SG.at<(SG.topic?900:30000))return;SG.at=now;const L=(SG.topic&&sgTopic())||sgList(),key=L.map(q=>q.t+(q.c||'')).join('|');if(key===SG.key)return;SG.key=key;const host=$('sugg'),keep=SG.tp===SG.topic?host.scrollLeft:0;SG.tp=SG.topic;host.textContent='';
+  for(const q of L){const b=document.createElement('button');b.className='btn'+(q.c?' '+q.c:'');b.textContent=q.t;b.onclick=()=>{lastInput=performance.now();q.fn()};host.appendChild(b)}host.scrollLeft=keep;if(host.slSync)host.slSync()}
 function nowTap(){sgUse('now');setLive(true);pulseCard();sgDraw(true)}
-function frontInit(){$('bNow').onclick=nowTap;
+function frontInit(){$('bNow').onclick=nowTap;slideRow('sugg','reasons to be here');slideRow('chips','places');
   // on a phone the button grid starts folded, so the map shows: Search and Menu stay, and the row of reasons leads everywhere else
   if(innerWidth<700){$('tools').classList.add('shut');$('bMenu').setAttribute('aria-expanded','false');menuLabel()}
   $('bNow').classList.toggle('on',liveOn);sgDraw(true);setInterval(()=>sgDraw(false),15000)}

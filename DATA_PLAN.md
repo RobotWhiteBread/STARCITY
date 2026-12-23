@@ -72,7 +72,9 @@ Nothing here is stored. Each feed was checked from the public website address to
 
 | What | Source | When it is read |
 |---|---|---|
-| Current weather | National Weather Service, `api.weather.gov` (station KLNK) | when the page opens, then every 3 minutes |
+| Current weather | National Weather Service, `api.weather.gov` (station KLNK) | when the page opens, then every 3 minutes, or every 5 while Weather is on |
+| Newest airport wind | Iowa Environmental Mesonet, `mesonet.agron.iastate.edu/api/1/currents.json` (station LNK), the same airport sensor, often sooner | with the current weather |
+| Wind at 260, 390 and 590 feet | Open-Meteo forecast model, `api.open-meteo.com` | when the wind is drawn, at most every 15 minutes |
 | Weather alerts | National Weather Service alerts for Lincoln | when the page opens, then every 3 minutes |
 | Forecast | National Weather Service grid forecast (OAX 56,40) | when the weather line is tapped |
 | Radar | Iowa Environmental Mesonet NEXRAD tiles | when Weather is on |

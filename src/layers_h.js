@@ -135,8 +135,8 @@ function pbaCard(b){const m=HK.rec.mbb,w=HK.rec.wbb,links=[];bLinks(b,links);sho
 // ---- weather that loads on its own: current conditions, any alert in force, and the next few forecast periods
 async function wxDetail(){const dirs=['N','NE','E','SE','S','SW','W','NW'],w=wxNow(),F=c=>Math.round(c*9/5+32);let al=null,fc=null,err='';
   const now=()=>{if(!w||w.tC==null)return '<p>Current conditions have not loaded.</p>';const mph=w.kmh!=null?Math.round(w.kmh*.621):null,t=F(w.tC);let feel='';if(mph!=null&&t<=50&&mph>=3){const wc=Math.round(35.74+.6215*t-35.75*Math.pow(mph,.16)+.4275*t*Math.pow(mph,.16));if(wc<t-2)feel=` · feels like ${wc}°`}
-    return `<p style="font-size:34px;font-weight:700;margin:2px 0 0">${t}°F<span style="font-size:15px;font-weight:400"> ${esc(w.desc||'')}${feel}</span></p><p class="psub">Lincoln Airport${mph!=null?` · wind ${w.dir!=null?dirs[Math.round(w.dir/45)%8]+' ':''}${mph} mph`+(w.gust?`, gusts ${Math.round(w.gust*.621)}`:''):''}</p>`};
-  const html=()=>{let s=now();
+    return `<p style="font-size:34px;font-weight:700;margin:2px 0 0">${t}°F<span style="font-size:15px;font-weight:400"> ${esc(w.desc||'')}${feel}</span></p><p class="psub">Lincoln Airport${mph!=null?' · '+wxWind(w):''}</p>`};
+  const html=()=>{let s=now();if(wxOn&&windV&&WN.dk.length)s+='<h4>Wind by height</h4>'+wnBars()+'<p class="psub">'+(wxDemo?'Preview, not real weather.':'33 feet is measured at Lincoln Airport. '+(WN.dk.some(k=>k.real)?'The rest come from a weather model for this hour.':'The rest are estimated from it.'))+'</p>';
     if(!hosted())return s+'<p>Alerts and the forecast come from the National Weather Service and load on the website copy of the map.</p>';
     if(al===null)s+='<p class="psub">Reading alerts and the forecast…</p>';
     else if(al===false)s+='';else if(al.length)s+=al.map(a=>`<p style="border-left:4px solid #ef4444;padding-left:8px"><b>${esc(a.ev)}</b>${a.until?' until '+esc(a.until):''}<br><span class="psub">${esc(a.txt)}</span></p>`).join('');

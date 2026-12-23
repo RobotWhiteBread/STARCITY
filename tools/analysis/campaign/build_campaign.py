@@ -139,6 +139,7 @@ s=re.sub(r'<meta name="description" content="[^"]*">',lambda m:f'<meta name="des
 s=re.sub(r'<meta property="og:title" content="[^"]*">',lambda m:'<meta property="og:title" content="Who Paid for Lincoln\'s City Campaigns">',s)
 s=re.sub(r'<meta property="og:description" content="[^"]*">',lambda m:f'<meta property="og:description" content="{esc(desc)}">',s)
 s=re.sub(r'<meta property="og:url" content="[^"]*">',lambda m:'<meta property="og:url" content="https://starcitylincoln.org/campaign.html">',s)
+s=re.sub(r'<link rel="canonical" href="[^"]*">',lambda m:'<link rel="canonical" href="https://starcitylincoln.org/campaign.html">',s)
 s=s.replace('https://robotwhitebread.github.io/STARCITY/og.jpg','https://starcitylincoln.org/og.jpg')
 open(os.path.join(ROOT,'campaign.html'),'w').write(s)
 print('total',money(tot),dict((k,money(v)) for k,v in byk.items()),'groups',len(G),'cands',len(rows3),'skipped',skipped)
