@@ -131,6 +131,7 @@ This is release 0.9.11. `CONTRIBUTING.md` is an open invitation to add to it. `D
 ### How Lincoln governs itself
 
 - Vote history: eight general elections from 2012 to 2026, the 2023 mayor's race and today's voter registration, as a stack of votes on every precinct. Press play to run the years. Tap a precinct for its own numbers.
+- Who votes in city elections: each precinct as tall as the ballots it cast in November, with the part that came back for the city election six months later in gold. Two pairs of years, 2022 to 2023 and 2024 to 2025. Tap a precinct for its own numbers.
 - Every district at one spot: tap anywhere and a wall rises around each district that spot votes in, from the precinct up to the Board of Regents, with who holds the seat where the city lists it.
 - The City Council, in five tabs:
   - **Who.** The four district seats and the three at-large seats, with the member the city's own district map names, the chair and vice chair, terms, pay, the mayor's veto and the five votes it takes to override it, and what voters changed on November 3, 2026.
