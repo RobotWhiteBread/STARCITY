@@ -130,7 +130,7 @@ This is release 0.9.11. `CONTRIBUTING.md` is an open invitation to add to it. `D
 
 ### How Lincoln governs itself
 
-- Vote history: five elections from 2012 to 2020 and today's voter registration, as a stack of votes on every precinct. Press play to run the years. Tap a precinct for its own numbers.
+- Vote history: eight general elections from 2012 to 2026, the 2023 mayor's race and today's voter registration, as a stack of votes on every precinct. Press play to run the years. Tap a precinct for its own numbers.
 - Every district at one spot: tap anywhere and a wall rises around each district that spot votes in, from the precinct up to the Board of Regents, with who holds the seat where the city lists it.
 - The City Council, in five tabs:
   - **Who.** The four district seats and the three at-large seats, with the member the city's own district map names, the chair and vice chair, terms, pay, the mayor's veto and the five votes it takes to override it, and what voters changed on November 3, 2026.
@@ -185,7 +185,7 @@ Real data: buildings, streets, trails, terrain, trees on the city's list, assess
 Estimates, each labeled where it appears:
 
 - Property tax is each parcel's assessed value times the 2025 levy for its tax district, from the Nebraska Department of Revenue. It leaves out credits and exemptions. It is not what anyone was billed or paid. The county's open data does not include bills or payments, so each building links to the county record that does.
-- Past election results are drawn on today's precinct lines and matched by precinct name. A precinct redrawn since may cover a slightly different area. In 2012 and 2016 the county counted early ballots countywide and not by precinct, so those stacks show votes cast at the polls. Results after 2020 are not yet published by precinct in an open format.
+- Past election results are drawn on today's precinct lines and matched by precinct name. A precinct redrawn since may cover a slightly different area. In 2012 and 2016 the county counted early ballots countywide and not by precinct, so those stacks show votes cast at the polls. Results from 2022 on come from the county's own precinct reports; the ones for 2023 and 2024 are not posted and were released on request.
 - Heights: 58,498 houses use the county assessor's story count. 13,983 buildings use Microsoft's height estimates from aerial imagery. 709 use OpenStreetMap tags and 85 are set by hand. The remaining 18,038 are guessed from type and size. Tap a building to see which.
 - Roof shapes, chimneys, parapets and rooftop equipment are generated from each outline. A house drawn with a hip roof may really have a gable.
 - Trees are drawn at the size their trunk diameter suggests. The city does not record heights. Trees inside woods that the city does not inventory are placed procedurally.
@@ -198,7 +198,7 @@ For fun: everything in the section above. Each card says so.
 What the map cannot show yet:
 
 - Live aircraft. Every free aircraft feed refuses to answer a web page. A small relay would fix that, and one is written and waiting in `relay/`.
-- Taxes actually billed or paid, and precinct results after 2020, for the reasons above.
+- Taxes actually billed or paid, for the reasons above.
 - Asking rents. There is no open live feed. The Census Bureau's data service now needs a free key, and Zillow's rent index is monthly by ZIP code. Neither is on the map yet; the Rents card says so.
 - Value and tax history for one property. The assessor publishes the current year, so the charts show the spread across the city rather than one address over time.
 - Live arrivals and departures at Lincoln Airport. The planes are examples until an airport feed or a relay exists.
@@ -231,7 +231,7 @@ The download scripts are PowerShell and run on Windows. The build scripts are Py
 - Map data © OpenStreetMap contributors, under the Open Database License (ODbL). See https://www.openstreetmap.org/copyright
 - Building footprints, parcels and assessed values (Lancaster County Assessor), trail layers and the tree inventory (Lincoln Parks and Recreation), traffic counts and crashes (Lincoln Transportation and Utilities), planning cases and permits (Lincoln and Lancaster County Planning Department), election districts, precincts and registration (Lancaster County Election Commissioner), all from the City of Lincoln and Lancaster County GIS services. The city publishes these as public open data and states no license.
 - Property tax levies from the Nebraska Department of Revenue, Property Assessment Division.
-- Precinct election results from OpenElections, gathered by volunteers from certified county results.
+- Precinct election results: 2012 to 2020 from OpenElections, gathered by volunteers from certified county results; 2022 to 2026 from the Lancaster County Election Commissioner. The tables are in `data_public/`.
 - Additional building footprints and height estimates from Microsoft US Building Footprints and Global ML Building Footprints, under the ODbL.
 - Elevation from Mapzen Terrain Tiles on AWS Open Data, which in the United States derive from USGS 3DEP.
 - Bus routes and timetables from the StarTran GTFS feed. Traffic counts on state highways from the Nebraska Department of Transportation.
