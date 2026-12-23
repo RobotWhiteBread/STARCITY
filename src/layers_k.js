@@ -8,7 +8,7 @@ const skyLabels=[];
 function labelSets(){if(walk.sky)return [skyLabels];const s=[labels,busLabels,wxLabels,lifeLabels,dlLabels,huskLabels,civLabels,festLabels,stopLabels];if(walk.on)s.push(walkLabels);if(WN.tw&&WN.tw.visible)s.push(WN.lb);return s}
 function pickMore(x,y){if(SPOT.arm){const gp=groundPoint();if(gp)spotOpen(gp.x,gp.z);return true}if(RAIN.arm){const gp=groundPoint();if(gp)rainDrop(gp.x,gp.z);return true}if(CIV.arm){const gp=groundPoint();if(gp&&Math.abs(gp.x)<8300&&Math.abs(gp.z)<8300)civicStack(gp.x,gp.z);return true}if(DM.on&&dmPick())return true;return false}
 let fmT=0,navPT=0,fmRide=null,hintT=0;
-function hintShow(t,ms){const h=$('hint');h.textContent=t;h.style.display='block';clearTimeout(hintT);hintT=setTimeout(()=>{h.style.display='none'},ms||7000)}
+function hintShow(t,ms){const h=$('hint');h.classList.remove('first');h.textContent=t;h.style.display='block';clearTimeout(hintT);hintT=setTimeout(()=>{h.style.display='none'},ms||7000)}
 // the round buttons sit above whatever card is open, so a card never covers them on a phone
 function navPlace(now){if(now-navPT<220)return;navPT=now;const c=$('card'),n=$('nav'),uz=[1,1.18,1.36][ACC.z]||1;let b=(bottomH+10)*uz;if(innerWidth<700&&c.style.display==='block'&&!walk.on)b=Math.max(b,innerHeight-c.getBoundingClientRect().top+8);if(walk.on)b=Math.max(92*uz,b);
   // worked in screen pixels, then divided by the text-size zoom, because the controls are scaled with the rest of the interface
