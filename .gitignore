@@ -35,7 +35,7 @@ __pycache__/
 places.json
 values/
 gis/
-votes/
+/votes/
 *.log
 *_done.txt
 src/data2.z

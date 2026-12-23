@@ -31,7 +31,7 @@ The goal: the most accessible and most informative citizen map any city has. Eve
 4. Trip planning on the bus: from here to there, with the walk at each end and the transfer, from the same timetable.
 5. Community safety, still by place: confirm from the city code whether Lincoln has adopted a residency ordinance, add licensed child care locations, and only then draw the distances state law allows. Add a card of reporting, advocacy and prevention resources with verified contacts. No names, photos or home addresses, ever.
 6. Accessibility, the rest of it: every control reachable by keyboard with a visible focus, a screen reader pass on the cards and sheets, and a check against WCAG 2.1 AA with the results published.
-7. Precinct results for 2022, 2024 and 2026 as soon as they are published in an open format, and turnout alongside registration.
+7. Precinct results for the 2027 city elections when the county posts them, and turnout for each election beside registration on the map.
 8. Live aircraft through the relay in `relay/`, once it is hosted.
 9. A test on real phones, with timings, and a lighter drawing mode if it runs hot.
 10. A Spanish version of the Guide and the cards, then the other languages Lincoln families speak most.

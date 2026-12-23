@@ -46,7 +46,9 @@ These are downloaded by a script, processed, and packed into `index.html`. They 
 | Precincts, registration, polling places | Lancaster County Election Commissioner through city GIS (`ElectionCommission` services and hosted `Nov2026_Polling_Places`) | precinct name, registered voters by party, polling place name and address | `get_votes.ps1`, `get_gis.ps1` | 2026-11-14 | before and after each election |
 | Council, County Board, school board, NRD, regent and community college districts | city: election boundary layers | district, office holder where the city lists one | `get_votes.ps1` | 2026-11-14 | after each election and each redistricting |
 | Legislative and congressional districts | state: `PoliticalBoundaries_2021/MapServer/4` and `1` | district, senator, population | `get_gis.ps1` | 2026-11-14 | after each election |
-| Precinct election results, 2012 to 2020 | OpenElections, `openelections-data-ne` (certified county results gathered by volunteers) | votes by candidate and precinct | `git clone` | 2020-11-03 | when newer precinct results are published openly |
+| Precinct election results, 2012 to 2020 | OpenElections, `openelections-data-ne` (certified county results gathered by volunteers) | votes by candidate and precinct | `git clone` | 2020-11-03 | nothing newer expected; later years come from the county |
+| Precinct election results, 2022 to 2026 | Lancaster County Election Commissioner: reports posted as PDFs for November 2022, April and May 2025 and November 2026; reports released on request for May 2023 and November 2024 | votes by candidate or question, registered voters and ballots cast, by precinct | `tools/analysis/votes` (`parse_precinct_report.py`, `read_posted_reports.js`, `make_public_tables.py`), kept in `data_public/` | 2026-12-23 | after each election |
+| Turnout by age, May 2023 and November 2024 | Lancaster County Election Commissioner, Percentage Voted Statistics Reports | registered voters and voters in five age groups, added up over 175 Lincoln precincts | read in a web browser, kept in `data_public/turnout_by_age_2023_2024.csv` | 2026-12-23 | when the county posts the report for another election |
 | Traffic counts | city: `LTUTraffic/CrashApp/MapServer/2`; ndot: `AnnualAverageDailyTrafficSegmentsOnSystemDOT/MapServer/0` | street name, daily count, count year, speed limit, truck count | `get_gis.ps1` | 2026-11-14 | twice a year |
 | Crashes, 2019 | city: `LTUTraffic/CrashApp/MapServer/0` | date, severity, light, surface, pedestrian and cyclist flags | `get_gis.ps1` | 2026-11-14 | when the city posts a newer year |
 | Traffic camera locations | city: `LTUTraffic/TrafficCameras/MapServer/0` | location, picture address | `get_gis.ps1` | 2026-11-14 | twice a year |
@@ -116,7 +118,7 @@ ESPN does not document or promise its feed. If it stops answering, the scores pa
 ## What is not available as open data
 
 - Property taxes billed and paid. The county's parcel layer carries those fields empty. Each building links to the county record that has them.
-- Precinct results for 2022, 2024 and 2026. The county's results site sits behind a challenge page that this project does not go around, and OpenElections has not posted them yet.
+- Precinct results for 2023 and 2024 on the county's own site. The Election Commissioner's office sent both reports on request, and they are in `data_public/`. The older results site, for 2019 and earlier, sits behind a challenge page that this project does not go around, so the precinct files for the 2011 to 2019 city votes are not mirrored here.
 - Live aircraft positions. The free feeds do not allow a web page to read them. `relay/` holds a small relay that would, if someone hosts it.
 - Live bus positions. StarTran's vehicle feed does not allow a web page to read it either.
 
@@ -139,7 +141,7 @@ The levy table is the one hand step: each November the Department of Revenue pos
 | Recordings of past meetings | LNKTV City, the city's own television channel (Cablecast public API) | Read live on the website copy | Title, date and length only. The link opens the city's own page, with the agenda beside the video. |
 | How a law is made | City Council FAQ, the City Clerk's guide to speaking, and Nebraska Revised Statute 15-404 | Written into the map | Three readings on three Mondays; the council may waive that by a two-thirds vote, never for an annexation or for redrawing its own districts. |
 | What is on its way to a vote | Lincoln and Lancaster County Planning Department, development review applications | Read live | Counted once per case, since one case can cover several pieces of ground. Only planning and zoning requests are here; the rest of the council's business is on its agenda. |
-| What voters changed on Nov 3, 2026 | Nebraska Public Media, Nebraska Examiner and KLIN reports of the results | Written into the map, marked as subject to the certified count | Even-year city elections from 2030; a two-term limit counting terms that begin in 2027. |
+| What voters changed on Nov 3, 2026 | Lancaster County Election Commissioner, Official Final Results; Nebraska Public Media, Nebraska Examiner, KLIN and WOWT for what each question does | Written into the map with the official count | Even-year city elections from 2030; a two-term limit counting terms that begin in 2027. |
 | Any city, in 3D | OpenStreetMap, through the Overpass API, and Nominatim for place names | Read live in the browser | Buildings, streets, water, parks and mapped trees. Where a building has no height mapped, the page estimates it from what kind of building it is and says so on the card. Map data © OpenStreetMap contributors, under the Open Database License. |
 
 ### Still blocked

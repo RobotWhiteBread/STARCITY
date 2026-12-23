@@ -69,7 +69,7 @@ function trayInit(){const T=$('tools'),t=document.createElement('div');t.id='tra
     if(b.id==='bTraf'){CORE.user.tr=true;CORE.tr=false;b.classList.remove('auto')}if(b.id==='bWx'){CORE.user.wx=true;CORE.wx=false;b.classList.remove('auto')}
     setTimeout(()=>{if(b.classList.contains('on')&&PANOUT[b.id])panOut(PANOUT[b.id]);trayDraw(true)},420)})}
 // ---- the core view. From bird's eye the map always shows right now: the weather as it is and traffic for this hour, with street closures read live on the website.
-// Zoom in and they step aside, unless you switched them on yourself.
+// Zoom in and they step aside, unless you switched them on yourself. They step aside too while a data view is open, so that view is seen on its own.
 const CORE={on:false,wx:false,tr:false,cl:false,user:{},told:false,top:null,t0:0};
 function coreSet(on){if(on===CORE.on)return;CORE.on=on;
   if(on){if(!wxOn&&!CORE.user.wx){CORE.wx=true;wxOn=true;$('bWx').classList.add('on','auto');loadWeather();loadAlerts();loadRadar();applyWx();drawOverlay();placeStorms()}
@@ -79,7 +79,7 @@ function coreSet(on){if(on===CORE.on)return;CORE.on=on;
   else{$('bWx').classList.remove('auto');$('bTraf').classList.remove('auto');if(CORE.wx&&wxOn){wxOn=false;$('bWx').classList.remove('on');if(wxDemo)setDemo(-1);applyWx();drawOverlay();placeStorms()}if(CORE.tr&&trafOn){trafOn=false;$('bTraf').classList.remove('on');if(traf)traf.mesh.visible=false}
     if(CORE.cl){const L=DL.get('closures');if(L&&L.on)dlSet('closures',false,true)}CORE.wx=CORE.tr=CORE.cl=false}
   trayDraw(true);dirty=true}
-function coreFrame(now){if(!CORE.t0)CORE.t0=now;if(now-CORE.t0<6000||fly||tour)return;if(walk.on||ride||rideMode||gameOn||codeOn||PX.on){if(CORE.on)coreSet(false);return}const d=camera.position.distanceTo(controls.target);if(!CORE.on&&d>8500)coreSet(true);else if(CORE.on&&d<5200)coreSet(false);
+function coreFrame(now){if(!CORE.t0)CORE.t0=now;if(now-CORE.t0<6000||fly||tour)return;if(walk.on||ride||rideMode||gameOn||codeOn||PX.on||DM.on||CIV.g||dlOn.some(L=>L.id!=='closures')){if(CORE.on)coreSet(false);return}const d=camera.position.distanceTo(controls.target);if(!CORE.on&&d>8500)coreSet(true);else if(CORE.on&&d<5200)coreSet(false);
   // a layer just switched on by hand: step back far enough to see it
   if(dlTop!==CORE.top){CORE.top=dlTop;if(dlTop&&now-lastInput<2500&&!(CORE.cl&&dlTop.id==='closures'))panOut(PANK[dlTop.def.k]||0)}}
 function coreReset(){CORE.user={};if(CORE.on){CORE.on=false;CORE.wx=CORE.tr=CORE.cl=false}for(const b of $('tools').querySelectorAll('.btn.sel'))b.classList.remove('sel');TRAY.key=''}
