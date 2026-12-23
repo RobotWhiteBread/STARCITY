@@ -44,7 +44,7 @@ function navInit(){controls.touches={ONE:-1,TWO:-1}; // touch is handled here, s
   $('nav').classList.remove('mob');
   // a short reminder of how to move, the first time
   let seen=false;try{seen=localStorage.getItem('sc_hint')==='1'}catch(e){}
-  if(!seen){const h=$('hint');h.textContent=mobile?'Drag to move · pinch to zoom · twist to turn · slide two fingers up or down to tilt':'Drag to move · scroll to zoom · right-drag or Shift-drag to turn and tilt · double-click to zoom in';
+  if(!seen){const h=$('hint');h.classList.add('first');h.textContent=mobile?'Drag to move · pinch to zoom · twist to turn · slide two fingers up or down to tilt · double tap a name to go there':'Drag to move · scroll to zoom · right-drag or Shift-drag to turn and tilt · double-click to zoom in, or double-click a name to go there';
     setTimeout(()=>{h.style.display='block';setTimeout(()=>{h.style.display='none'},9000)},2500);try{localStorage.setItem('sc_hint','1')}catch(e){}}}
 
 // ---- view knobs: a slider each for tilt and turn, for anyone who cannot drag
