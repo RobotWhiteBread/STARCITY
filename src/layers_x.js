@@ -50,9 +50,10 @@ function goTo(l,ready){clearTimeout(GO.wait);GO.last=null;const k=l.k,place=goPl
   if(k===1&&!ready&&!HOA.d&&!goHood(l)){GO.sel=l;Promise.race([hoaLoad(),new Promise(r=>setTimeout(r,500))]).then(()=>goTo(l,true));return}
   const v=viewAngles(),area=k===1||k===3&&!place?goArea(l):null,top=!!flat,T=Math.tan(camera.fov*Math.PI/360);let x=l.x,z=l.z,d,e0=36,up=0;
   if(area){e0=44;const a=(top?0:v.az)*RD,se=Math.sin((top?88.6:Math.min(58,Math.max(44,v.el)))*RD),ux=Math.cos(a),uz=-Math.sin(a),wx=Math.sin(a),wz=Math.cos(a);let u0=1e9,u1=-1e9,w0=1e9,w1=-1e9;for(const r of area.rings)for(const p of r){const u=p[0]*ux+p[1]*uz,w=p[0]*wx+p[1]*wz;u0=Math.min(u0,u);u1=Math.max(u1,u);w0=Math.min(w0,w);w1=Math.max(w1,w)}
-    // the open part of the screen: beside the card and the menu on a computer, above the card on a phone. The whole outline is fitted into it
-    const ph=innerWidth<760,tr=$('tools').getBoundingClientRect(),L=ph?8:392,R=innerWidth-(ph?8:tr.width&&!$('tools').classList.contains('shut')?tr.width+70:76),A=ph?200:112,B=innerHeight-(ph?270:Math.max(60,bottomH)+8),fw=Math.max(200,R-L),fh=Math.max(180,B-A);
-    d=Math.max(620,Math.min(15000,Math.max((u1-u0)*innerHeight/(2*T*fw*.9),(w1-w0)*se*innerHeight/(2*T*fh*.82))));const m=2*d*T/innerHeight,u=(u0+u1)/2-((L+R)/2-innerWidth/2)*m,w=(w0+w1)/2-((A+B)/2-innerHeight/2)*m/se;x=u*ux+w*wx;z=u*uz+w*wz}
+    // the open part of the screen: beside the card or above it, whichever lets the camera stay closer. The whole outline is fitted into it
+    const ph=innerWidth<760,tr=$('tools').getBoundingClientRect(),R=innerWidth-(ph?8:tr.width&&!$('tools').classList.contains('shut')?tr.width+70:76),up1=innerHeight-(ph?270:Math.max(60,bottomH)+190),open=ph?[[8,200,R,up1]]:[[392,112,R,innerHeight-Math.max(60,bottomH)-8],[12,190,R,up1]];let best=null;
+    for(const [L,A,R1,B] of open){const fw=Math.max(160,R1-L),fh=Math.max(120,B-A),q=Math.max((u1-u0)*innerHeight/(2*T*fw*.9),(w1-w0)*se*innerHeight/(2*T*fh*.82));if(!best||q<best.q)best={q,cx:(L+R1)/2,cy:(A+B)/2}}
+    d=Math.max(620,Math.min(15000,best.q));const m=2*d*T/innerHeight,u=(u0+u1)/2-(best.cx-innerWidth/2)*m,w=(w0+w1)/2-(best.cy-innerHeight/2)*m/se;x=u*ux+w*wx;z=u*uz+w*wz}
   else if(!place)d=Math.min(700,Math.max(140,v.d*.5));
   else if(k===1)d=l.pri>=700?1800:1000;else if(k===8)d=1200;else if(k===4)d=520;else if(k===6)d=1500;
   else if(k===2||k===5){const p=H.plabels.find(p=>p[0]===l.t&&Math.abs(p[1]-l.x)<2&&Math.abs(p[2]+l.z)<2);d=Math.min(3500,300+Math.sqrt(p?p[3]:60000)*1.8)}
