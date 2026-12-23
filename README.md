@@ -144,7 +144,8 @@ Property and taxes, people, getting around, places, environment and City Hall: v
 
 ### Live, on the website copy
 
-- Weather and National Weather Service alerts load on their own when the page opens. Tap the weather line for alerts and the forecast. The Weather button adds wind, rain and snow where the radar shows them, lightning, and warned areas.
+- Weather and National Weather Service alerts load on their own when the page opens. Tap the weather line for alerts and the forecast. The Weather button adds rain and snow where the radar shows them, lightning, warned areas, and the wind.
+- The wind is drawn as broad bands of moving air at four heights: 33 feet, measured at Lincoln Airport, and 260, 390 and 590 feet, from a weather model for the current hour. The harder it blows, the more bands there are, the longer and wider they get and the faster they run, and the color goes from white to deep blue, then amber from about 31 mph, red from about 40 and violet from 58. Reported gusts roll through as faster, brighter waves. Tap the wind tower at the airport to see all four speeds. The first weather preview has a slider that goes from calm to 80 mph.
 - Husker scores for volleyball, football, men's and women's basketball and baseball, as they are played, with team stats where the feed carries them. A scarlet chip appears under the title while a game is on.
 - Stream gauges, bird reports, bike share, air quality, road closures and the other city feeds.
 
@@ -166,6 +167,8 @@ The whole map is Otoe-Missouria homeland, marked with a gold line around its edg
 ### For fun, and labeled that way
 
 Giraffes and penguins at the zoo, dogs at the dog parks, cyclists on the trails, a volleyball storm that grows with the week's wins and blows with the day's wind, lake monsters and jumping fish, Sasquatch in the woods, cattle and a combine on East Campus, a giant cone on the Dairy Store, peregrine falcons over the Capitol, example planes at the airport, a credits roll of records that scrolls out of the Devaney Center and Memorial Stadium, searchlights, roses and fireworks over the Devaney Center, a touch of fall color on the trees, and Nader, the tornado who talks. On a real warning Nader says what the Weather Service says. In the preview he says he is a preview.
+
+**The Little Bluestem Star City Prix.** Nebraska's state animals (meadowlark, honeybee, white-tailed deer, channel catfish and ornate box turtle, with a mystery racer if you want one) race about 18 miles on the Jamaica North and MoPac trails, and the camera rides with whichever one you follow. The wind and weather in Lincoln at that moment change their speed. The chances shown come from practice races your own device runs, and they are worked out again as the race goes on. You can cheer, roll the dice for a mix-up, give the slow ones a head start or run the course backward. `starcitylincoln.org/#prix` opens it.
 
 ## How it is made, checked, and where the data stops
 
@@ -231,7 +234,7 @@ The download scripts are PowerShell and run on Windows. The build scripts are Py
 - Additional building footprints and height estimates from Microsoft US Building Footprints and Global ML Building Footprints, under the ODbL.
 - Elevation from Mapzen Terrain Tiles on AWS Open Data, which in the United States derive from USGS 3DEP.
 - Bus routes and timetables from the StarTran GTFS feed. Traffic counts on state highways from the Nebraska Department of Transportation.
-- Weather, alerts and forecasts from the National Weather Service. Streamflow from the USGS. Radar tiles from the Iowa Environmental Mesonet.
+- Weather, alerts and forecasts from the National Weather Service. Streamflow from the USGS. Radar tiles and the newest airport wind reading from the Iowa Environmental Mesonet. Wind above the airport and air quality from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
 - Scores from ESPN's public scoreboard feed, which ESPN does not document or promise.
 - Bird reports from iNaturalist. Observations belong to the people who made them.
 - Star positions from the Hipparcos and HYG catalogs as packaged by the d3-celestial project.

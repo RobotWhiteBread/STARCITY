@@ -79,7 +79,7 @@ function coreSet(on){if(on===CORE.on)return;CORE.on=on;
   else{$('bWx').classList.remove('auto');$('bTraf').classList.remove('auto');if(CORE.wx&&wxOn){wxOn=false;$('bWx').classList.remove('on');if(wxDemo)setDemo(-1);applyWx();drawOverlay();placeStorms()}if(CORE.tr&&trafOn){trafOn=false;$('bTraf').classList.remove('on');if(traf)traf.mesh.visible=false}
     if(CORE.cl){const L=DL.get('closures');if(L&&L.on)dlSet('closures',false,true)}CORE.wx=CORE.tr=CORE.cl=false}
   trayDraw(true);dirty=true}
-function coreFrame(now){if(!CORE.t0)CORE.t0=now;if(now-CORE.t0<6000||fly||tour)return;if(walk.on||ride||rideMode||gameOn||codeOn){if(CORE.on)coreSet(false);return}const d=camera.position.distanceTo(controls.target);if(!CORE.on&&d>8500)coreSet(true);else if(CORE.on&&d<5200)coreSet(false);
+function coreFrame(now){if(!CORE.t0)CORE.t0=now;if(now-CORE.t0<6000||fly||tour)return;if(walk.on||ride||rideMode||gameOn||codeOn||PX.on){if(CORE.on)coreSet(false);return}const d=camera.position.distanceTo(controls.target);if(!CORE.on&&d>8500)coreSet(true);else if(CORE.on&&d<5200)coreSet(false);
   // a layer just switched on by hand: step back far enough to see it
   if(dlTop!==CORE.top){CORE.top=dlTop;if(dlTop&&now-lastInput<2500&&!(CORE.cl&&dlTop.id==='closures'))panOut(PANK[dlTop.def.k]||0)}}
 function coreReset(){CORE.user={};if(CORE.on){CORE.on=false;CORE.wx=CORE.tr=CORE.cl=false}for(const b of $('tools').querySelectorAll('.btn.sel'))b.classList.remove('sel');TRAY.key=''}

@@ -3,7 +3,7 @@
 const PULSE={};
 function hexIdx(x,z){if(!HXG.map){const I=S2.hx_i;HXG.map=new Int32Array(H2.hex.nc*H2.hex.nr).fill(-1);for(let i=0;i<I.length;i++)HXG.map[I[i]]=i}const c=hexAt(x,z);return c<0?-1:HXG.map[c]}
 function pulseText(){const t=lincolnNow(),hh=Math.floor(t.sec/3600),p=[],w=wxNow(),al=wxAlerts()||[];
-  if(w&&w.tC!=null)p.push(`${Math.round(w.tC*9/5+32)}°F${w.desc?' and '+w.desc.toLowerCase():''}${w.kmh?`, wind ${Math.round(w.kmh*.621)} mph`:''}`);
+  if(w&&w.tC!=null)p.push(`${Math.round(w.tC*9/5+32)}°F${w.desc?' and '+w.desc.toLowerCase():''}${w.kmh>=1.6?`, wind ${Math.round(w.kmh*.6214)} mph`:''}`);
   if(al.length)p.push(`${al.length} weather alert${al.length>1?'s':''} in effect, led by a ${al[0].event}`);
   if(PULSE.aq)p.push(`air quality ${PULSE.aq[1]} (index ${PULSE.aq[0]}${PULSE.aq[2]!=null?`, UV ${PULSE.aq[2]}`:''})`);
   if(LM.gauges&&LM.gauges.length){const g=LM.gauges.slice().sort((a,b)=>b[1]-a[1])[0];p.push(`${g[0]} running ${g[1]<10?g[1].toFixed(1):Math.round(g[1]).toLocaleString('en-US')} cubic feet a second`)}

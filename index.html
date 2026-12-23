@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>STARCITY: Lincoln, Nebraska in 3D</title>
 <meta name="description" content="A free 3D map of Lincoln, Nebraska built from public data: every building, street, trail and city tree, bus stops and times, live weather and Husker scores, property values and taxes, the City Council and what it is deciding, the birds here this month and the sky tonight.">
+<link rel="canonical" href="https://starcitylincoln.org/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"STARCITY","alternateName":["STARCITY Lincoln","Lincoln, Nebraska in 3D"],"url":"https://starcitylincoln.org/"}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="STARCITY: Lincoln, Nebraska in 3D">
 <meta property="og:description" content="Every building, street, trail and tree in Lincoln, with bus times, live weather and Husker scores, property values and taxes, the City Council and what it is deciding, the birds here this month and the sky tonight. Free and open source. No app, no account.">
@@ -59,7 +61,7 @@ body.sky #wkUp,body.looking #wkUp{display:none!important}
 #gbody .step{display:flex;gap:9px;margin:0 0 9px}#gbody .step b.n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#1b1608;font-size:12px;line-height:24px;text-align:center}#gbody .step div{flex:1}#gbody .step p{margin:0 0 3px}
 #gbody .flow{display:flex;flex-wrap:wrap;gap:4px;align-items:stretch;margin:4px 0 8px}#gbody .flow button{flex:1;min-width:92px;white-space:normal;text-align:center;font-size:11.5px;padding:8px 6px}#gbody .flow button b{display:block;font-size:17px;color:var(--accent)}#gbody .flow i{align-self:center;color:var(--dim);font-style:normal}
 #bBar{pointer-events:auto;padding:5px 10px;font-size:11px}
-#bottom.shut #sun,#bottom.shut #chips,#bottom.shut #legend,#bottom.shut #attr{display:none!important}
+#bottom.shut #sun,#bottom.shut #chips,#bottom.shut .slw,#bottom.shut #legend,#bottom.shut #attr{display:none!important}
 #bMore{display:none}
 #bGuide{border-color:var(--accent);color:#ffe9a8}
 #guide{position:fixed;inset:0;z-index:8;display:none;background:rgba(6,9,13,.5)}
@@ -191,7 +193,7 @@ body.walking #rv{display:none!important}
 #wkbt{position:fixed;right:12px;bottom:calc(30px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:5}
 #wkbt .btn{padding:12px 14px;font-size:13px}
 #wktip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(176px + env(safe-area-inset-bottom));max-width:92vw;text-align:center;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:12px;color:var(--ink);display:none;z-index:5;pointer-events:none}
-body.walking #tools,body.walking #sun,body.walking #chips,body.walking #bBar,body.walking #dlg,body.walking #legend{display:none!important}
+body.walking #tools,body.walking #sun,body.walking #chips,body.walking #bottom .slw,body.walking #bBar,body.walking #dlg,body.walking #legend{display:none!important}
 body.walking #card{bottom:auto!important;top:calc(var(--wktop,66px) + 40px)}
 body.walking #bZin,body.walking #bZout,body.walking #bTilt{display:none}
 .hkg{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 7px;background:rgba(255,255,255,.04)}
@@ -215,10 +217,16 @@ body.walking #bZin,body.walking #bZout,body.walking #bTilt{display:none}
 @media (max-width:700px){#bottom.haslayer #legend,#bottom.haslayer #sun{display:none!important}#cp{max-height:27vh}}
 @media (prefers-reduced-motion:reduce){#roll.pop{animation:none}#nav{transition:none}}
 .btn:focus-visible,#rollx:focus-visible,#gx:focus-visible,#cx:focus-visible{outline:2px solid #ffe9a8;outline-offset:2px}
-#tbar{position:fixed;left:0;right:0;top:calc(8px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:6px;z-index:4;pointer-events:none}
+#tbar{position:fixed;left:0;right:0;min-width:0;top:calc(8px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:6px;z-index:4;pointer-events:none}
 #nowrow{display:flex;gap:8px;pointer-events:auto}
 #nowrow .btn{min-height:44px;padding:9px 18px;font-size:14px;font-weight:800;border-radius:999px;letter-spacing:.02em}
-#sugg{display:flex;gap:6px;max-width:100vw;overflow-x:auto;pointer-events:auto;padding:0 10px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* a row wider than the screen slides: arrows at its ends, drag, scroll wheel, swipe or the arrow keys */
+.slw{position:relative;max-width:100%;min-width:0;pointer-events:none;display:flex}
+.slw>.slr{flex:0 1 auto;min-width:0;cursor:grab}.slw>.slr.drag{cursor:grabbing;scroll-behavior:auto;user-select:none;-webkit-user-select:none}.slw>.slr.drag .btn{pointer-events:none}
+.slw>.slr{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent var(--fl),#000 calc(var(--fl)*1.9),#000 calc(100% - var(--fr)*1.9),transparent calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,transparent var(--fl),#000 calc(var(--fl)*1.9),#000 calc(100% - var(--fr)*1.9),transparent calc(100% - var(--fr)),transparent 100%)}
+.slb{position:absolute;top:50%;transform:translateY(-54%);z-index:2;width:38px;height:38px;border-radius:50%;padding:0;display:none;align-items:center;justify-content:center;font-size:21px;line-height:1;font-weight:800;pointer-events:auto;background:var(--accent);color:#1b1608;border:0;box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:pointer;font-family:inherit;touch-action:manipulation}
+.slb.l{left:6px}.slb.r{right:6px}.slb.on{display:flex}.slb:hover{filter:brightness(1.1)}.slb span{transform:translateY(-1.5px)}
+#sugg{display:flex;gap:6px;max-width:100%;overflow-x:auto;pointer-events:auto;padding:0 10px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #sugg::-webkit-scrollbar{display:none}
 #sugg .btn{flex:none;min-height:36px;padding:6px 12px;font-size:12px;border-radius:999px}
 #sugg .btn.hot{background:#c8102e;color:#fff;border-color:transparent}
@@ -329,7 +337,8 @@ body.hc :focus-visible{outline-color:#fff}
   body.carded #rv{display:none!important}
 
   /* a row that scrolls says so, by fading at the edge */
-  #sugg,#chips,#clinks{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+  #clinks{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+  .slb{width:34px;height:34px;min-height:0;font-size:19px}
 
   /* the way back to the card sits opposite the key, never on top of it */
   #cback{left:auto;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));min-height:38px}
@@ -1108,7 +1117,7 @@ let bottomH=120,rideWay=-1,ride=null,trailsOn=true;
 function layoutCard(){bottomH=$('bottom').offsetHeight||120;$('card').style.bottom=(bottomH+8)+'px'}
 let cardAct=null;
 let rangeFn=null;
-function cardRange(label,val,fn){$('crange').style.display='flex';$('crange').firstElementChild.textContent=label;$('cR').value=val;rangeFn=fn}
+function cardRange(label,val,fn){$('crange').style.display='flex';$('crange').firstElementChild.textContent=label;$('cR').setAttribute('aria-label',label);$('cR').value=val;rangeFn=fn}
 let cardTag=null,menuAt=0,cardLast=null,cardAt=0;const MENUS=[];
 function cardFade(){if($('card').style.display!=='block'||fly||tour||sheet)return;const n=performance.now();if(n-cardAt<1100||n-lastInput>600)return;hideCard();if(cardLast)$('cback').style.display='block'}
 function cardReopen(){const L=cardLast;if(!L)return;$('cback').style.display='none';showCard(L[0],L[1],L[2],L[3],L[4]);cardTag=L[5]}
@@ -1380,7 +1389,7 @@ canvas.addEventListener('pointerup',panEnd);canvas.addEventListener('pointercanc
 // Safari on iPhone runs its own pinch zoom on the whole page unless told not to
 for(const ev of ['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 function viewAngles(){const t=controls.target,p=camera.position,d=p.distanceTo(t);return {d,az:Math.atan2(p.x-t.x,p.z-t.z)*180/Math.PI,el:Math.asin(Math.min(1,Math.max(-1,(p.y-t.y)/d)))*180/Math.PI}}
-function zoomBy(f,cx,cy,dur){const v=viewAngles(),h=cx!==undefined?groundAt(cx,cy):null,t=controls.target,nd=Math.min(24000,Math.max(45,v.d*f));stopTour();panV=null;
+function zoomBy(f,cx,cy,dur){if(pxZoom(f))return;const v=viewAngles(),h=cx!==undefined?groundAt(cx,cy):null,t=controls.target,nd=Math.min(24000,Math.max(45,v.d*f));stopTour();panV=null;
   // zooming in on a point brings that point toward the middle
   const tx=h&&f<1?t.x+(h.x-t.x)*.75:t.x,tz=h&&f<1?t.z+(h.z-t.z)*.75:t.z;flyTo(camTo(clX(tx),clZ(tz),nd,v.az,Math.max(4,v.el)),dur||420)}
 let flat=null;
@@ -1458,7 +1467,21 @@ function parseObs(p){const c={CLR:0,SKC:0,FEW:.15,SCT:.4,BKN:.75,OVC:1,VV:1};let
   const d=(p.textDescription||'')+' '+(p.presentWeather||[]).map(w=>(w.intensity||'')+' '+(w.weather||'')).join(' ');const val=o=>o&&o.value!=null?o.value:null;
   return {tC:val(p.temperature),desc:p.textDescription||'',kmh:val(p.windSpeed),gust:val(p.windGust),dir:val(p.windDirection),cloud:cl,
     precip:/snow|flurr|sleet|ice pellets|freezing/i.test(d)?'snow':(/rain|drizzle|shower|thunder/i.test(d)?'rain':null),heavy:/heavy/i.test(d)?1.6:(/light/i.test(d)?.55:1),thunder:/thunder/i.test(d),time:p.timestamp}}
-async function loadWeather(){try{const r=await fetch('https://api.weather.gov/stations/KLNK/observations/latest',{headers:{Accept:'application/geo+json'}});if(!r.ok)throw 0;wx=parseObs((await r.json()).properties);wxFail=false;showWx();applyWx();if(wxOn&&!wxDemo){wxCard();if(ovl&&ovl.radar&&ovl.dry===!!(wx&&wx.precip))loadRadar()}}
+// The airport reports every five minutes, and those reports often leave a field blank. A blank is filled from the newest report of the
+// last 90 minutes that has it, so the wind does not vanish from the map on a windy day. The gust is the strongest of the past hour.
+// The same airport sensor also comes through Iowa State, often sooner; whichever is newer counts, and either one can stand in for the other.
+async function loadWeather(){try{const get=async u=>{const r=await fetch(u,{headers:{Accept:'application/geo+json'}});if(!r.ok)throw 0;return r.json()},S='https://api.weather.gov/stations/KLNK/observations';
+    let L,B=null;const isu=fetch('https://mesonet.agron.iastate.edu/api/1/currents.json?station=LNK&network=NE_ASOS').then(r=>r.ok?r.json():null).catch(()=>null);
+    try{L=((await get(S+'?limit=24')).features||[]).map(f=>parseObs(f.properties))}catch(e){L=[]}if(!L.length)try{L=[parseObs((await get(S+'/latest')).properties)]}catch(e){}
+    {const j=await isu,q=j&&j.data&&j.data[0];if(q&&Date.now()-Date.parse(q.utc_valid)<5400000)B=q}
+    if(!L.length){if(!B||B.tmpf==null)throw 0;L=[parseObs({timestamp:B.utc_valid,temperature:{value:(B.tmpf-32)/1.8},cloudLayers:[B.skyc1,B.skyc2,B.skyc3,B.skyc4].filter(Boolean).map(a=>({amount:a}))})]}
+    L.sort((a,b)=>Date.parse(b.time)-Date.parse(a.time));const o=Object.assign({},L[0]),t0=Date.parse(o.time),near=m=>L.filter(q=>t0-Date.parse(q.time)<=m*60000);
+    for(const k of ['tC','desc'])if(o[k]==null||o[k]===''){const q=near(90).find(q=>q[k]!=null&&q[k]!=='');if(q)o[k]=q[k]}
+    {const q=near(90).find(q=>q.kmh!=null&&(q.dir!=null||q.kmh<13));o.kmh=q?q.kmh:null;o.dir=q?q.dir:null;o.wt=q?q.time:null;const g=near(60).map(q=>q.gust||0);o.gust=Math.max(0,...g)||null}
+    if(B&&B.sknt!=null&&(B.drct!=null||B.sknt<7)&&(!o.wt||Date.parse(B.utc_valid)>Date.parse(o.wt))){o.kmh=B.sknt*1.852;o.dir=B.drct;o.wt=B.utc_valid;if(B.gust)o.gust=Math.max(o.gust||0,B.gust*1.852)}
+    // a light wind that keeps shifting has no direction in the report; the map draws it the way it last blew
+    if(o.dir==null&&o.kmh>=3){const q=L.find(q=>q.dir!=null&&q.kmh>0);o.dd=q?q.dir:null}
+    if(o.gust&&o.kmh!=null&&o.gust<=o.kmh*1.08)o.gust=null;wx=o;wxFail=false;showWx();applyWx();if(wxOn&&!wxDemo){wxCard();if(ovl&&ovl.radar&&ovl.dry===!!(wx&&wx.precip))loadRadar()}}
   catch(e){wxFail=true;if(!wx)$('wx').textContent='';if(wxOn&&!wxDemo)wxCard()}}
 // National Weather Service alerts for Lincoln: warnings come with the warned area and, for storms, where the storm was and how it is moving
 const ARANK={'Tornado Warning':100,'Severe Thunderstorm Warning':90,'Flash Flood Warning':85,'Tornado Watch':80,'Blizzard Warning':78,'Ice Storm Warning':77,'Winter Storm Warning':75,'Severe Thunderstorm Watch':70,'Flood Warning':65,'High Wind Warning':60,'Winter Weather Advisory':50,'Wind Advisory':45};
@@ -1469,10 +1492,9 @@ function parseAlert(f){const p=f.properties||{},g=f.geometry,polys=[];if(g&&g.ty
 async function loadAlerts(){try{const r=await fetch('https://api.weather.gov/alerts/active?point=40.8136,-96.7026',{headers:{Accept:'application/geo+json'}});if(!r.ok)throw 0;alerts=((await r.json()).features||[]).map(parseAlert).sort((a,b)=>b.rank-a.rank);
     showWx();if(!wxDemo){drawOverlay();placeStorms();if(wxOn)wxCard()}}catch(e){}}
 function showWx(){const w=wxNow(),A=wxAlerts(),el=$('wx');let t='';if(A.length)t+=`⚠ ${A[0].event}${A[0].ends?' until '+clock(A[0].ends):''} · `;
-  if(w&&w.tC!=null){const dirs=['N','NE','E','SE','S','SW','W','NW'],mph=w.kmh!=null?Math.round(w.kmh*.621):null;
-    t+=`${wxDemo?'PREVIEW, not real weather: ':'Now at Lincoln Airport: '}${Math.round(w.tC*9/5+32)}°F ${w.desc}`+(mph!=null?` · wind ${w.dir!=null?dirs[Math.round(w.dir/45)%8]+' ':''}${mph} mph`+(w.gust?`, gusts ${Math.round(w.gust*.621)}`:''):'')}
+  if(w&&w.tC!=null)t+=`${wxDemo?'PREVIEW, not real weather: ':'Now at Lincoln Airport: '}${Math.round(w.tC*9/5+32)}°F${w.desc?' '+w.desc:''}`+(w.kmh!=null?' · '+wxWind(w):'');
   el.textContent=t;el.style.color=wxDemo?'#9fd0ff':(A.length?'#ff9a8a':'')}
-function applyWx(){const w=wxNow(),on=(wxOn||liveOn)&&w;cloud=on?w.cloud:0;thunder=!!(wxOn&&w&&w.thunder);setWind(wxOn&&w?w:null);wetCheck(true);setTime(curHour)}
+function applyWx(){const w=wxNow(),on=(wxOn||liveOn)&&w;cloud=on?w.cloud:0;thunder=!!(wxOn&&w&&w.thunder);setWind(wxOn&&w?w:PX.on&&PX.wn?PX.wn:null);wetCheck(true);setTime(curHour)}
 let pPts=null,wetT=0;
 // where the radar shows something falling, it falls there; without radar, the airport report decides
 function wetCheck(force){const now=performance.now();if(!force&&now-wetT<600)return;wetT=now;const w=wxNow(),on=(wxOn||liveOn)&&w;let kind=on?w.precip:null,heavy=on?w.heavy:1;
@@ -1501,25 +1523,8 @@ function stepPrecip(dt){if(!pPts||!precip)return;const snow=precip==='snow',U=pU
     if(snow){P[o]=wx_;P[o+1]=wy;P[o+2]=wz_}else{const p=6*i;Q[p]=wx_;Q[p+1]=wy;Q[p+2]=wz_;Q[p+3]=wx_-sx;Q[p+4]=wy+sl;Q[p+5]=wz_-sz}}
   if(snow)pPts.geometry.attributes.position.needsUpdate=true;else LM.rainL.geometry.attributes.instanceStart.data.needsUpdate=true;
   dirty=true}
-// wind: long curling ribbons that drift the way the wind blows, low over the ground, bright at the head and fading along the tail.
-// Rain is short straight slanted strokes falling from the sky; wind is drawn to look like neither rain nor snow: level, curved, pale blue.
-let windL=null,windV=null;const WIND_T=9;
-function setWind(w){const ms=w&&w.kmh!=null?w.kmh/3.6:0;if(ms<1.6||w.dir==null){windV=null;if(windL)for(const l of windL)l.visible=false;dirty=true;return}
-  const a=w.dir*Math.PI/180;windV={x:-Math.sin(a)*ms,z:Math.cos(a)*ms,ms,gust:w.gust?w.gust/3.6:ms};
-  if(!windL){const N=mobile?110:230;windL=[];for(let k=0;k<WIND_T;k++){const g=new LineSegmentsGeometry();g.setPositions(new Float32Array(N*6));const f=1-k/WIND_T;
-      const m=new LineMaterial({color:0xcfeeff,linewidth:2,transparent:true,opacity:.8*f*f+.05,depthWrite:false,worldUnits:false,fog:false});m.resolution.set(innerWidth,innerHeight);LM.lineMats.push(m);m.userData={f};
-      const l=new LineSegments2(g,m);l.frustumCulled=false;l.renderOrder=3;scene.add(l);windL.push(l)}
-    const q=new Float32Array(N*5);for(let i=0;i<N;i++){q[5*i]=rnd(i*5+11);q[5*i+1]=rnd(i*5+12);q[5*i+2]=rnd(i*5+13);q[5*i+3]=.65+.7*rnd(i*5+14);q[5*i+4]=rnd(i*5+15)*6.283}windL.q=q}
-  for(const l of windL){l.visible=true;l.material.linewidth=((mobile?1.5:1.9)+Math.min(1.6,ms*.08))*(.35+.65*l.material.userData.f)}dirty=true}
-function stepWind(dt,now){if(!windL||!windL[0].visible||!windV)return;const q=windL.q,N=q.length/5,t=controls.target;
-  const d=camera.position.distanceTo(t),R=Math.min(7000,Math.max(260,d*.9)),lift=Math.min(160,Math.max(14,d*.05)),ux=windV.x/windV.ms,uz=windV.z/windV.ms,px=-uz,pz=ux;
-  const gs=Math.min(1,(windV.gust-windV.ms)/windV.ms+.25),g=1+.45*Math.sin(now*.0013)*gs,adv=windV.ms*dt*g*.0125,seg=Math.min(.036,.011+windV.ms*.0017)*R,amp=R*.042,wl=6.283/(R*.3),sw=now*.0011;
-  for(const l of windL)l.material.opacity=(precip?.45:1)*(.8*l.material.userData.f*l.material.userData.f+.05)*(.8+.2*g);
-  for(let i=0;i<N;i++){const sp=q[5*i+3];let a=q[5*i]+ux*adv*sp,b=q[5*i+1]+uz*adv*sp;a-=Math.floor(a);b-=Math.floor(b);q[5*i]=a;q[5*i+1]=b;
-    const bx=t.x+(a-.5)*2*R,bz=t.z+(b-.5)*2*R,ph=q[5*i+4],along=bx*ux+bz*uz,o=6*i;let x0=0,y0=0,z0=0;
-    for(let k=0;k<=WIND_T;k++){const s=k*seg*sp,w=Math.sin(ph+(along-s)*wl+sw)*amp*(.4+.6*q[5*i+2]),x=bx-ux*s+px*w,z=bz-uz*s+pz*w,y=(k%3===0?hAt(x,z):y0-lift)+lift;
-      if(k){const P=windL[k-1].geometry.attributes.instanceStart.data.array;P[o]=x0;P[o+1]=y0;P[o+2]=z0;P[o+3]=x;P[o+4]=y;P[o+5]=z}x0=x;y0=y;z0=z}}
-  for(const l of windL)l.geometry.attributes.instanceStart.data.needsUpdate=true;dirty=true}
+// wind: drawn in layers_v.js. Rain, snow, the gravel riders and the Prix read the same reading from here
+let windV=null;
 // lightning and the storm marker. Flashes mean a thunderstorm is reported; they do not mark real strikes.
 let flashT=-1e9,nextFlash=0,bolt=null,funnels=[];const cWhite=new THREE.Color(0xffffff);
 function makeBolt(){const t=controls.target,dC=camera.position.distanceTo(t),a=Math.atan2(t.z-camera.position.z,t.x-camera.position.x)+(Math.random()-.5)*1.9,r=Math.max(250,dC*(.2+.9*Math.random()));let x=t.x+Math.cos(a)*r,z=t.z+Math.sin(a)*r;const g0=hAt(x,z),P=[];let px=x+(Math.random()-.5)*500,py=g0+1150,pz=z+(Math.random()-.5)*500;
@@ -1586,7 +1591,7 @@ function demoRadar(kind){const o=overlay(),W=o.cv.width,rc=document.createElemen
   else{const snow=kind==='snow';for(let i=0;i<(snow?46:34);i++){const x=W*rnd(i*3+70),y=W*rnd(i*3+71),r=W*((snow?.09:.07)+.1*rnd(i*3+72));blob(x,y,r,snow?[[0,'rgba(70,130,255,.75)'],[.6,'rgba(130,185,255,.5)'],[1,'rgba(150,200,255,0)']]:[[0,'rgba(0,185,0,.8)'],[.65,'rgba(0,150,0,.5)'],[1,'rgba(0,150,0,0)']]);if(!snow&&i%4===0)blob(x,y,r*.35,[[0,'rgba(255,235,0,.9)'],[1,'rgba(255,235,0,0)']])}}
   return rc}
 function setDemo(i){const C=LM.capitol,soon=new Date(Date.now()+35*60000).toISOString(),here=(dx,dz)=>({lat:H.lat0-(C[1]+dz)/KYm,lon:H.lon0+(C[0]+dx)/KXm});
-  const D=[{name:'A windy day',say:'Pale ribbons curl along the ground the way the wind blows, faster in gusts.',tC:14,desc:'Windy',kmh:45,gust:72,dir:310,cloud:.3,precip:null,heavy:1,thunder:false,alerts:[]},
+  const D=[{name:'A windy day',say:'Bands of air move the way the wind blows, at four heights. Slide to change the speed.',tC:14,desc:'Windy',kmh:45,gust:72,dir:310,cloud:.3,precip:null,heavy:1,thunder:false,alerts:[]},
     {name:'Steady rain',say:'Rain falls only where the radar picture shows it. Move around and it starts and stops.',tC:11,desc:'Rain',kmh:19,gust:null,dir:170,cloud:1,precip:'rain',heavy:1,thunder:false,alerts:[],radar:'rain'},
     {name:'Heavy snow',say:'Below freezing, the same radar picture brings snow, blown sideways by the wind.',tC:-3,desc:'Heavy Snow',kmh:29,gust:48,dir:350,cloud:1,precip:'snow',heavy:1.6,thunder:false,alerts:[{event:'Winter Storm Warning',ends:soon,rank:75,polys:[],storm:null}],radar:'snow'},
     {name:'A thunderstorm',say:'Lightning flashes when the airport reports a thunderstorm. The orange outline is the warned area.',tC:23,desc:'Thunderstorm and Heavy Rain',kmh:32,gust:80,dir:240,cloud:1,precip:'rain',heavy:1.6,thunder:true,alerts:[{event:'Severe Thunderstorm Warning',ends:soon,rank:90,polys:[demoPoly(C[0]-6500,C[1]+5200,.82,9000,2300,4200)],storm:null}],radar:'storm'},
@@ -1594,12 +1599,14 @@ function setDemo(i){const C=LM.capitol,soon=new Date(Date.now()+35*60000).toISOS
   if(i<0||i>=D.length){wxDemo=null;setRadar(null);showWx();applyWx();placeStorms();drawOverlay();if(wxOn){loadRadar();wxCard()}return}
   wxDemo=D[i];wxDemo.i=i;setRadar(wxDemo.radar?demoRadar(wxDemo.radar):null);showWx();applyWx();placeStorms();drawOverlay();nextFlash=0;
   if(i===4&&!walk.on){stopTour();flyTo(camTo(C[0]-1500,C[1]+1200,6200,35,27),2200)}
-  showCard(`Weather preview ${i+1} of ${D.length}: ${wxDemo.name}`,'Simulated, not real weather. '+wxDemo.say,-1,{label:i+1<D.length?'Next ▸':'End preview',fn:()=>setDemo(i+1<D.length?i+1:-1)})}
+  showCard(`Weather preview ${i+1} of ${D.length}: ${wxDemo.name}`,'Simulated, not real weather. '+wxDemo.say,-1,{label:i+1<D.length?'Next ▸':'End preview',fn:()=>setDemo(i+1<D.length?i+1:-1)});
+  if(i===0){const tell=()=>{const m=Math.round(wxDemo.kmh*.6214);$('cp').textContent=`Simulated, not real weather. ${D[0].say} At ${m} mph: ${wnSay(m).charAt(0).toLowerCase()+wnSay(m).slice(1)}.`};
+    cardRange('Wind speed',Math.round(wxDemo.kmh*.6214/.8),v=>{wxDemo.kmh=v*.8*1.609;wxDemo.gust=v*.8>7?wxDemo.kmh*1.45:null;showWx();applyWx();tell()});tell()}}
 function wxCard(){if(CORE.wx)return;const w=wx,A=alerts,pv={label:'▶ Preview storm effects',fn:()=>setDemo(0)};
-  if(!w){showCard('Weather',wxFail?'Live weather only loads when this map is on a website, such as GitHub Pages. It cannot load inside the Claude app or from a file on your computer. You can still preview wind, rain, snow, lightning and a tornado warning.':'Checking the National Weather Service…',-1,pv);return}
-  const dirs=['N','NE','E','SE','S','SW','W','NW'],mph=w.kmh!=null?Math.round(w.kmh*.621):null,o=ovl;
+  if(!w){showCard('Weather',wxFail&&hosted()&&!/claude/.test(location.hostname)?'The weather readings did not load just now. The map tries again every few minutes. You can still preview wind, rain, snow, lightning and a tornado warning.':wxFail?'Live weather only loads when this map is on a website, such as GitHub Pages. It cannot load inside the Claude app or from a file on your computer. You can still preview wind, rain, snow, lightning and a tornado warning.':'Checking the National Weather Service…',-1,pv);return}
+  const o=ovl;
   const rad=o&&o.radar?(o.wet>.01?`Radar: rain or snow over about ${Math.max(1,Math.round(o.wet*100))}% of the map`:(o.dry?'Radar: nothing falling over Lincoln. The airport reports no rain or snow, so the faint echoes radar picks up in fair weather are not drawn':'Radar: nothing falling over Lincoln')):'Radar picture not available';
-  showCard('Weather right now',`${Math.round(w.tC*9/5+32)}°F ${w.desc} at Lincoln Airport (${clock(w.time)})`+(mph!=null?` · wind ${w.dir!=null?dirs[Math.round(w.dir/45)%8]+' ':''}${mph} mph`+(w.gust?`, gusts ${Math.round(w.gust*.621)}`:''):'')+' · '+(A.length?A.map(a=>a.event+(a.ends?' until '+clock(a.ends):'')).join(', '):'No weather alerts for Lincoln')+' · '+rad,-1,pv)}
+  showCard('Weather right now',`${Math.round(w.tC*9/5+32)}°F${w.desc?' '+w.desc:''} at Lincoln Airport (${clock(w.time)})`+(w.kmh!=null?' · '+wxWind(w)+'.'+wnLine():'.')+' '+(A.length?A.map(a=>a.event+(a.ends?' until '+clock(a.ends):'')).join(', '):'No weather alerts for Lincoln')+'. '+rad+'.',-1,pv,windV?[{label:'Wind by height',fn:()=>wnCard()}]:undefined)}
 function setWx(on){if(on===wxOn)return;wxOn=on;$('bWx').classList.toggle('on',on);$('wx').classList.toggle('big',on);
   if(on){if(rideMode)setRideMode(false);wxCard();loadWeather();loadAlerts();loadRadar()}else{if(wxDemo)setDemo(-1);hideCard()}
   applyWx();drawOverlay();placeStorms()}
@@ -1645,7 +1652,7 @@ function setupWQ(){if(wqDone||!H||!H.lat0)return;wqDone=true;const grp=new THREE
 function setLive(on){liveOn=on;$('bNow').classList.toggle('on',on);if(on){const n=lincolnNow();const h=Math.max(5,Math.min(22.5,n.sec/3600));$('sunR').value=h;curHour=h;loadWeather();loadWater()}applyWx();updateBuses()}
 $('bWx').onclick=()=>setWx(!wxOn);
 setInterval(()=>{if(liveOn){const n=lincolnNow();const h=Math.max(5,Math.min(22.5,n.sec/3600));if(Math.abs(h-curHour)>.02){$('sunR').value=h;curHour=h;setTime(h)}updateBuses()}},1000);
-setInterval(()=>{if(liveOn||wxOn)loadWeather()},600000);setInterval(()=>{if(wxOn&&!wxDemo)loadAlerts()},60000);setInterval(()=>{if(wxOn&&!wxDemo)loadRadar()},300000);
+setInterval(()=>{if(liveOn||wxOn)loadWeather()},300000);setInterval(()=>{if(wxOn&&!wxDemo)loadAlerts()},60000);setInterval(()=>{if(wxOn&&!wxDemo)loadRadar()},300000);
 // ---------- city life: birds overhead, giraffes at the zoo, dogs at the dog parks, a Pride option for the Capitol
 // These move on their own, so they only run while someone is using the map and only near where they are.
 let ambient=false,lastAmb=0,lastInput=performance.now(),birdsOn=true,prideOn=false;const lifeLabels=[];
@@ -2054,7 +2061,7 @@ const TRY=[['Start at the Capitol','Fly to the tower, the gold dome and the Sowe
  ['Lost and found pets','The Capital Humane Society\'s live map of animals reported lost or found, and where to report.',()=>lfOpen()],
  ['Jobs and wages','Lincoln\'s largest employers, pay by industry and by job, government\'s share of the workforce, and unemployment, from the 2024 Select Lincoln data book.',()=>ecOpen(0)],
  ['Where the money goes','Holograms rise over the Capitol and the County-City Building: Nebraska\'s General Fund and Lincoln\'s tax-funded budget, ticking at each year\'s average pace, with the breakdown by function. Tap a hologram for details.',()=>budOpen(0)],
- ['The Little Bluestem Star City Prix','Race a meadowlark, honeybee, deer, catfish or box turtle from the south city limit up the Jamaica North Trail and east on MoPac to the city limit. A fox starts it; a raccoon waves the flag.',()=>pxOpen()],
+ ['The Little Bluestem Star City Prix','Race a meadowlark, honeybee, deer, catfish or box turtle up the Jamaica North Trail and east on MoPac. The camera rides along, the real weather counts, and you can cheer or roll the dice.',()=>pxOpen()],
  ['Who represents you','Tap any building and choose Who represents this spot: its City Council, Legislature and County Board districts, with links to each body\'s members, the LPS school and board lookup, and your registration and polling place.',()=>{const t=controls.target;repShow(t.x,t.z)}],
  ['Cut any data by area','Lead lines, fix-it requests, potholes and crashes counted by ZIP code, council district, voting precinct, quadrant, HOA or police district, as 3D blocks. Fire response and police reports show how far the city lets them go.',()=>byShow('fix','cc')],
  ['Potholes','Every pothole request on UPLNK since 2018, pinned where it was reported and colored by how fast the city closed it, with the spots that keep coming back named. A link to report a new one.',()=>phShow()],
@@ -2090,7 +2097,7 @@ function guideHTML(i){const c=H.counts||{},n=v=>(v||0).toLocaleString(),org=c.or
   if(i===1)return '<h4>'+TRY.length+' things to try</h4>'+TRY.map((t,k)=>`<button class="btn go" data-go="${k}">${t[0]}<small>${t[1]}</small></button>`).join('');
   return `<h4>Buildings</h4><ul><li>${n(org[1])} outlines from the City of Lincoln and Lancaster County's 2026 footprint layer, ${n(org[0])} from OpenStreetMap, ${n(org[2])} from Microsoft's machine-traced footprints.</li><li>House style and year built for ${n(c.years)} homes from Lancaster County Assessor records. Assessed values come with the map. Owner names and owners' mailing addresses are never stored: the Show owner button reads the county's own public record for the one parcel you tapped.</li><li>Heights come from assessor story counts, OpenStreetMap tags, Microsoft estimates or a guess from type and size. Tap a building to see which.</li></ul>
 <h4>Streets, trails, land and water</h4><ul><li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors, plus the Lincoln Parks and Recreation trail layers.</li><li>Terrain from Mapzen elevation tiles, which come from the USGS in the United States.</li></ul>
-<h4>Live layers</h4><ul><li>Weather and warnings: National Weather Service. Radar: Iowa Environmental Mesonet. Stream gauges: USGS.</li><li>Buses: the StarTran timetable. Positions are where each bus is scheduled to be, not GPS.</li><li>Birds: public reports from <a href="https://www.inaturalist.org" target="_blank" rel="noopener noreferrer">iNaturalist</a>. A saved table of every species reported near Lincoln, month by month, decides which birds can appear; on the website this month's shares and recent sightings are read live.</li><li>Bus stops and times: StarTran's published timetable. The night sky: catalog stars, planets by formula, and satellite orbits from CelesTrak.</li><li>Fall color on trees follows the calendar and the kind of tree. Searchlights, roses and fireworks at the Devaney Center are decoration.</li><li>Husker scores: ESPN's public scoreboard. City decisions, permits, street closures and more: the City of Lincoln's own map server. Your browser reads each one when you ask for it.</li><li>Live layers only load on the website copy of the map.</li></ul>
+<h4>Live layers</h4><ul><li>Weather and warnings: National Weather Service. Radar and the newest airport wind reading: Iowa Environmental Mesonet. Wind above the airport: <a href="https://open-meteo.com/" target="_blank" rel="noopener">weather model data by Open-Meteo.com</a>. Stream gauges: USGS.</li><li>Buses: the StarTran timetable. Positions are where each bus is scheduled to be, not GPS.</li><li>Birds: public reports from <a href="https://www.inaturalist.org" target="_blank" rel="noopener noreferrer">iNaturalist</a>. A saved table of every species reported near Lincoln, month by month, decides which birds can appear; on the website this month's shares and recent sightings are read live.</li><li>Bus stops and times: StarTran's published timetable. The night sky: catalog stars, planets by formula, and satellite orbits from CelesTrak.</li><li>Fall color on trees follows the calendar and the kind of tree. Searchlights, roses and fireworks at the Devaney Center are decoration.</li><li>Husker scores: ESPN's public scoreboard. City decisions, permits, street closures and more: the City of Lincoln's own map server. Your browser reads each one when you ask for it.</li><li>Live layers only load on the website copy of the map.</li></ul>
 <h4>Estimates</h4><ul><li>The traffic heat wave stands on measured daily counts from the city and the state. How it rises and falls through the day is a typical curve, not a live reading.</li><li>Property tax figures are each parcel's assessed value times the 2025 levy for its tax district, from the Nebraska Department of Revenue. They leave out credits and exemptions and are not what anyone was billed.</li><li>Past election results are drawn on today's precinct lines and matched by precinct name.</li><li>Roof shapes, chimneys and rooftop equipment are generated from each outline.</li></ul>
 ${manHTML()}<h4>Your privacy</h4><p>The map collects nothing about you. Find me draws your position on your own screen and sends it nowhere.</p>
 <h4>Source</h4><p>Code, data notes and the roadmap: <a href="https://github.com/RobotWhiteBread/STARCITY" target="_blank" rel="noopener noreferrer">github.com/RobotWhiteBread/STARCITY</a>. Map data © OpenStreetMap contributors (ODbL).</p>`}
@@ -2613,7 +2620,7 @@ function camCard(L,i){const g=k=>fget(L,L.fields.find(f=>f.k===k))(i),name=g('na
 const PULSE={};
 function hexIdx(x,z){if(!HXG.map){const I=S2.hx_i;HXG.map=new Int32Array(H2.hex.nc*H2.hex.nr).fill(-1);for(let i=0;i<I.length;i++)HXG.map[I[i]]=i}const c=hexAt(x,z);return c<0?-1:HXG.map[c]}
 function pulseText(){const t=lincolnNow(),hh=Math.floor(t.sec/3600),p=[],w=wxNow(),al=wxAlerts()||[];
-  if(w&&w.tC!=null)p.push(`${Math.round(w.tC*9/5+32)}°F${w.desc?' and '+w.desc.toLowerCase():''}${w.kmh?`, wind ${Math.round(w.kmh*.621)} mph`:''}`);
+  if(w&&w.tC!=null)p.push(`${Math.round(w.tC*9/5+32)}°F${w.desc?' and '+w.desc.toLowerCase():''}${w.kmh>=1.6?`, wind ${Math.round(w.kmh*.6214)} mph`:''}`);
   if(al.length)p.push(`${al.length} weather alert${al.length>1?'s':''} in effect, led by a ${al[0].event}`);
   if(PULSE.aq)p.push(`air quality ${PULSE.aq[1]} (index ${PULSE.aq[0]}${PULSE.aq[2]!=null?`, UV ${PULSE.aq[2]}`:''})`);
   if(LM.gauges&&LM.gauges.length){const g=LM.gauges.slice().sort((a,b)=>b[1]-a[1])[0];p.push(`${g[0]} running ${g[1]<10?g[1].toFixed(1):Math.round(g[1]).toLocaleString('en-US')} cubic feet a second`)}
@@ -3188,8 +3195,8 @@ function pbaCard(b){const m=HK.rec.mbb,w=HK.rec.wbb,links=[];bLinks(b,links);sho
 // ---- weather that loads on its own: current conditions, any alert in force, and the next few forecast periods
 async function wxDetail(){const dirs=['N','NE','E','SE','S','SW','W','NW'],w=wxNow(),F=c=>Math.round(c*9/5+32);let al=null,fc=null,err='';
   const now=()=>{if(!w||w.tC==null)return '<p>Current conditions have not loaded.</p>';const mph=w.kmh!=null?Math.round(w.kmh*.621):null,t=F(w.tC);let feel='';if(mph!=null&&t<=50&&mph>=3){const wc=Math.round(35.74+.6215*t-35.75*Math.pow(mph,.16)+.4275*t*Math.pow(mph,.16));if(wc<t-2)feel=` · feels like ${wc}°`}
-    return `<p style="font-size:34px;font-weight:700;margin:2px 0 0">${t}°F<span style="font-size:15px;font-weight:400"> ${esc(w.desc||'')}${feel}</span></p><p class="psub">Lincoln Airport${mph!=null?` · wind ${w.dir!=null?dirs[Math.round(w.dir/45)%8]+' ':''}${mph} mph`+(w.gust?`, gusts ${Math.round(w.gust*.621)}`:''):''}</p>`};
-  const html=()=>{let s=now();
+    return `<p style="font-size:34px;font-weight:700;margin:2px 0 0">${t}°F<span style="font-size:15px;font-weight:400"> ${esc(w.desc||'')}${feel}</span></p><p class="psub">Lincoln Airport${mph!=null?' · '+wxWind(w):''}</p>`};
+  const html=()=>{let s=now();if(wxOn&&windV&&WN.dk.length)s+='<h4>Wind by height</h4>'+wnBars()+'<p class="psub">'+(wxDemo?'Preview, not real weather.':'33 feet is measured at Lincoln Airport. '+(WN.dk.some(k=>k.real)?'The rest come from a weather model for this hour.':'The rest are estimated from it.'))+'</p>';
     if(!hosted())return s+'<p>Alerts and the forecast come from the National Weather Service and load on the website copy of the map.</p>';
     if(al===null)s+='<p class="psub">Reading alerts and the forecast…</p>';
     else if(al===false)s+='';else if(al.length)s+=al.map(a=>`<p style="border-left:4px solid #ef4444;padding-left:8px"><b>${esc(a.ev)}</b>${a.until?' until '+esc(a.until):''}<br><span class="psub">${esc(a.txt)}</span></p>`).join('');
@@ -3608,7 +3615,7 @@ function skyPreview(e){const d=skyEvDate(e),h=(d.getTime()-Date.now())/3600000;S
 // roll that comes out of the Devaney Center and Memorial Stadium.
 // =====================================================================================================
 const skyLabels=[];
-function labelSets(){if(walk.sky)return [skyLabels];const s=[labels,busLabels,wxLabels,lifeLabels,dlLabels,huskLabels,civLabels,festLabels,stopLabels];if(walk.on)s.push(walkLabels);return s}
+function labelSets(){if(walk.sky)return [skyLabels];const s=[labels,busLabels,wxLabels,lifeLabels,dlLabels,huskLabels,civLabels,festLabels,stopLabels];if(walk.on)s.push(walkLabels);if(WN.tw&&WN.tw.visible)s.push(WN.lb);return s}
 function pickMore(x,y){if(SPOT.arm){const gp=groundPoint();if(gp)spotOpen(gp.x,gp.z);return true}if(RAIN.arm){const gp=groundPoint();if(gp)rainDrop(gp.x,gp.z);return true}if(CIV.arm){const gp=groundPoint();if(gp&&Math.abs(gp.x)<8300&&Math.abs(gp.z)<8300)civicStack(gp.x,gp.z);return true}if(DM.on&&dmPick())return true;return false}
 let fmT=0,navPT=0,fmRide=null,hintT=0;
 function hintShow(t,ms){const h=$('hint');h.textContent=t;h.style.display='block';clearTimeout(hintT);hintT=setTimeout(()=>{h.style.display='none'},ms||7000)}
@@ -3902,10 +3909,24 @@ function sgList(){const n=lincolnNow(),h=n.sec/3600,out=[],U=sgUsed(),nowMs=Date
 // once a topic is chosen the row becomes that topic: every one of its views stays one tap away and its layers stack, with any other layer and the compare table at the end
 function sgTopic(){const I=INTENT.find(q=>q[0]===SG.topic);if(!I)return null;const out=[{t:'‹ All',c:'ctx',fn:()=>{SG.topic=null;sgDraw(true)}}];for(const [label,fn,id] of I[3]){const L=id?DL.get(id):null;out.push({t:label,c:(L&&L.on)||(!id&&SG.pick===SG.topic+'|'+label)?'on':'',fn:()=>{if(!id)SG.pick=SG.topic+'|'+label;fn();setTimeout(()=>sgDraw(true),80)}})}
   out.push({t:'+ Any layer',c:'ctx',fn:()=>openSheet(LAYS,0)});if(SG.topic!=='data')out.push({t:'Compare',c:'ctx',fn:()=>openSheet(CMPS,0)});return out}
-function sgDraw(force){const now=performance.now();if(!force&&now-SG.at<(SG.topic?900:30000))return;SG.at=now;const L=(SG.topic&&sgTopic())||sgList(),key=L.map(q=>q.t+(q.c||'')).join('|');if(key===SG.key)return;SG.key=key;const host=$('sugg');host.textContent='';
-  for(const q of L){const b=document.createElement('button');b.className='btn'+(q.c?' '+q.c:'');b.textContent=q.t;b.onclick=()=>{lastInput=performance.now();q.fn()};host.appendChild(b)}}
+// ---- a row of buttons wider than the screen: arrows at both ends, plus drag, wheel, swipe and the arrow keys
+function slideRow(id,what){const r=$(id);if(!r||r.slSync)return;const w=document.createElement('div');w.className='slw';r.parentNode.insertBefore(w,r);w.appendChild(r);r.classList.add('slr');
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mk=(c,t,label)=>{const b=document.createElement('button');b.className='slb '+c;b.setAttribute('aria-label',label);b.innerHTML='<span aria-hidden="true">'+t+'</span>';w.appendChild(b);return b},L=mk('l','‹','Show earlier '+what),R=mk('r','›','Show more '+what);
+  const room=()=>r.scrollWidth-r.clientWidth,go=dir=>{const step=Math.max(160,r.clientWidth*.72),x=Math.max(0,Math.min(room(),r.scrollLeft+dir*step));r.scrollTo({left:x<70?0:x>room()-70?room():x,behavior:calm?'auto':'smooth'});lastInput=performance.now()};
+  r.slSync=()=>{const m=room(),a=m>4&&r.scrollLeft>4,b=m>4&&r.scrollLeft<m-4;L.classList.toggle('on',a);R.classList.toggle('on',b);r.style.setProperty('--fl',a?'30px':'0px');r.style.setProperty('--fr',b?'30px':'0px')};
+  L.onclick=()=>go(-1);R.onclick=()=>go(1);r.addEventListener('scroll',r.slSync,{passive:true});addEventListener('resize',r.slSync);if(window.ResizeObserver)new ResizeObserver(r.slSync).observe(r);
+  r.addEventListener('wheel',e=>{if(room()<5)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;e.preventDefault();r.scrollLeft+=e.deltaMode===1?d*32:d},{passive:false});
+  // a mouse can drag the row. A short press still clicks the button under it
+  let s=null,moved=false;r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||room()<5)return;s={x:e.clientX,l:r.scrollLeft,id:e.pointerId};moved=false});
+  addEventListener('pointermove',e=>{if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x;if(!moved&&Math.abs(dx)>6){moved=true;r.classList.add('drag')}if(moved)r.scrollLeft=s.l-dx});
+  const end=e=>{if(!s||e.pointerId!==s.id)return;s=null;if(moved){r.classList.remove('drag');setTimeout(()=>{moved=false},60)}};addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  r.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);r.addEventListener('dragstart',e=>e.preventDefault());
+  r.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const B=[...r.querySelectorAll('button')],k=B.indexOf(document.activeElement)+(e.key==='ArrowRight'?1:-1);e.stopPropagation();e.preventDefault();if(B[k]){B[k].focus({preventScroll:true});B[k].scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'})}});
+  r.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches(':focus-visible')){const a=e.target.getBoundingClientRect(),b=r.getBoundingClientRect();if(a.left<b.left+40)r.scrollLeft-=b.left+40-a.left;else if(a.right>b.right-40)r.scrollLeft+=a.right-b.right+40}});r.slSync()}
+function sgDraw(force){const now=performance.now();if(!force&&now-SG.at<(SG.topic?900:30000))return;SG.at=now;const L=(SG.topic&&sgTopic())||sgList(),key=L.map(q=>q.t+(q.c||'')).join('|');if(key===SG.key)return;SG.key=key;const host=$('sugg'),keep=SG.tp===SG.topic?host.scrollLeft:0;SG.tp=SG.topic;host.textContent='';
+  for(const q of L){const b=document.createElement('button');b.className='btn'+(q.c?' '+q.c:'');b.textContent=q.t;b.onclick=()=>{lastInput=performance.now();q.fn()};host.appendChild(b)}host.scrollLeft=keep;if(host.slSync)host.slSync()}
 function nowTap(){sgUse('now');setLive(true);pulseCard();sgDraw(true)}
-function frontInit(){$('bNow').onclick=nowTap;
+function frontInit(){$('bNow').onclick=nowTap;slideRow('sugg','reasons to be here');slideRow('chips','places');
   // on a phone the button grid starts folded, so the map shows: Search and Menu stay, and the row of reasons leads everywhere else
   if(innerWidth<700){$('tools').classList.add('shut');$('bMenu').setAttribute('aria-expanded','false');menuLabel()}
   $('bNow').classList.toggle('on',liveOn);sgDraw(true);setInterval(()=>sgDraw(false),15000)}
@@ -4121,7 +4142,7 @@ function coreSet(on){if(on===CORE.on)return;CORE.on=on;
   else{$('bWx').classList.remove('auto');$('bTraf').classList.remove('auto');if(CORE.wx&&wxOn){wxOn=false;$('bWx').classList.remove('on');if(wxDemo)setDemo(-1);applyWx();drawOverlay();placeStorms()}if(CORE.tr&&trafOn){trafOn=false;$('bTraf').classList.remove('on');if(traf)traf.mesh.visible=false}
     if(CORE.cl){const L=DL.get('closures');if(L&&L.on)dlSet('closures',false,true)}CORE.wx=CORE.tr=CORE.cl=false}
   trayDraw(true);dirty=true}
-function coreFrame(now){if(!CORE.t0)CORE.t0=now;if(now-CORE.t0<6000||fly||tour)return;if(walk.on||ride||rideMode||gameOn||codeOn){if(CORE.on)coreSet(false);return}const d=camera.position.distanceTo(controls.target);if(!CORE.on&&d>8500)coreSet(true);else if(CORE.on&&d<5200)coreSet(false);
+function coreFrame(now){if(!CORE.t0)CORE.t0=now;if(now-CORE.t0<6000||fly||tour)return;if(walk.on||ride||rideMode||gameOn||codeOn||PX.on){if(CORE.on)coreSet(false);return}const d=camera.position.distanceTo(controls.target);if(!CORE.on&&d>8500)coreSet(true);else if(CORE.on&&d<5200)coreSet(false);
   // a layer just switched on by hand: step back far enough to see it
   if(dlTop!==CORE.top){CORE.top=dlTop;if(dlTop&&now-lastInput<2500&&!(CORE.cl&&dlTop.id==='closures'))panOut(PANK[dlTop.def.k]||0)}}
 function coreReset(){CORE.user={};if(CORE.on){CORE.on=false;CORE.wx=CORE.tr=CORE.cl=false}for(const b of $('tools').querySelectorAll('.btn.sel'))b.classList.remove('sel');TRAY.key=''}
@@ -4311,7 +4332,7 @@ function frame3(){if(LOOK.on&&!walk.on)setLook(false)}
 const FEED={log:new Map(),sel:'feeds',on:false,t:0,t0:Date.now(),n:-1};
 const FEEDN=[[/api\.weather\.gov\/stations/,'Weather now (NWS)'],[/api\.weather\.gov\/alerts/,'Weather alerts (NWS)'],[/api\.weather\.gov\/gridpoints/,'Forecast (NWS)'],[/espn\.com.*volleyball/,'Scores, volleyball (ESPN)'],[/espn\.com.*college-football/,'Scores, football (ESPN)'],[/espn\.com/,'Scores, other sports (ESPN)'],
   [/lincoln\.ne\.gov.*RoadClosures/,'Road closures (city)'],[/lincoln\.ne\.gov.*DevRev/,'Planning cases (city)'],[/lincoln\.ne\.gov.*PropertySales/,'New sales (assessor)'],[/lincoln\.ne\.gov.*TaxParcels/,'One parcel on request (assessor)',1],[/lincoln\.ne\.gov.*Parks\/Trees/,'One tree on request (city)',1],[/lincoln\.ne\.gov/,'Other city layers (city)'],
-  [/inaturalist\.org/,'Bird reports (iNaturalist)'],[/celestrak\.org/,'Satellite orbits (CelesTrak)'],[/usgs\.gov/,'Stream gauges (USGS)'],[/bcycle\.com/,'Bike share (BikeLNK)'],[/open-meteo\.com/,'Air quality (Open-Meteo)'],[/community\//,'Community layers (this site)'],[/birds\.json/,'Optional bird file (site)']];
+  [/inaturalist\.org/,'Bird reports (iNaturalist)'],[/celestrak\.org/,'Satellite orbits (CelesTrak)'],[/usgs\.gov/,'Stream gauges (USGS)'],[/bcycle\.com/,'Bike share (BikeLNK)'],[/air-quality-api\.open-meteo\.com/,'Air quality (Open-Meteo)'],[/open-meteo\.com/,'Wind above the airport (Open-Meteo)'],[/mesonet\.agron\.iastate\.edu/,'Newest airport wind (Iowa State)'],[/community\//,'Community layers (this site)'],[/birds\.json/,'Optional bird file (site)']];
 {const f0=window.fetch;if(f0)window.fetch=function(u){const url=String(typeof u==='string'?u:(u&&u.url)||''),hit=FEEDN.find(q=>q[0].test(url)),name=hit?hit[1]:(url.split('/')[2]||'this site'),t0=Date.now();let e=FEED.log.get(name);if(!e){e={name,n:0,fail:0};FEED.log.set(name,e)}e.n++;e.url=url.split('?')[0];e.busy=true;
     return f0.apply(this,arguments).then(r=>{e.busy=false;e.at=Date.now();e.ms=e.at-t0;e.status=r.status;e.good=r.ok;if(!r.ok)e.fail++;if((FEED.on||codeOn)&&!(hit&&hit[2])){try{r.clone().text().then(t=>{e.bytes=t.length;e.sample=t.slice(0,460)}).catch(()=>{})}catch(x){}}return r},err=>{e.busy=false;e.at=Date.now();e.ms=e.at-t0;e.fail++;e.good=false;e.status='no answer';throw err})}}
 const feedAgo=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<90?s+' s ago':s<5400?Math.round(s/60)+' min ago':(s/3600).toFixed(1)+' h ago'};
@@ -5805,7 +5826,7 @@ const SQRS={title:'Compare <i>squares</i>',tabs:['Compare','How this works'],htm
 function sqEnable(on){SQR.enabled=on;SQR.key='';if(!on){SQR.cart=[];sqFills();if(SQR.grid)SQR.grid.visible=false;if(SQR.hi)SQR.hi.visible=false;if(SQR.he)SQR.he.visible=false;if(SQR.ui)SQR.ui.style.display='none';SQR.on=false}
   else{sqLoadAll();const t=controls.target;if(camera.position.distanceTo(t)>3000)flyTo(camTo(t.x,t.z,1600,160,48),1200);showCard('Compare squares','A gold square marks the quarter mile under the middle of your screen, with its numbers in the bar below. Move the map to pick a different square, tap Add square to put it in your cart, and add up to four. Compare shows them side by side. Done turns the squares off.',-1)}dirty=true}
 // ---- when the data was updated: one table, so nobody has to guess how fresh a view is
-const FRESH=[['Weather and alerts','Now','Read live from the National Weather Service every visit','live'],['Buses','Now','StarTran positions, live','live'],['Night sky','Now','Worked out for the minute shown','live'],
+const FRESH=[['Weather and alerts','Now','Read live from the National Weather Service every visit','live'],['Wind by height','Now','The Lincoln Airport sensor every few minutes, and a weather model for the wind above it','live'],['Buses','Now','StarTran positions, live','live'],['Night sky','Now','Worked out for the minute shown','live'],
  ['Fix-it requests (UPLNK)','2018 to November 2026','Read November 23, 2026 from the city\'s live service','current'],['Police reports, calls, arrests, stops, force','2013 to June 2026','Read November 23, 2026; the city adds to each year\'s table','current'],
  ['Crashes','2024 to mid 2026','Read November 22, 2026','current'],['Lead service lines','Today\'s city records','Read from the city\'s service line map, November 2026','current'],['City plans, permits, HOAs','Current','Read November 23, 2026','current'],['Address search','Current','City address points, read November 27, 2026','current'],['Bike racks, bike and walking gap projects, bus stop comforts','Current','City map server, read November 26, 2026','current'],['Ground elevation','2022','Lancaster County LiDAR survey, flown 2022','current'],
  ['Building growth','2007 to 2026','City footprint maps for each year','current'],['Fire and rescue response','2013 to 2019','The city stopped publishing this after 2019','stopped'],['Property sales','2013 to 2018','The county file on the city portal stops in 2018','stopped'],
@@ -5900,7 +5921,7 @@ function uniMap(){Promise.all([repLoad(),arLoad()]).then(([R,A])=>{if(!R||!A)ret
 const TMT=(t)=>(typeof TRY!=='undefined'?TRY:[]).find(r=>r[0]===t);
 const TMENU=[
  {k:'Tours',intro:'Sit back and watch. Press Stop (where the Tour button was) to end one.',it:[
-  ['The Little Bluestem Star City Prix','Five state animals race Jamaica North and MoPac, city limit to city limit. Pick a racer.',()=>pxOpen()],
+  ['The Little Bluestem Star City Prix','Five state animals race Jamaica North and MoPac, city limit to city limit. Pick one, ride along, and roll the dice.',()=>pxOpen()],
   ['The short tour','About 40 seconds: the Capitol, Memorial Stadium, the arena and the Devaney Center.',()=>startTour()],
   ['Fly through Lincoln','About two minutes over every place in the bottom row, from downtown to Holmes Lake to the zoo, with a line about each.',()=>flyThrough()],
   'See it at night','The view from the Capitol tower','Champion trees','Fall color','Watch Lincoln grow, 1867 to today','Follow a raindrop','The sky tonight over Lincoln','Lake monsters and Sasquatch','Lost and found pets']},
@@ -6153,180 +6174,6 @@ function csInit(){if(CS.m||!LM.stadG)return;const s=LM.stadG,[ax,az]=LM.stadA,X2
     const n=new THREE.Vector3(side<0?Math.cos(th):-Math.cos(th),Math.sin(th),0);m.position.set(side*(36+X2)/2,(1.2+46)/2,0).addScaledVector(n,2.2);m.visible=false;s.add(m);CS.m.push({m,cv,tx,w:word,last:-1})}}
 function stepCS(now){if(!LM.stadG)return;csInit();if(!CS.m)return;const act=now<MPP.until||MPP.ri>=0;if(act&&!CS.on){CS.on=true;CS.t0=now}if(!act&&CS.on&&now-CS.t0>2500){CS.on=false;CS.t0=now}
   const u=CS.on?Math.min(1,(now-CS.t0)/1400):Math.max(0,1-(now-CS.t0)/700);for(const o of CS.m){o.m.visible=u>0.01;o.m.material.opacity=Math.min(1,u*1.5);const st=Math.round(u*24);if(st!==o.last&&o.m.visible){o.last=st;csDraw(o,u)}}if(u>0&&u<1){ambient=true;dirty=true}}
-// ---- the Little Bluestem Star City Prix: five Nebraska animals race north on the Jamaica North Trail from the south city limit,
-// cross to the MoPac Trail and race east to where MoPac leaves the city limits. A fox starts them; a raccoon waves the checkered flag.
-const PX={on:false,cl:null,course:null,racers:[],dir:[],pick:0,len:'full',wx:'real',t0:0,last:0,say:'',sayT:0,done:false,fin:[],follow:true,
- R:[{k:'lark',n:'Western meadowlark',c:0xf2c200,v:1.18,tag:'state bird, sings at every fence post'},{k:'bee',n:'Honeybee',c:0xffb300,v:1.0,tag:'state insect, loves goldenrod'},{k:'deer',n:'White-tailed deer',c:0xa0703c,v:1.14,tag:'state mammal, spooks easily'},
-  {k:'cat',n:'Channel catfish',c:0x6f7f8a,v:.86,tag:'state fish, rides a wet wagon until the creeks'},{k:'turtle',n:'Ornate box turtle',c:0x6b8f3a,v:.62,tag:'state reptile, slow, steady, knows every culvert'}]};
-function pxIn(x,z){let c=false;for(const r of PX.cl.rings)for(let i=0,j=r.length-2;i<r.length;j=i,i+=2){const xi=r[i],zi=r[i+1],xj=r[j],zj=r[j+1];if((zi>z)!=(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c}return c}
-function pxPath(name){const TR=LM.trails;let best=-1;for(let w=0;w<TR.length;w++){const T=TR[w];if(T.tn===65535||!H.tnames||H.tnames[T.tn]!==name)continue;if(best<0||TR[best].len<T.len)best=w}return best<0?null:trailPath(best)}
-function pxCourse(){const J=pxPath('Jamaica North Trail'),M=pxPath('MoPac Trail');if(!J||!M)return null;const pts=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
-  let j=pts(J),m=pts(M);if(j[0][1]<j[j.length-1][1])j.reverse();if(m[0][0]>m[m.length-1][0])m.reverse();
-  // start: the first point of Jamaica North, going north, that is inside the city limits
-  let s=0;while(s<j.length-1&&!pxIn(j[s][0],j[s][1]))s++;j=j.slice(s);
-  // connect from Jamaica's north end to the nearest point on MoPac, then MoPac east to the last point inside the city limits
-  const e=j[j.length-1];let bi=0,bd=1e18;m.forEach((p,i)=>{const d=(p[0]-e[0])**2+(p[1]-e[1])**2;if(d<bd){bd=d;bi=i}});
-  // follow the trail network from Jamaica's north end to MoPac instead of cutting across town
-  const link=pxLink(e,m);let conn=[];if(link){conn=link.path;bi=link.mi;bd=0}
-  const jn=j.length;j=j.concat(conn);let mm=m.slice(bi);let f=0;for(let i=0;i<mm.length;i++){if(pxIn(mm[i][0],mm[i][1]))f=i;else if(i>f+3)break}mm=mm.slice(0,f+1);
-  const all=j.concat(mm),cum=[0];for(let i=1;i<all.length;i++)cum.push(cum[i-1]+Math.hypot(all[i][0]-all[i-1][0],all[i][1]-all[i-1][1]));return {p:all,cum,L:cum[cum.length-1],jL:cum[jn-1],conn:Math.sqrt(bd)}}
-function pxLink(e,m,SNAP){SNAP=SNAP||70;const TR=LM.trails,X=[],Z=[],adj=[],G=new Map(),cs=SNAP,key=(x,z)=>Math.floor(x/cs)*100003+Math.floor(z/cs);
-  for(const T of TR){const D=T.d;let prev=-1;for(let k=0;k+1<D.length;k+=2){const id=X.length;X.push(D[k]);Z.push(D[k+1]);adj.push([]);if(prev>=0){const w=Math.hypot(D[k]-X[prev],D[k+1]-Z[prev]);adj[prev].push(id,w);adj[id].push(prev,w)}prev=id;const kk=key(D[k],D[k+1]);(G.get(kk)||G.set(kk,[]).get(kk)).push(id)}}
-  for(const [kk,ids] of G){for(const a of ids){const gx=Math.floor(X[a]/cs),gz=Math.floor(Z[a]/cs);for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const L=G.get((gx+dx)*100003+gz+dz);if(!L)continue;for(const b of L){if(b<=a)continue;const w=Math.hypot(X[a]-X[b],Z[a]-Z[b]);if(w<SNAP){adj[a].push(b,w*3+5);adj[b].push(a,w*3+5)}}}}}
-  const MG=new Map();m.forEach((p,i)=>{const kk=key(p[0],p[1]);(MG.get(kk)||MG.set(kk,[]).get(kk)).push(i)});
-  let src=-1,sd=1e18;for(let i=0;i<X.length;i++){const d=(X[i]-e[0])**2+(Z[i]-e[1])**2;if(d<sd){sd=d;src=i}}if(src<0)return null;
-  const dist=new Float64Array(X.length).fill(Infinity),prv=new Int32Array(X.length).fill(-1),H=[[0,src]];dist[src]=0;
-  const push=(d,i)=>{H.push([d,i]);let c=H.length-1;while(c>0){const p=(c-1)>>1;if(H[p][0]<=H[c][0])break;[H[p],H[c]]=[H[c],H[p]];c=p}},pop=()=>{const t=H[0],l=H.pop();if(H.length){H[0]=l;let c=0;for(;;){const a=2*c+1,b=a+1;let s=c;if(a<H.length&&H[a][0]<H[s][0])s=a;if(b<H.length&&H[b][0]<H[s][0])s=b;if(s===c)break;[H[s],H[c]]=[H[c],H[s]];c=s}}return t};
-  while(H.length){const [d,u]=pop();if(d>dist[u])continue;if(d>40000)break;const L=MG.get(key(X[u],Z[u]));if(L&&d>0){let mi=-1,md=1e18;for(const i of L){const dd=(m[i][0]-X[u])**2+(m[i][1]-Z[u])**2;if(dd<md){md=dd;mi=i}}if(md<400){const path=[];for(let v=u;v>=0;v=prv[v])path.push([X[v],Z[v]]);path.reverse();return {path,mi,d}}}
-    const A=adj[u];for(let q=0;q<A.length;q+=2){const v=A[q],nd=d+A[q+1];if(nd<dist[v]){dist[v]=nd;prv[v]=u;push(nd,v)}}}return null}
-function pxAt(s){const C=PX.course,p=C.p,c=C.cum;s=Math.max(0,Math.min(C.L,s));let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m]<=s)lo=m;else hi=m}const u=(s-c[lo])/Math.max(1e-6,c[hi]-c[lo]);const x=p[lo][0]+(p[hi][0]-p[lo][0])*u,z=p[lo][1]+(p[hi][1]-p[lo][1])*u;return [x,z,Math.atan2(p[hi][0]-p[lo][0],p[hi][1]-p[lo][1])]}
-function pxMesh(k,c){const g=new THREE.Group(),MC={},M=(col,op)=>{const key=col+'_'+(op||1);return MC[key]||(MC[key]=new THREE.MeshLambertMaterial(op?{color:col,transparent:true,opacity:op,depthWrite:false}:{color:col}))},
-  B=(w,h,d,col,x,y,z,p,op)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(col,op));m.position.set(x,y,z);(p||g).add(m);return m},
-  S=(r,col,x,y,z,sx,sy,sz,p,op)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),M(col,op));m.position.set(x,y,z);m.scale.set(sx||1,sy||1,sz||1);(p||g).add(m);return m},
-  P=(x,y,z,p)=>{const o=new THREE.Group();o.position.set(x,y,z);(p||g).add(o);return o},u={k,legs:[],wings:[]};g.userData=u;
-  if(k==='lark'){// western meadowlark: streaky brown back, yellow breast with a black V, white outer tail feathers
-    const body=P(0,.65,0);u.body=body;S(.32,0x8a6a3a,0,0,0,1,.9,1.5,body);S(.27,0xf2c200,0,-.06,-.12,1,.85,1.25,body);
-    B(.36,.07,.06,0x1b1b1b,0,.06,-.42,body).rotation.x=.3;B(.05,.2,.05,0x1b1b1b,-.1,-.02,-.4,body).rotation.z=.5;B(.05,.2,.05,0x1b1b1b,.1,-.02,-.4,body).rotation.z=-.5;
-    for(const z of[-.1,.1,.3])B(.3,.02,.06,0x4a3620,0,.27,z,body);
-    const hd=P(0,.28,-.45,body);u.head=hd;S(.17,0x8a6a3a,0,0,0,1,1,1.1,hd);S(.12,0xf2c200,0,-.06,-.07,1,.8,1,hd);B(.04,.02,.22,0xf2e6cc,0,.12,0,hd);
-    for(const sx of[-.12,.12])S(.03,0x111111,sx,.04,-.07,1,1,1,hd);const bk=B(.05,.05,.28,0x9a8a6a,0,-.02,-.24,hd);bk.rotation.x=.12;u.beak=bk;
-    const tl=P(0,.02,.42,body);B(.28,.04,.4,0x6a5030,0,0,.18,tl);for(const sx of[-.13,.13])B(.05,.045,.4,0xffffff,sx,.005,.18,tl);tl.rotation.x=-.25;u.tail=tl;
-    for(const s of[-1,1]){const w=P(s*.28,.1,0,body);B(.6,.04,.5,0x7a5a32,s*.3,0,.02,w);for(const z of[-.12,.08])B(.55,.045,.05,0x3a2a18,s*.3,.01,z,w);u.wings.push([w,s])}
-    for(const s of[-1,1]){const l=P(s*.1,-.22,0,body);B(.04,.3,.04,0xc9a27a,0,-.15,0,l);B(.12,.03,.14,0xc9a27a,0,-.3,-.04,l);u.legs.push(l)}}
-  else if(k==='bee'){// honeybee: fuzzy amber thorax, striped abdomen, glassy wings that buzz
-    const body=P(0,.75,0);u.body=body;S(.2,0xc9902a,0,.05,-.08,1,1,1,body);S(.16,0x2a1a0a,0,.05,-.33,1,1,1,body);
-    for(const sx of[-.1,.1]){S(.07,0x111111,sx,.09,-.43,1,1.3,.6,body);const an=B(.025,.3,.025,0x1a1a1a,sx*.6,.27,-.42,body);an.rotation.set(-.6,0,sx*2)}
-    const ab=P(0,0,.12,body);u.abdomen=ab;const cols=[0xf2b31b,0x1b1208,0xf2b31b,0x1b1208,0xf2b31b,0x1b1208];cols.forEach((col,i)=>S(.21-i*.025,col,0,-.02*i,.05+i*.08,1,1,.5,ab));B(.025,.025,.14,0x222222,0,-.12,.52,ab);
-    for(const s of[-1,1]){const w=P(s*.1,.22,-.1,body);B(.5,.015,.25,0xe8f4ff,s*.26,0,.06,w,.55);B(.32,.015,.16,0xe8f4ff,s*.18,0,.3,w,.45);u.wings.push([w,s])}
-    for(const s of[-1,1])for(const z of[-.15,-.05,.05]){const l=P(s*.12,-.1,z,body);B(.025,.22,.025,0x1a1a1a,s*.05,-.1,0,l).rotation.z=s*.5;u.legs.push(l)}
-    const pol=S(.06,0xffd84a,0,-.15,.03,1,1,1,body);pol.visible=true}
-  else if(k==='deer'){// white-tailed deer: tan coat, white belly and throat, a white flag tail, a buck's antlers
-    const body=P(0,1.3,0);u.body=body;B(.5,.55,1.35,c,0,0,0,body);B(.42,.12,1.1,0xf2ead8,0,-.28,0,body);S(.3,c,0,.02,.6,1,1,1,body);S(.29,c,0,.06,-.58,1,1,1,body);
-    const nk=P(0,.2,-.62,body);u.neck=nk;const n=B(.24,.6,.26,c,0,.22,-.08,nk);n.rotation.x=-.45;B(.16,.25,.08,0xffffff,0,.12,-.2,nk).rotation.x=-.45;
-    const hd=P(0,.52,-.28,nk);u.head=hd;B(.24,.24,.32,c,0,0,0,hd);B(.18,.16,.26,c,0,-.05,-.26,hd);B(.1,.07,.06,0x1a1a1a,0,-.02,-.4,hd);B(.2,.05,.08,0xffffff,0,-.12,-.3,hd);
-    for(const s of[-1,1]){S(.04,0x111111,s*.12,.04,-.08,1,1,1,hd);const e=B(.08,.22,.04,c,s*.15,.17,.08,hd);e.rotation.z=s*-.7;
-      const an=P(s*.07,.13,0,hd);const m1=B(.035,.32,.035,0xd8c8a0,0,.15,0,an);m1.rotation.set(-.3,0,s*-.35);const m2=B(.035,.36,.035,0xd8c8a0,s*.09,.27,-.12,an);m2.rotation.set(-1.1,0,s*-.2);for(const t of[0,1])B(.03,.16,.03,0xd8c8a0,s*(.1+t*.02),.34,-.06-t*.12,an).rotation.z=s*-.15}
-    const tl=P(0,.18,.68,body);u.tail=tl;B(.14,.08,.3,c,0,0,.12,tl);B(.13,.07,.28,0xffffff,0,-.04,.13,tl);
-    for(const sx of[-.16,.16])for(const sz of[-.52,.52]){const l=P(sx,-.22,sz,body);B(.11,.5,.11,c,0,-.25,0,l);const lo=P(0,-.5,0,l);B(.08,.48,.08,c,0,-.24,0,lo);B(.09,.08,.11,0x2a2018,0,-.5,-.01,lo);u.legs.push([l,lo,sz<0])}}
-  else if(k==='cat'){// channel catfish riding a little red wagon with a water tank: forked tail, whiskers, spotted gray-blue
-    const wg=P(0,0,0);u.wagon=wg;B(1.2,.28,1.8,0xc81e1e,0,.42,0,wg);B(1.24,.06,1.84,0xe23a3a,0,.57,0,wg);u.wheels=[];
-    for(const sx of[-.64,.64])for(const sz of[-.6,.6]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.1,14),M(0x222222));w.rotation.z=Math.PI/2;w.position.set(sx,.24,sz);wg.add(w);const hub=B(.11,.08,.08,0xdddddd,sx*1.04,.24,sz,wg);u.wheels.push(w)}
-    const hd=B(.06,.06,.8,0x555555,0,.32,-1.25,wg);hd.rotation.x=.5;B(.4,.06,.06,0x555555,0,.15,-1.6,wg);
-    B(1.1,.8,1.7,0x5fb6e8,0,.98,0,wg,.35);B(1.12,.04,1.72,0xbfe6ff,0,1.32,0,wg,.6);
-    const f=P(0,.95,0,wg);u.fish=f;S(.22,0x6e7f8c,0,0,-.15,1.1,.9,2.4,f);S(.17,0xdfe4e8,0,-.09,-.15,1,.6,2.1,f);for(let i=0;i<7;i++)S(.035,0x2a2f33,(i%2?.15:-.15)+(i%3-1)*.03,.1,-.5+i*.12,1,1,1,f);
-    B(.03,.18,.25,0x5a6a78,0,.24,-.25,f);S(.18,0x6e7f8c,0,0,-.66,1.2,.8,1,f);for(const s of[-1,1]){S(.035,0x111111,s*.17,.05,-.7,1,1,1,f);for(const yy of[0,-.09]){const wh=B(.02,.02,.45,0x3a3a3a,s*.2,-.04+yy,-.82,f);wh.rotation.y=s*.6;wh.rotation.x=yy?.35:0}}
-    const tl=P(0,0,.42,f);u.tail=tl;B(.04,.12,.3,0x5a6a78,0,0,.1,tl);B(.03,.35,.2,0x5a6a78,0,.14,.28,tl).rotation.x=.5;B(.03,.35,.2,0x5a6a78,0,-.14,.28,tl).rotation.x=-.5}
-  else {// ornate box turtle: domed dark shell with yellow lines radiating from each scute, yellow-flecked head and legs
-    const body=P(0,.32,0);u.body=body;S(.62,0x3a2a14,0,.1,0,1,.62,1.15,body);S(.6,0xd8b84a,0,-.07,0,1,.18,1.08,body);
-    for(let i=0;i<5;i++)for(const s of[-1,1]){if(i===0&&s>0)continue;const sx=i?s*.28:0,sz=-.42+i*.21;for(let r=0;r<6;r++){const a=r/6*Math.PI*2,l=B(.025,.02,.16,0xf2d24a,0,0,0,body);const nx=sx+Math.cos(a)*.08,nz=sz+Math.sin(a)*.08,ny=.1+.36*Math.sqrt(Math.max(0,1-(nx*nx)/.39-(nz*nz)/.51));l.position.set(nx,ny,nz);l.rotation.y=-a+Math.PI/2;l.rotation.z=nx*.9}}
-    const hd=P(0,0,-.62,body);u.head=hd;S(.15,0x5a4a28,0,0,-.08,1,.9,1.3,hd);for(const sx of[-.08,.04,.1])S(.03,0xf2d24a,sx,.08,-.12,1,1,1,hd);for(const s of[-1,1])S(.035,0xc23a1a,s*.12,.04,-.18,1,1,1,hd);
-    for(const sx of[-.42,.42])for(const sz of[-.42,.42]){const l=P(sx,-.08,sz,body);S(.12,0x5a4a28,0,-.06,0,1.1,.7,1.3,l);S(.03,0xf2d24a,0,0,-.08,1,1,1,l);u.legs.push(l)}
-    const tl=B(.08,.06,.16,0x5a4a28,0,-.06,.66,body)}
-  return g}
-// animate a racer: legs in gait, wings flapping or buzzing, tails wagging, and special moves while paused or boosting
-function pxAnim(q,now,run){const u=q.g.userData;if(!u)return;const t=now*.001,i=q.i,b=q.boost>0,p=q.pause>0;
-  if(u.k==='lark'){const f=p?0:Math.sin(t*(b?38:26)+i)*.9;for(const [w,s] of u.wings)w.rotation.z=s*(p?-.05:f*.8);u.body.rotation.x=p?-.25:Math.sin(t*3+i)*.08;u.beak.rotation.x=p?.12+Math.abs(Math.sin(t*14))*.35:.12;u.head.rotation.x=p?-.45:0;u.tail.rotation.x=-.25+(p?Math.sin(t*6)*.25:0);u.legs.forEach((l,k)=>l.rotation.x=p?0:.6)}
-  else if(u.k==='bee'){for(const [w,s] of u.wings)w.rotation.z=s*(Math.sin(t*90+i)*.6);u.abdomen.rotation.x=Math.sin(t*(p?9:4)+i)*(p?.25:.1);u.body.rotation.z=Math.sin(t*2+i)*.12;u.body.position.y=.75+(p?-.3+Math.sin(t*5)*.05:Math.sin(t*6+i)*.08);u.legs.forEach((l,k)=>l.rotation.x=.4+Math.sin(t*12+k)*.2)}
-  else if(u.k==='deer'){const sp=p?0:b?16:11,ph=t*sp+i;u.legs.forEach(([l,lo,fr],k)=>{const off=(fr?0:Math.PI)+(k%2)*.4,sw=Math.sin(ph+off);l.rotation.x=p?0:sw*(b?.9:.6);lo.rotation.x=p?0:Math.max(0,-Math.cos(ph+off))*(b?1.1:.8)});
-    u.body.position.y=1.3+(p?0:Math.abs(Math.sin(ph))*(b?.45:.15));u.body.rotation.x=p?0:Math.sin(ph)*(b?.18:.06);u.neck.rotation.x=p?-.35:.1;u.head.rotation.y=p?Math.sin(t*3)*.6:0;u.tail.rotation.x=p||b?-1.2+Math.sin(t*20)*.15:-.1}
-  else if(u.k==='cat'){for(const w of u.wheels)w.rotation.x=0;u.wheels.forEach(w=>w.rotation.y=(q.s||0)*1.5);u.tail.rotation.y=Math.sin(t*(b?14:6)+i)*(b?.7:.4);u.fish.rotation.y=Math.sin(t*(b?14:6)+i+1.6)*.12;u.fish.position.y=.95+(b?Math.abs(Math.sin(t*7))*.25:0);u.wagon.rotation.z=p?0:Math.sin(t*9+i)*.03}
-  else {const sp=p?0:b?9:5;u.legs.forEach((l,k)=>{l.rotation.x=Math.sin(t*sp+(k%3?0:Math.PI))*.5;l.rotation.y=Math.sin(t*sp+k)*.3});u.head.position.z=-.62-(q.note==='steady as ever'?.06:0)+Math.sin(t*1.5+i)*.05;u.head.rotation.y=Math.sin(t*.8+i)*.3;u.body.rotation.z=Math.sin(t*sp)*.04}}
-function pxDirector(kind,x,z,ang){const g=new THREE.Group(),M=col=>new THREE.MeshLambertMaterial({color:col}),B=(w,h,d,col,px,py,pz)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(col));m.position.set(px,py,pz);g.add(m)};
-  const c=kind==='fox'?0xd2691e:0x8a8a8a;B(.5,.5,1,c,0,.55,0);B(.45,.4,.45,c,0,.95,-.55);B(.12,.12,.2,0x222222,0,.92,-.85);if(kind==='fox'){B(.25,.25,.8,c,0,.6,.8);B(.2,.2,.2,0xffffff,0,.6,1.2)}else{B(.47,.14,.47,0x222222,0,1,-.56);for(let i=0;i<4;i++)B(.22,.22,.18,i%2?0x222222:0xaaaaaa,0,.6,.55+i*.18)}
-  B(.06,1.6,.06,0x5a4a3a,.45,1.3,-.2);const fc=document.createElement('canvas');fc.width=64;fc.height=48;const cx=fc.getContext('2d');if(kind==='fox'){cx.fillStyle='#2fa84f';cx.fillRect(0,0,64,48)}else for(let i=0;i<8;i++)for(let j=0;j<6;j++){cx.fillStyle=(i+j)%2?'#111':'#fff';cx.fillRect(i*8,j*8,8,8)}
-  const fl=new THREE.Mesh(new THREE.PlaneGeometry(.8,.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(fc),side:THREE.DoubleSide}));fl.position.set(.85,1.9,-.2);g.add(fl);g.userData.flag=fl;
-  g.position.set(x,hAt(x,z),z);g.rotation.y=ang;scene.add(g);return g}
-const PXSAY={start:['Fox: Racers, take your marks!','Fox: Remember, it is not a race, it is a Prix.','Fox: Nobody eats anybody today.'],
- mid:['Raccoon: I can see the whole field from this trash can.','Fox: The turtle has a culvert map. Unbelievable.','Raccoon: Somebody dropped a roller dog at mile two. Investigating.','Fox: Wind check! Pure Nebraska.','Raccoon: The catfish is asking for a hose.'],
- fin:['Raccoon: Checkered flag! I also took the snacks.','Raccoon: And that is the Little Bluestem Star City Prix!']};
-function pxSetup(){if(!PX.course){PX.course=pxCourse();if(!PX.course)return false}return true}
-function pxStart(){if(!PX.cl){fetch('data/city-limits.json').then(r=>r.json()).then(d=>{PX.cl=d;pxStart()}).catch(()=>showCard('The Prix is not ready','The city limits did not load. Try again in a moment.'));return}
-  if(!pxSetup()){showCard('The Prix is not ready','The trail map is still loading. Try again in a moment.');return}pxEnd(true);closeSheet();hideCard();
-  const C=PX.course,L=PX.len==='sprint'?Math.min(C.L,C.jL):C.L;PX.goal=L;PX.on=true;PX.done=false;PX.fin=[];PX.sc=0;PX.spd=1;PX.follow=true;PX.t0=0;PX.last=0;
-  const wind=PX.wx==='calm'?0:PX.wx==='gusty'?1.6:(windV?Math.min(1.4,windV.ms/8):.3);PX.wind=wind;
-  PX.racers=PX.R.map((r,i)=>{const g=pxMesh(r.k,r.c);scene.add(g);return {r,i,g,s:-i*3,v:r.v*(0.9+Math.random()*.2),pause:0,boost:0,note:'',lb:{t:r.n,sub:'',x:0,y:0,z:0,k:3,pri:i===PX.pick?4000:2500,near:0,far:9000}}});
-  {const P=[];for(let d=0;d<=L;d+=15){const [x,z]=pxAt(d);P.push(new THREE.Vector3(x,hAt(x,z)+1.6,z))}PX.line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),new THREE.LineBasicMaterial({color:0xffd36a,transparent:true,opacity:.95,depthTest:false}));PX.line.renderOrder=6;scene.add(PX.line)}
-  const [sx,sz,sa]=pxAt(0),[fx,fz,fa]=pxAt(L);PX.dir=[pxDirector('fox',sx+6,sz,sa),pxDirector('raccoon',fx+6,fz,fa+Math.PI)];
-  PX.flb=[{t:'START · Fox, race director',sub:'Jamaica North Trail at the south city limit',x:sx,y:hAt(sx,sz)+14,z:sz,k:3,pri:3000,near:0,far:20000},{t:'FINISH · Raccoon, race director',sub:PX.len==='sprint'?'Jamaica North, before the turn to MoPac':'MoPac Trail where it leaves the city limits',x:fx,y:hAt(fx,fz)+14,z:fz,k:3,pri:3000,near:0,far:20000}];
-  PX.say=PXSAY.start[Math.random()*3|0];PX.sayT=0;pxHudRace();flyTo(camTo(sx,sz,320,(sa/RD)+180,42),1500)}
-function pxEnd(quiet){if(PX.line){scene.remove(PX.line);PX.line=null}for(const q of PX.racers)scene.remove(q.g);for(const d of PX.dir)scene.remove(d);PX.racers=[];PX.dir=[];PX.on=false;{const h=$('pxHud');if(h&&!quiet)h.remove();const c=$('pxCount');if(c)c.remove()}if(!quiet){hideCard();dirty=true}}
-function stepPX(now){if(!PX.on)return;if(!PX.t0){if(fly)return;PX.t0=now;PX.last=now;PX.sayT=now}const skip=PX.spd>=30,dt=skip?.2:Math.min(.5,(now-PX.last)/1000)*(PX.spd||1);PX.last=now;const el=(now-PX.t0)/1000;const go=el>3;pxCount(el);const K=PX.goal/(PX.len==='sprint'?55:110);
-  for(let rep=0,RN=skip?900:1;rep<RN&&(rep===0||PX.fin.length<PX.racers.length);rep++)for(const q of PX.racers){if(go&&q.s<PX.goal){let v=q.v*K;
-      if(q.pause>0){q.pause-=dt;v=0}else if(Math.random()<dt*.12){const k=q.r.k,rnd=Math.random();
-        if(k==='lark'){q.pause=1.2+rnd;q.note='singing on a fence post';q.story='stopped to sing'}else if(k==='bee'){q.pause=1+rnd*1.5;q.note='visiting goldenrod';q.story='stopped for goldenrod'}else if(k==='deer'){if(rnd<.5){q.pause=1.5;q.note='spooked, frozen'}else{q.boost=2;q.note='bounding!';q.story='bounded ahead'}}
-        else if(k==='cat'){if(rnd<.4){q.boost=2.5;q.note='creek crossing, swimming fast';q.story='swam the creeks'}else{q.pause=.8;q.note='wagon needs water'}}else{if(rnd<.35){q.culv=2;q.note='in a culvert shortcut!';q.story='took the culverts'}else q.note='steady as ever'}}
-      if(q.boost>0){q.boost-=dt;v*=2.1}if(q.culv>0){q.culv-=dt;v*=3.2}
-      // once three racers are home, the rest get a crowd-powered kick so nobody waits forever
-      if(PX.fin.length>=3)v*=2.2;if(el>(PX.len==='sprint'?110:200))v*=4;
-      const wx=PX.wind*(q.r.k==='bee'?-.35:q.r.k==='lark'?.25:q.r.k==='turtle'?0:-.1);v*=1+wx*.3;q.s=Math.min(PX.goal,q.s+v*dt);if(q.s>=PX.goal&&!PX.fin.includes(q))PX.fin.push(q)}}
-  for(const q of PX.racers){
-    const [x,z,a0]=pxAt(Math.max(0,q.s)),[x2,z2]=pxAt(Math.max(0,q.s)+25),ah=Math.hypot(x2-x,z2-z)>1?Math.atan2(x2-x,z2-z):a0;if(q.a===undefined)q.a=ah;{let da=ah-q.a;da=Math.atan2(Math.sin(da),Math.cos(da));q.a+=da*Math.min(1,skip?1:dt*4)}const a=q.a;
-    PX.sc=PX.sc?PX.sc+(Math.max(5,camera.position.distanceTo(controls.target)/22)-PX.sc)*Math.min(1,dt*2):Math.max(5,camera.position.distanceTo(controls.target)/22);const sc=PX.sc,lane=(q.i-2)*1.6*sc,y=hAt(x,z)+(q.r.k==='lark'||q.r.k==='bee'?3+Math.sin(now*.01+q.i):0);
-    q.g.position.set(x+Math.cos(a)*lane,y,z-Math.sin(a)*lane);q.g.rotation.y=a+Math.PI;q.g.visible=!(q.culv>0&&q.s<PX.goal);q.g.scale.setScalar(sc);pxAnim(q,now,go&&q.s<PX.goal);
-    const place=PX.fin.indexOf(q);q.lb.t=(q.i===PX.pick?'★ ':'')+({lark:'🐦',bee:'🐝',deer:'🦌',cat:'🐟',turtle:'🐢'}[q.r.k]||'')+' '+q.r.n;q.lb.sub=place>=0?['1st','2nd','3rd','4th','5th'][place]+' place':(q.note&&q.pause>0||q.boost>0||/culvert/.test(q.note)?q.note:Math.round(100*Math.max(0,q.s)/PX.goal)+'%');q.lb.x=q.g.position.x;q.lb.y=y+2.5*sc;q.lb.z=q.g.position.z;lifeLabels.push(q.lb)}
-  for(const l of PX.flb)lifeLabels.push(l);for(const d of PX.dir)if(d.userData.flag)d.userData.flag.rotation.y=Math.sin(now*.008)*.6;
-  if(now-PX.sayT>6000){PX.sayT=now;PX.say=PXSAY.mid[Math.random()*PXSAY.mid.length|0]}
-  const me=PX.racers[PX.pick];if(PX.follow&&me&&go&&!fly&&performance.now()-lastInput>700){const t=controls.target,dx=me.g.position.x-t.x,dz=me.g.position.z-t.z;const k=Math.min(1,dt*1.8);t.x+=dx*k;t.z+=dz*k;camera.position.x+=dx*k;camera.position.z+=dz*k;t.y+=(me.g.position.y-t.y)*k;controls.update()}
-  const order=PX.racers.slice().sort((a,b)=>b.s-a.s);
-  if(PX.fin.length===PX.racers.length&&!PX.done){PX.done=true;PX.say=PXSAY.fin[Math.random()*2|0];pxResults()}
-  else if(!PX.done&&now-(PX.cardT||0)>200){PX.cardT=now;pxHudTick(el,order)}
-  ambient=true;dirty=true}
-const PXE={lark:'🐦',bee:'🐝',deer:'🦌',cat:'🐟',turtle:'🐢'};
-function pxCss(){if($('pxCss'))return;const st=document.createElement('style');st.id='pxCss';st.textContent=`
-#pxHud{position:fixed;left:12px;bottom:calc(128px + env(safe-area-inset-bottom));max-height:calc(100vh - 220px);overflow:auto;width:min(340px,calc(100vw - 24px));background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);z-index:30;font-size:14px}
-#pxHud .pxTop{display:flex;align-items:center;gap:8px;font-weight:700}#pxHud .pxTop span{margin-left:auto;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums}
-#pxHud .pxIco{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
-#pxHud .pxSay{margin:6px 0 8px;color:var(--dim);font-style:italic;min-height:2.6em;line-height:1.3}
-#pxHud ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-#pxHud li{display:grid;grid-template-columns:22px 24px 1fr;align-items:center;gap:4px;padding:4px 6px;border-radius:9px}
-#pxHud li.me{background:rgba(233,185,73,.16);outline:1px solid rgba(233,185,73,.55)}
-#pxHud li .pos{color:var(--dim);font-variant-numeric:tabular-nums}#pxHud li .nm{display:flex;justify-content:space-between;gap:6px;font-size:13px}#pxHud li .nt{color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#pxHud li .bar{grid-column:3;height:5px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}#pxHud li .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .25s linear}
-#pxHud .pxBtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}#pxHud .pxBtns button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:13.5px;cursor:pointer;padding:6px 8px}
-#pxHud .pxBtns button.on{border-color:var(--accent);color:var(--accent)}#pxHud .pxBtns button.pri{background:var(--accent);color:#111;font-weight:700;border-color:var(--accent)}#pxHud .pxBtns button.wide{grid-column:1/-1}
-#pxHud.min .pxSay,#pxHud.min ol,#pxHud.min .pxBtns{display:none}
-#pxHud .pxHead{font-size:17px;font-weight:700;margin:4px 0 2px}#pxHud .pxNote{color:var(--dim);font-size:12.5px;margin-top:6px}
-#pxHud button:focus-visible,.pxPick:focus-visible,.pxSeg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#pxCount{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:min(28vw,150px);font-weight:800;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6),0 0 2px #000;pointer-events:none;z-index:31;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:no-preference){#pxCount.pop{animation:pxPop .9s ease-out}}@keyframes pxPop{0%{transform:translate(-50%,-50%) scale(1.5);opacity:.5}25%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:.9}}
-.pxGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}.pxPick{display:flex;gap:9px;align-items:center;text-align:left;min-height:64px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;font:inherit}
-.pxPick .em{font-size:28px;line-height:1}.pxPick b{display:block;font-size:14px}.pxPick span{font-size:12px;color:var(--dim);line-height:1.25}.pxPick.on{border-color:var(--accent);background:rgba(233,185,73,.14)}.pxPick.on b::after{content:' ✓';color:var(--accent)}
-.pxSeg{display:flex;gap:6px;margin:6px 0 12px}.pxSeg button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;font:inherit;font-size:13.5px;padding:6px}.pxSeg button.on{border-color:var(--accent);color:var(--accent);background:rgba(233,185,73,.12)}
-.pxLab{font-size:12px;letter-spacing:.06em;color:var(--dim);font-weight:700}.pxGo{position:sticky;bottom:0;display:block;width:100%;min-height:50px;margin-top:6px;border-radius:12px;border:0;background:var(--accent);color:#111;font-size:16px;font-weight:800;cursor:pointer}
-@media (max-width:420px){.pxGrid{grid-template-columns:1fr}}@media (max-width:640px){#pxHud{bottom:calc(72px + env(safe-area-inset-bottom));width:calc(100vw - 84px);padding:8px 10px}#pxHud:not(.res) li:not(.me):not(.lead){display:none}#pxHud:not(.res) .pxSay{min-height:0;margin:3px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pxHud:not(.res) .pxBtns{grid-template-columns:repeat(4,1fr)}#pxHud:not(.res) .pxBtns button{font-size:12px;padding:4px 2px}#pxHud.res{width:calc(100vw - 24px)}}`;document.head.appendChild(st)}
-function pxHudEl(){pxCss();let h=$('pxHud');if(!h){h=document.createElement('div');h.id='pxHud';h.setAttribute('role','region');h.setAttribute('aria-label','Little Bluestem Star City Prix');document.body.appendChild(h);
-    h.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
-      if(a==='min'){h.classList.toggle('min');b.textContent=h.classList.contains('min')?'▴':'▾';b.setAttribute('aria-expanded',String(!h.classList.contains('min')))}
-      else if(a==='follow'){PX.follow=!PX.follow;pxHudBtns()}else if(a==='spd'){PX.spd=PX.spd===1?2:1;pxHudBtns()}else if(a==='skip'){PX.spd=30}
-      else if(a==='end'||a==='done')pxEnd();else if(a==='again')pxStart();else if(a==='change'){pxEnd(true);pxOpen()}
-      else if(a==='finish'){const [fx,fz,fa]=pxAt(PX.goal);flyTo(camTo(fx,fz,260,(fa/RD)+180,35),1600)}})}
-  return h}
-function pxHudBtns(){const h=$('pxHud');if(!h)return;const f=h.querySelector('[data-a=follow]'),sp=h.querySelector('[data-a=spd]');if(f){f.classList.toggle('on',PX.follow);f.textContent=innerWidth<=640?(PX.follow?'📍 Following':'📍 Follow'):(PX.follow?'📍 Following your racer':'📍 Follow my racer');f.setAttribute('aria-pressed',String(PX.follow))}if(sp){sp.textContent=innerWidth<=640?(PX.spd>=2?'⏩ 2×':'▶ 1×'):(PX.spd>=2?'⏩ Speed: 2×':'▶ Speed: 1×');sp.classList.toggle('on',PX.spd>=2)}}
-function pxHudRace(){const h=pxHudEl();h.classList.remove('min','res');const sm=innerWidth<=640;h.innerHTML='<div class="pxTop">🏁 Star City Prix<span class="pxPct"></span><button class="pxIco" data-a="min" aria-label="Minimize race panel" aria-expanded="true">▾</button></div><div class="pxSay" aria-live="polite"></div><ol>'+
-   PX.racers.map(q=>`<li data-i="${q.i}" class="${q.i===PX.pick?'me':''}"><span class="pos"></span><span aria-hidden="true">${PXE[q.r.k]}</span><span class="nm"><span>${q.r.n}${q.i===PX.pick?' ★':''}</span><span class="nt"></span></span><span class="bar"><i></i></span></li>`).join('')+
-   '</ol><div class="pxBtns"><button data-a="follow"></button><button data-a="spd"></button><button data-a="skip" aria-label="Skip to the finish">⏭ '+(sm?'Skip':'Skip to the finish')+'</button><button data-a="end" aria-label="End race">✕ '+(sm?'End':'End race')+'</button></div>';pxHudBtns()}
-function pxHudTick(el,order){const h=$('pxHud');if(!h||PX.done)return;const say=h.querySelector('.pxSay');const line=PX.say.replace(/^(Fox|Raccoon): /,(m,w)=>(w==='Fox'?'🦊 ':'🦝 '));if(say&&say.textContent!==line)say.textContent=line;
-  const lead=order[0];const pct=h.querySelector('.pxPct');if(pct)pct.textContent=el<3?'get ready':Math.round(100*Math.max(0,lead.s)/PX.goal)+'% · '+(PX.goal/1609).toFixed(1)+' mi';
-  order.forEach((q,n)=>{const li=h.querySelector(`li[data-i="${q.i}"]`);if(!li)return;li.style.order=n;li.classList.toggle('lead',n===0);li.querySelector('.pos').textContent=(n+1)+'.';li.querySelector('.bar i').style.width=(100*Math.max(0,q.s)/PX.goal).toFixed(1)+'%';
-    const fin=PX.fin.indexOf(q);li.querySelector('.nt').textContent=fin>=0?'finished':q.culv>0?'in a culvert':q.pause>0||q.boost>0?q.note:''})}
-function pxCount(el){let c=$('pxCount');const txt=el<1?'3':el<2?'2':el<3?'1':el<4?'GO!':'';if(!txt){if(c)c.remove();return}if(!c){pxCss();c=document.createElement('div');c.id='pxCount';c.setAttribute('aria-live','assertive');document.body.appendChild(c)}if(c.textContent!==txt){c.textContent=txt;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
-function pxResults(){const P=PX.fin,me=PX.racers[PX.pick],pl=P.indexOf(me),h=pxHudEl();h.classList.remove('min');h.classList.add('res');PX.spd=1;const c=$('pxCount');if(c)c.remove();
-  const head=pl===0?`🏆 Your ${me.r.n.toLowerCase()} won!`:`Your ${me.r.n.toLowerCase()} finished ${['first','second','third','fourth','fifth'][pl]}`;
-  h.innerHTML='<div class="pxTop">🏁 Results<span>'+(PX.goal/1609).toFixed(1)+' mi</span></div><div class="pxHead" aria-live="polite">'+head+'</div><div class="pxSay">'+PX.say.replace(/^Raccoon: /,'🦝 ').replace(/^Fox: /,'🦊 ')+'</div><ol>'+
-   P.map((q,i)=>`<li class="${q===me?'me':''}"><span class="pos">${['🥇','🥈','🥉','4.','5.'][i]}</span><span aria-hidden="true">${PXE[q.r.k]}</span><span class="nm"><span>${q.r.n}${q===me?' ★':''}</span><span class="nt">${q.story||''}</span></span></li>`).join('')+
-   '</ol><div class="pxBtns"><button class="pri wide" data-a="again">↻ Race again</button><button data-a="change">Change racer or course</button><button data-a="done">Done</button></div><div class="pxNote">Jamaica North Trail'+(PX.len==='sprint'?'':' to the MoPac Trail')+', inside the Lincoln city limits. Every race runs differently.</div>';
-  if(!fly){const [fx,fz,fa]=pxAt(PX.goal);flyTo(camTo(fx,fz,240,(fa/RD)+200,32),1800)}}
-function pxHTML(){pxCss();const seg=(k,opts)=>'<div class="pxSeg" role="group">'+opts.map(([v,l])=>`<button data-px="${k}:${v}" class="${PX[k]===v?'on':''}" aria-pressed="${PX[k]===v}">${l}</button>`).join('')+'</div>';
-  return '<p style="margin-top:0">Five Nebraska state animals race Lincoln\'s trails. The fox starts them at the south city limit and the raccoon waves them home. Pick one to cheer for. No two races run the same.</p><div class="pxLab">YOUR RACER</div><div class="pxGrid">'+
-   PX.R.map((r,i)=>`<button class="pxPick${PX.pick===i?' on':''}" data-px="pick:${i}" aria-pressed="${PX.pick===i}"><span class="em" aria-hidden="true">${PXE[r.k]}</span><span><b>${r.n}</b><span>${r.tag}</span></span></button>`).join('')+'</div>'+
-   '<div class="pxLab">COURSE</div>'+seg('len',[['full','Full Prix · about 18 mi'],['sprint','Jamaica sprint · shorter']])+'<div class="pxLab">WIND</div>'+seg('wx',[['real','Today\'s real wind'],['calm','Calm'],['gusty','Gusty']])+
-   `<button class="pxGo" data-px="go:1">Start the race with the ${PX.R[PX.pick].n.toLowerCase()} ${PXE[PX.R[PX.pick].k]}</button><p style="font-size:12px;color:var(--dim);margin-bottom:0">Takes about two minutes, or one for the sprint. You can speed it up, skip to the finish or stop any time.</p>`}
-const PXS={title:'The Little Bluestem <i>Star City Prix</i>',tabs:['Race'],html:pxHTML,click:e=>{const b=e.target.closest('[data-px]');if(!b)return;const [k,v]=b.dataset.px.split(':');if(k==='go'){pxStart();return}PX[k]=k==='pick'?+v:v;
-  // update in place so the sheet does not jump back to the top
-  const root=b.closest('.pxGrid,.pxSeg');if(root)for(const o of root.querySelectorAll('[data-px]')){const on=o===b;o.classList.toggle('on',on);o.setAttribute('aria-pressed',String(on))}
-  const go=document.querySelector('.pxGo');if(go)go.textContent=`Start the race with the ${PX.R[PX.pick].n.toLowerCase()} ${PXE[PX.R[PX.pick].k]}`}};
-function pxOpen(){openSheet(PXS,0)}
-addEventListener('keydown',e=>{if(e.key==='Escape'&&PX.on)pxEnd()});
 // ---- dog runs: Lincoln's five public dog runs, open sunrise to sunset, full of dogs with the zoomies
 const DOGR={parks:null,dogs:[],COL:[0x1b1b1b,0xc68a3a,0xf2e6cc,0x7a4a2a,0xb0b0b0,0xe2b06a,0x3a2a1a,0xffffff],SAY:['ZOOMIES!!','BEST FRIEND!!','*play bow*','Sniff report: excellent','Ball? BALL!','You again! Hi! HI!','Chase me!','I am a rocket','Tail at full speed','Mud is a lifestyle','Who wants to wrestle','Treat check'],
  FIND:[[/Rickman/i,"Rickman's Run, Holmes Lake Park"],[/Peterson Park|Stransky/i,'Stransky Dog Run, Peterson Park'],[/Bowling Lake/i,'Bowling Lake Dog Run'],[/Roper/i,'Roper Park Dog Run'],[/Oak Lake/i,'Oak Lake Dog Run'],[/Mahoney Dog/i,'Mahoney Dog Run']]};
@@ -6337,7 +6184,7 @@ function dogMesh(c,s){const g=new THREE.Group(),M=new THREE.MeshLambertMaterial(
 function stepDogRun(now){if(!DOGR.parks){if(!H.plabels)return;DOGR.parks=dogFind()}const t=controls.target,d=camera.position.distanceTo(t);const open=U.uNight.value<.5;
   for(const P of DOGR.parks){const near=Math.hypot(t.x-P.x,t.z-P.z)<1500&&d<2200;
     if(!near||!open){if(P.dogs)for(const q of P.dogs)q.g.visible=false;continue}
-    if(!P.dogs){P.dogs=[];const n=mobile?4:7;for(let i=0;i<n;i++){const g=dogMesh(DOGR.COL[(i*3+P.x|0)%DOGR.COL.length],.8+Math.random()*.9);scene.add(g);P.dogs.push({g,a:Math.random()*6.28,r:P.r*(.3+Math.random()*.6),w:(Math.random()<.5?-1:1)*(.5+Math.random()*.8),st:'zoom',t:now+Math.random()*4000,x:P.x,z:P.z,lb:{t:'',sub:'',x:0,y:0,z:0,k:3,pri:950,near:0,far:900}})}}
+    if(!P.dogs){P.dogs=[];const n=mobile?4:7;for(let i=0;i<n;i++){const g=dogMesh(DOGR.COL[(((i*3+P.x|0)%DOGR.COL.length)+DOGR.COL.length)%DOGR.COL.length],.8+Math.random()*.9);scene.add(g);P.dogs.push({g,a:Math.random()*6.28,r:P.r*(.3+Math.random()*.6),w:(Math.random()<.5?-1:1)*(.5+Math.random()*.8),st:'zoom',t:now+Math.random()*4000,x:P.x,z:P.z,lb:{t:'',sub:'',x:0,y:0,z:0,k:3,pri:950,near:0,far:900}})}}
     const sc=Math.max(1.6,d/60);
     P.dogs.forEach((q,i)=>{q.g.visible=true;if(now>q.t){const r=Math.random();q.st=r<.5?'zoom':r<.7?'chase':r<.85?'bow':'sniff';q.t=now+2500+Math.random()*4000;q.say=Math.random()<.45?DOGR.SAY[Math.random()*DOGR.SAY.length|0]:'';if(q.st==='zoom'&&!q.say&&Math.random()<.5)q.say='ZOOMIES!!';q.tg=P.dogs[(i+1+(Math.random()*(P.dogs.length-1)|0))%P.dogs.length]}
       let px=q.g.position.x,pz=q.g.position.z,nx,nz,run=0;
@@ -6521,6 +6368,473 @@ function resetExtras(){const T=f=>{try{f()}catch(e){}};
 const RESET_HOOKS=[];   // off switches registered by layers that load later
 
 
+// =====================================================================================================
+// Wind. Broad bands of moving air at four heights. The lowest layer is the wind measured at Lincoln Airport;
+// the three above it are the wind at 260, 390 and 590 feet right now from a weather model (Open-Meteo).
+// The stronger the wind, the more bands there are, the longer and wider they get, the faster they run and the
+// warmer their color. Reported gusts roll through as brighter, faster waves.
+// =====================================================================================================
+const WN={m:null,g:null,N:0,q:null,dk:[],D:[0,1],tx:null,gp:9,gN:0,G:0,tw:null,lb:[],al:null,alT:0,busy:false};
+// color by miles per hour: white to deep blue for everyday wind, amber from about 31 (whole trees sway), red from about 40 (twigs snap off),
+// violet from 58, the gust speed that makes a thunderstorm severe
+const WNC=[[0,[.95,.98,1]],[8,[.80,.92,1]],[15,[.52,.82,1]],[23,[.24,.68,1]],[30,[.16,.52,1]],[33,[1,.80,.26]],[39,[1,.62,.18]],[43,[1,.32,.18]],[56,[.95,.16,.24]],[62,[.84,.26,1]]];
+function wnCol(mph){let k=1;while(k<WNC.length-1&&mph>WNC[k][0])k++;const A=WNC[k-1],B=WNC[k],f=Math.max(0,Math.min(1,(mph-A[0])/(B[0]-A[0])));return A[1].map((v,i)=>v+(B[1][i]-v)*f)}
+const wnFeet=h=>h===10?33:Math.round(h*3.281/10)*10,wnFace=d=>['north','northeast','east','southeast','south','southwest','west','northwest'][Math.round(d/45)%8];
+// what each speed looks like on the ground: the Beaufort scale, in plain words
+const WNB=[[1,'Smoke rises straight up'],[4,'Smoke drifts, but flags hang still'],[8,'Leaves rustle and you can feel it on your face'],[13,'Leaves and twigs keep moving and flags lift'],[19,'Dust and loose paper blow around'],[25,'Small trees sway'],[32,'Large branches move and umbrellas are hard to hold'],[39,'Whole trees sway and walking into it takes effort'],[47,'Twigs snap off trees'],[55,'Shingles can come loose'],[64,'Trees can be uprooted'],[1e9,'Widespread damage']];
+const wnSay=mph=>WNB.find(q=>mph<q[0])[1];
+// the wind above the airport's 33-foot mast. Without the model, the usual rule for open ground fills in: speed grows with the seventh root of height
+function wnDecks(){const L=[{h:10,ms:windV.ms,dir:WN.dir}],A=(!wxDemo&&WN.al&&Date.now()-WN.al.t<5400000)?WN.al.L:null,al=A&&A.every(q=>q.ms!=null&&q.dir!=null&&q.ms>=windV.ms*.9)?A:null;
+  for(const [i,h] of [80,120,180].entries())L.push(al?{h,ms:al[i].ms,dir:al[i].dir,real:true}:{h,ms:windV.ms*Math.pow(h/10,1/7),dir:WN.dir});return L}
+async function loadAloft(){if(WN.busy||!location.protocol.startsWith('http')||(WN.al&&Date.now()-WN.al.t<900000))return;WN.busy=true;
+  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=40.8136&longitude=-96.7026&hourly=wind_speed_80m,wind_speed_120m,wind_speed_180m,wind_direction_80m,wind_direction_120m,wind_direction_180m&wind_speed_unit=ms&forecast_hours=2');if(!r.ok)throw 0;
+    const j=(await r.json()).hourly;let k=0;for(let i=0;i<j.time.length;i++)if(Date.parse(j.time[i]+'Z')<=Date.now()+1800000)k=i;
+    WN.al={t:Date.now(),L:[80,120,180].map(h=>({h,ms:j['wind_speed_'+h+'m'][k],dir:j['wind_direction_'+h+'m'][k]}))};if(windV){wnFill();if(wxOn&&!wxDemo)wxCard()}else if(wxOn&&!wxDemo&&wx&&wx.kmh>=3.3){applyWx();wxCard()}}catch(e){}
+  WN.busy=false}
+const WN_VS=`uniform float uT,uWave,uSh;uniform vec3 uSun;attribute vec4 aP,aD,aS;attribute vec3 aC;varying vec2 vUv2;varying vec3 vC,vN,vW;varying vec4 vS;
+void main(){float u=position.x,v=position.y,L=aD.z,W=aD.w,s=u*L,ph=aS.x*6.2832,g=aS.z,k=6.2832/L;vec3 D=vec3(aD.x,0.,aD.y),S=vec3(-aD.y,0.,aD.x);
+  float off=(sin(s*k*.8+ph-uT*.55)*.045+sin(s*k*1.7+ph*2.3-uT*.9)*.014)*L;
+  float dof=(cos(s*k*.8+ph-uT*.55)*.8*.045+cos(s*k*1.7+ph*2.3-uT*.9)*1.7*.014)*6.2832;
+  float up=(sin(s*k*1.2+ph*1.7-uT*1.1)*.55+sin(s*k*2.3+ph*.6-uT*1.7)*.22)*W*(.45+uWave)+g*W*.45;
+  float rl=sin(s*k*.75+ph*.9-uT*.5)*(.5+.5*uWave)+.25*sin(s*k*1.9+ph*3.1-uT*.8);
+  float e=smoothstep(-.5,-.18,u)*(1.-smoothstep(.18,.5,u));
+  vec3 X=S*cos(rl)+vec3(0.,sin(rl),0.),T=normalize(D+S*dof);
+  vec3 P=aP.xyz+D*s+S*off+vec3(0.,up,0.)+X*(v*W*(.6+.4*e)*(1.+.3*g));
+  if(uSh>0.){float hh=P.y-aD.w*.35-aS.w;P.xz-=uSun.xz/max(uSun.y,.35)*min(hh,L*.5)*.55;P.y=aS.w+uSh;}
+  vUv2=vec2(u,v);vC=aC;vS=vec4(aS.x,aS.y*e,g,aP.w);vN=normalize(cross(T,X));vW=normalize(cameraPosition-P);gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`;
+const WN_FS=`uniform float uT,uNight,uRows,uA,uSh;varying vec2 vUv2;varying vec3 vC,vN,vW;varying vec4 vS;
+float rn(float n){return fract(sin(n*12.9898+vS.x*78.233)*43758.5453);}
+void main(){float a=abs(vUv2.y)*2.;if(uSh>0.){gl_FragColor=vec4(.03,.06,.10,(1.-smoothstep(.1,1.,a))*vS.y*uA);return;}float y=(vUv2.y+.5)*uRows,r=floor(y),f=fract(y),q=rn(r+1.),q2=rn(r+9.);
+  float body=1.-smoothstep(.35,1.,a);
+  float x=vUv2.x*(1.5+q*1.3)-uT*vS.w*(.75+.5*q2)+q*9.-a*.22,d=fract(x);
+  float dash=smoothstep(0.,.42,d)*(1.-smoothstep(.58,1.,d)),line=smoothstep(0.,.45,f)*(1.-smoothstep(.55,1.,f));
+  float st=dash*line*(.45+.55*q)*(1.-smoothstep(.75,1.,a));
+  float face=abs(dot(normalize(vN),normalize(vW))),rim=pow(1.-face,2.),lit=.74+.26*max(0.,normalize(vN).y*(gl_FrontFacing?1.:-1.));
+  vec3 c=mix(vC,vec3(1.),st*mix(.34,.55,uNight)+vS.z*.18)*mix(.96,lit,.8);
+  float al=(.20*body+.62*st+.16*rim*body)*vS.y*(1.+.7*vS.z)*uA;
+  if(al<.004)discard;gl_FragColor=vec4(c,min(al,.92));}`;
+function wnBuild(){const N=WN.N=mobile?34:68,g=new THREE.InstancedBufferGeometry(),b=new THREE.PlaneGeometry(1,1,mobile?26:40,4);g.index=b.index;g.setAttribute('position',b.attributes.position);
+  for(const [n,k] of [['aP',4],['aD',4],['aS',4],['aC',3]]){const at=new THREE.InstancedBufferAttribute(new Float32Array(N*k),k);at.setUsage(THREE.DynamicDrawUsage);g.setAttribute(n,at)}g.instanceCount=0;
+  const m=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uWave:{value:.3},uNight:U.uNight,uRows:{value:7},uA:{value:1},uSh:{value:0},uSun:{value:sunDir}},vertexShader:WN_VS,fragmentShader:WN_FS,transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:false}),
+    sm=m.clone();sm.uniforms=Object.assign({},m.uniforms,{uSh:{value:8},uA:{value:0}});sm.depthTest=false;
+  WN.g=g;WN.m=new THREE.Mesh(g,m);WN.m.frustumCulled=false;WN.m.renderOrder=3;scene.add(WN.m);WN.sh=new THREE.Mesh(g,sm);WN.sh.frustumCulled=false;WN.sh.renderOrder=2;scene.add(WN.sh);
+  WN.q=[];for(let i=0;i<N;i++)WN.q.push({a:rnd(i*7+11),b:rnd(i*7+12),s:rnd(i*7+13),w:.75+.5*rnd(i*7+14),v:.82+.36*rnd(i*7+15),k:0})}
+// the wind in a few words, the same everywhere on the map
+const WNP=['N','NE','E','SE','S','SW','W','NW'],wxWind=w=>{const m=Math.round(w.kmh*.6214);return m<1?'calm wind':w.dir==null?`light wind that keeps shifting, ${m} mph`:`wind ${WNP[Math.round(w.dir/45)%8]} ${m} mph${w.gust?', gusts '+Math.round(w.gust*.6214):''}`};
+// which way to draw it: the reading, or for a shifting wind the way it last blew, or the way it blows just above
+const wnDir=w=>w.dir!=null?w.dir:w.dd!=null?w.dd:WN.al?WN.al.L[0].dir:null;
+// a new reading: how many bands each layer gets, and how fast they run
+function setWind(w){const ms=w&&w.kmh!=null?w.kmh/3.6:0,dir=ms<.9?null:wnDir(w);if(dir==null){if(ms>=.9&&!wxDemo)loadAloft();windV=null;if(WN.m)WN.m.visible=WN.sh.visible=false;wnTower(false);dirty=true;return}
+  const a=dir*Math.PI/180;WN.dir=dir;windV={x:-Math.sin(a)*ms,z:Math.cos(a)*ms,ms,vrb:w.dir==null,gust:w.gust?Math.max(ms,w.gust/3.6):ms};if(!WN.m)wnBuild();WN.m.visible=WN.sh.visible=true;wnFill();if(!wxDemo)loadAloft();dirty=true}
+function wnFill(){const mph=windV.ms*2.237;WN.dk=wnDecks();for(const d of WN.dk){const a=d.dir*Math.PI/180;d.x=-Math.sin(a);d.z=Math.cos(a);d.mph=d.ms*2.237}
+  WN.n=Math.min(WN.N,Math.round((mobile?9:14)+mph*(mobile?.55:1.05)));const share=[.46,.2,.18,.16];let i=0;
+  // every layer spreads its bands evenly across the wind, so they never bunch up
+  for(let k=0;k<4;k++){const n=k===3?WN.n-i:Math.round(WN.n*share[k]);for(let j=0;j<n;j++,i++){const q=WN.q[i];q.k=k;q.b=((j+.2+.6*q.s)/Math.max(1,n)+k*.13)%1}}
+  WN.G=Math.max(0,Math.min(1.2,(windV.gust-windV.ms)/windV.ms*1.6));WN.g.instanceCount=WN.n;wnTower(true)}
+function stepWind(dt,now){if(!WN.m||!WN.m.visible||!windV)return;const t=controls.target,d=camera.position.distanceTo(t),R=Math.min(9000,Math.max(240,d*.62)),hs=Math.max(1,d/1050),mph=windV.ms*2.237,T=WN.m.material.uniforms;
+  const mvx=WN.tx?t.x-WN.tx[0]:0,mvz=WN.tx?t.z-WN.tx[1]:0,far=Math.hypot(mvx,mvz)>R*1.5;WN.tx=[t.x,t.z];
+  T.uT.value=(T.uT.value+dt*(.55+mph*.028))%4096;T.uWave.value=Math.min(1,.12+mph*.012);
+  // seen from high up the bands are drawn stronger, and by day they cast a soft shadow, so they stand off the ground
+  const fz=Math.min(1,Math.max(0,(d-1800)/9000)),ny=U.uNight.value;
+  // an everyday wind has fewer bands than a storm, so each one is drawn bolder
+  T.uA.value=(1.12-.2*ny)*(1+fz*(.8-.3*ny))*(1+.45*Math.min(1,mph/14)*Math.max(0,1-Math.max(0,mph-22)/30));WN.sh.material.uniforms.uA.value=.34*Math.max(fz,.55*Math.min(1,Math.max(0,(d-400)/900)))*(1-ny);WN.sh.material.uniforms.uSh.value=10+d*.0012;
+  // a gust front crosses the view, then waits a few seconds
+  if(WN.G>.08){WN.gp+=dt*(.32+windV.gust*.03);if(WN.gp>1.9&&now>WN.gN){WN.gp=-1.5;WN.gN=now+2600+5200*Math.random()}}else WN.gp=9;
+  const P=WN.g.attributes.aP.array,Dd=WN.g.attributes.aD.array,Ss=WN.g.attributes.aS.array,C=WN.g.attributes.aC.array,clear=Math.max(20,d*.022);
+  for(let i=0;i<WN.n;i++){const q=WN.q[i],k=WN.dk[q.k],ux=k.x,uz=k.z,run=k.ms*.0135*q.v;
+    if(!far){q.a+=run*dt-(mvx*ux+mvz*uz)/(2*R);q.b-=(-mvx*uz+mvz*ux)/(2*R)}q.a-=Math.floor(q.a);q.b-=Math.floor(q.b);
+    const al=(q.a-.5)*2.5*R,ac=(q.b-.5)*2.1*R,x=t.x+ux*al-uz*ac,z=t.z+uz*al+ux*ac,L=R*Math.min(1.15,.34+k.mph*.016)*q.w,W=R*Math.min(.13,.032+k.mph*.0017)*q.w*(d<900?.8:1+.25*fz);
+    const e=Math.abs(q.a-.5)*2,ef=(1-Math.min(1,Math.max(0,(e-.72)/.28)))*(1-Math.min(1,Math.max(0,(Math.abs(q.b-.5)*2-.8)/.2))),gu=WN.G>0?WN.G*Math.exp(-Math.pow((al/R-WN.gp)/.3,2)):0;
+    const gy=Math.max(hAt(x,z),hAt(x+ux*L*.35,z+uz*L*.35),hAt(x-ux*L*.35,z-uz*L*.35)),y=gy+Math.max(clear*(1+q.k*.35),k.h*hs)+W*.35;
+    const o=4*i,c=wnCol(k.mph+gu*(windV.gust-windV.ms)*2.237);P[o]=x;P[o+1]=y;P[o+2]=z;P[o+3]=.34+k.mph*.011;Dd[o]=ux;Dd[o+1]=uz;Dd[o+2]=L;Dd[o+3]=W;Ss[o]=q.s;Ss[o+1]=ef*(precip?.6:1)*(q.k?.86:1);Ss[o+2]=Math.min(1,gu);Ss[o+3]=gy;C[3*i]=c[0];C[3*i+1]=c[1];C[3*i+2]=c[2]}
+  for(const n of ['aP','aD','aS','aC'])WN.g.attributes[n].needsUpdate=true;if(WN.tw)wnTowerStep(hs,d);dirty=true}
+// the wind tower at the airport: one arrow for each height, as long as the wind is fast, pointing where it is going
+function wnTower(on){if(!on){if(WN.tw&&WN.tw.visible){WN.tw.visible=false;const i=pickables.indexOf(WN.tw);if(i>=0)pickables.splice(i,1)}return}
+  if(!WN.tw){const g=new THREE.Group(),mast=new THREE.Mesh(new THREE.CylinderGeometry(1,1.6,1,8),new THREE.MeshLambertMaterial({color:0xe8edf2,emissive:0x39424c}));g.add(mast);g.userData={mast,ar:[],card:()=>wnCard()};
+    for(let i=0;i<4;i++){const a=new THREE.Group(),m=new THREE.MeshLambertMaterial({color:0xffffff}),sh=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,10),m),hd=new THREE.Mesh(new THREE.ConeGeometry(2.7,5.6,14),m);sh.rotation.x=hd.rotation.x=Math.PI/2;a.add(sh,hd);a.userData={sh,hd,m};g.add(a);g.userData.ar.push(a);WN.lb.push({t:'',x:0,y:0,z:0,k:15,pri:2100,near:0,far:42000})}
+    const x=(-96.7644-H.lon0)*KXm,z=-(40.8311-H.lat0)*KYm;g.position.set(x,hAt(x,z),z);scene.add(g);g.visible=false;WN.tw=g}
+  if(!WN.tw.visible){WN.tw.visible=true;pickables.push(WN.tw)}}
+function wnTowerStep(hs,d){const g=WN.tw,u=g.userData;if(!g.visible)return;const s=Math.max(1.6,hs),top=196*s;u.mast.scale.set(s*2.2,top,s*2.2);u.mast.position.y=top/2;
+  WN.dk.forEach((k,i)=>{const a=u.ar[i],len=Math.max(30*s,k.mph*4.2*s),y=Math.max(k.h,18)*s,c=wnCol(k.mph),r=s*4.6,D=a.userData;a.position.y=y;a.rotation.y=Math.atan2(k.x,k.z);D.sh.scale.set(r,len,r);D.sh.position.z=len/2;D.hd.scale.setScalar(r);D.hd.position.z=len+2.8*r;
+    D.m.color.setRGB(c[0],c[1],c[2],THREE.SRGBColorSpace);D.m.emissive.copy(D.m.color).multiplyScalar(.5);
+    const l=WN.lb[i],e=len+7*r+72*s;l.t=wnFeet(k.h)+' ft up: '+Math.round(k.mph)+' mph';l.x=g.position.x+k.x*e;l.y=g.position.y+y;l.z=g.position.z+k.z*e})}
+// ---- the words that go with it
+const wnMph=k=>Math.round(k.ms*2.237);
+function wnLine(){if(!windV||!WN.dk.length)return '';const D=WN.dk,m=wnMph(D[0]);return ` ${wnSay(m)} at that speed. Higher up it is about ${wnMph(D[1])} mph at 260 feet, ${wnMph(D[2])} at 390 and ${wnMph(D[3])} at 590.`}
+function wnCard(){if(!windV||!WN.dk.length){showCard('Wind by height','The wind is calm right now, so there is nothing to draw.');return}
+  const D=WN.dk,demo=!!wxDemo,real=D[1].real||D[2].real||D[3].real;
+  if(WN.tw){const p=WN.tw.position,a=Math.atan2(D[3].x,D[3].z)/RD+90;flyTo(camTo(p.x+D[3].x*260,p.z+D[3].z*260,1500,a,14,150),2200)}
+  showCard('Wind by height',`${demo?'Preview, not real weather. ':''}${wnSay(wnMph(D[0]))} at the wind speed near the ground. `+(demo?'':'The Lincoln Airport mast measures the lowest arrow, 33 feet up. ')+(real?'The three above it come from a weather model for this hour.':'The three above it are estimated from the one below, because wind picks up with height.')
+    +' Bands and arrows go from white to deep blue for everyday wind, to amber from about 31 mph, red from about 40, and violet from 58, the gust speed that makes a thunderstorm severe.',-1,null,[{label:'Weather and alerts',fn:()=>wxDetail()}]);
+  $('cp').insertAdjacentHTML('afterbegin','<span style="display:block;margin-bottom:8px">'+wnBars()+'</span>')}
+function wnBars(){const D=WN.dk,g=Math.round(windV.gust*2.237),top=Math.max(40,g,...D.map(wnMph));
+  return D.slice().reverse().map(k=>{const m=wnMph(k),c=wnCol(k.mph).map(q=>Math.round(q*255)).join(',');return `<span class="prow"><span style="width:62px;flex:none">${wnFeet(k.h)} feet</span><span class="pbar"><i style="width:${Math.round(100*m/top)}%;background:rgb(${c})"></i></span><b>${m} mph, ${k.h===10&&windV.vrb?'shifting':'from the '+wnFace(k.dir)}${k.h===10&&g>m+3?', gusts '+g:''}</b></span>`}).join('')}
+
+
+// =====================================================================================================
+// The Little Bluestem Star City Prix: Nebraska's state animals race north on the Jamaica North Trail from the south city
+// limit, cross to the MoPac Trail and race east to where MoPac leaves the city limits. A fox starts them; a raccoon waves
+// the checkered flag. The rules (pxTick and pxMix) draw nothing, so the race on the map and the practice races that work
+// out the odds run the same code.
+// =====================================================================================================
+const PX={on:false,cl:null,course:null,racers:[],dir:[],fx:[],pick:0,len:'full',rev:false,wx:'real',wd:225,lvl:1,stag:false,wild:false,S:null,spd:1,say:'',sayT:0,done:false,odds:null,od0:null,low:null,hist:[],ol:null,
+ cT:0,mT:0,ph:0,phd:false,t0:0,last:0,cardT:0,oid:0,sc:0,glow:new Set(),gn:-1,cfg:null,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,
+ // v is pace, tuned with thousands of practice races so that each one has a fair chance; w is how much the wind moves it. The last three are the mystery racers
+ R:[{k:'lark',n:'Western meadowlark',s:'meadowlark',em:'🐦',c:0xf2c200,hue:'#ffe14a',v:1.108,w:.13,tag:'state bird, sings at every fence post',st:['singing on a fence post','stopped to sing'],go:['skimming the bluestem','flew low over the bluestem']},
+  {k:'bee',n:'Honeybee',s:'honeybee',em:'🐝',c:0xffb300,hue:'#ff9a2e',v:1.099,w:.16,tag:'state insect, loves goldenrod',st:['visiting goldenrod','stopped for goldenrod'],go:['waggle dance, knows the way','danced out the shortest way']},
+  {k:'deer',n:'White-tailed deer',s:'deer',em:'🦌',c:0xa0703c,hue:'#ff7b6b',v:1.035,w:.04,tag:'state mammal, spooks easily',st:['spooked, frozen','froze when something rustled'],go:['bounding!','bounded ahead']},
+  {k:'cat',n:'Channel catfish',s:'catfish',em:'🐟',c:0x6f7f8a,hue:'#62b8ff',v:.934,w:.05,tag:'state fish, rides a wet wagon until the creeks',st:['wagon needs water','stopped to top up the wagon'],go:['creek crossing, swimming fast','swam the creeks']},
+  {k:'turtle',n:'Ornate box turtle',s:'turtle',em:'🐢',c:0x6b8f3a,hue:'#7be07b',v:.823,w:0,tag:'state reptile, knows every culvert',st:['tucked in its shell','tucked in for a second'],go:['in a culvert shortcut!','took the culverts']},
+  {k:'crane',n:'Sandhill crane',s:'crane',em:'🪶',c:0x9c9a96,hue:'#d5b8ff',v:1.092,w:.13,st:['dancing','stopped to dance'],go:['riding a thermal','rode a thermal']},
+  {k:'mam',n:'Columbian mammoth',s:'mammoth',em:'🦣',c:0x6b4a2b,hue:'#d5b8ff',v:1.032,w:.015,st:['picking goldenrod','stopped to pick goldenrod'],go:['stampeding!','stampeded']},
+  {k:'bison',n:'American bison',s:'bison',em:'🦬',c:0x5a3a20,hue:'#d5b8ff',v:1.039,w:.015,st:['rolling in the dust','stopped for a dust bath'],go:['stampeding!','stampeded']}],
+ // what each one does on its own: [chance each second, stop, go or hide, seconds, up to this many more, how much faster]
+ E:{lark:[[.075,'stop',1.2,1],[.045,'go',1.8,.8,1.75]],bee:[[.075,'stop',1,1.3],[.05,'go',1.8,.8,1.8]],deer:[[.055,'stop',1.4,.6],[.06,'go',1.8,.7,1.95]],cat:[[.06,'stop',.8,.4],[.07,'go',2.2,.8,1.95]],turtle:[[.055,'hide',1.6,.8,3]],
+  crane:[[.075,'stop',1.4,1],[.05,'go',2,.8,1.8]],mam:[[.06,'stop',1.2,.8],[.055,'go',2,.8,1.95]],bison:[[.065,'stop',1.4,.8],[.06,'go',2,.8,1.95]]}};
+function pxIn(x,z){let c=false;for(const r of PX.cl.rings)for(let i=0,j=r.length-2;i<r.length;j=i,i+=2){const xi=r[i],zi=r[i+1],xj=r[j],zj=r[j+1];if((zi>z)!=(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c}return c}
+function pxPath(name){const TR=LM.trails;let best=-1;for(let w=0;w<TR.length;w++){const T=TR[w];if(T.tn===65535||!H.tnames||H.tnames[T.tn]!==name)continue;if(best<0||TR[best].len<T.len)best=w}return best<0?null:trailPath(best)}
+function pxCourse(){const J=pxPath('Jamaica North Trail'),M=pxPath('MoPac Trail');if(!J||!M)return null;const pts=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
+  let j=pts(J),m=pts(M);if(j[0][1]<j[j.length-1][1])j.reverse();if(m[0][0]>m[m.length-1][0])m.reverse();
+  // start: the first point of Jamaica North, going north, that is inside the city limits
+  let s=0;while(s<j.length-1&&!pxIn(j[s][0],j[s][1]))s++;j=j.slice(s);
+  // connect from Jamaica's north end to the nearest point on MoPac, then MoPac east to the last point inside the city limits
+  const e=j[j.length-1];let bi=0,bd=1e18;m.forEach((p,i)=>{const d=(p[0]-e[0])**2+(p[1]-e[1])**2;if(d<bd){bd=d;bi=i}});
+  // follow the trail network from Jamaica's north end to MoPac instead of cutting across town
+  const link=pxLink(e,m);let conn=[];if(link){conn=link.path;bi=link.mi;bd=0}
+  const jn=j.length;j=j.concat(conn);let mm=m.slice(bi);let f=0;for(let i=0;i<mm.length;i++){if(pxIn(mm[i][0],mm[i][1]))f=i;else if(i>f+3)break}mm=mm.slice(0,f+1);
+  const all=j.concat(mm),cum=[0];for(let i=1;i<all.length;i++)cum.push(cum[i-1]+Math.hypot(all[i][0]-all[i-1][0],all[i][1]-all[i-1][1]));return {p:all,cum,L:cum[cum.length-1],jL:cum[jn-1],conn:Math.sqrt(bd)}}
+function pxLink(e,m,SNAP){SNAP=SNAP||70;const TR=LM.trails,X=[],Z=[],adj=[],G=new Map(),cs=SNAP,key=(x,z)=>Math.floor(x/cs)*100003+Math.floor(z/cs);
+  for(const T of TR){const D=T.d;let prev=-1;for(let k=0;k+1<D.length;k+=2){const id=X.length;X.push(D[k]);Z.push(D[k+1]);adj.push([]);if(prev>=0){const w=Math.hypot(D[k]-X[prev],D[k+1]-Z[prev]);adj[prev].push(id,w);adj[id].push(prev,w)}prev=id;const kk=key(D[k],D[k+1]);(G.get(kk)||G.set(kk,[]).get(kk)).push(id)}}
+  for(const [kk,ids] of G){for(const a of ids){const gx=Math.floor(X[a]/cs),gz=Math.floor(Z[a]/cs);for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const L=G.get((gx+dx)*100003+gz+dz);if(!L)continue;for(const b of L){if(b<=a)continue;const w=Math.hypot(X[a]-X[b],Z[a]-Z[b]);if(w<SNAP){adj[a].push(b,w*3+5);adj[b].push(a,w*3+5)}}}}}
+  const MG=new Map();m.forEach((p,i)=>{const kk=key(p[0],p[1]);(MG.get(kk)||MG.set(kk,[]).get(kk)).push(i)});
+  let src=-1,sd=1e18;for(let i=0;i<X.length;i++){const d=(X[i]-e[0])**2+(Z[i]-e[1])**2;if(d<sd){sd=d;src=i}}if(src<0)return null;
+  const dist=new Float64Array(X.length).fill(Infinity),prv=new Int32Array(X.length).fill(-1),H=[[0,src]];dist[src]=0;
+  const push=(d,i)=>{H.push([d,i]);let c=H.length-1;while(c>0){const p=(c-1)>>1;if(H[p][0]<=H[c][0])break;[H[p],H[c]]=[H[c],H[p]];c=p}},pop=()=>{const t=H[0],l=H.pop();if(H.length){H[0]=l;let c=0;for(;;){const a=2*c+1,b=a+1;let s=c;if(a<H.length&&H[a][0]<H[s][0])s=a;if(b<H.length&&H[b][0]<H[s][0])s=b;if(s===c)break;[H[s],H[c]]=[H[c],H[s]];c=s}}return t};
+  while(H.length){const [d,u]=pop();if(d>dist[u])continue;if(d>40000)break;const L=MG.get(key(X[u],Z[u]));if(L&&d>0){let mi=-1,md=1e18;for(const i of L){const dd=(m[i][0]-X[u])**2+(m[i][1]-Z[u])**2;if(dd<md){md=dd;mi=i}}if(md<400){const path=[];for(let v=u;v>=0;v=prv[v])path.push([X[v],Z[v]]);path.reverse();return {path,mi,d}}}
+    const A=adj[u];for(let q=0;q<A.length;q+=2){const v=A[q],nd=d+A[q+1];if(nd<dist[v]){dist[v]=nd;prv[v]=u;push(nd,v)}}}return null}
+// ---- the course
+function pxRaw(s){const C=PX.course,p=C.p,c=C.cum;s=Math.max(0,Math.min(C.L,s));let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m]<=s)lo=m;else hi=m}const u=(s-c[lo])/Math.max(1e-6,c[hi]-c[lo]);return [p[lo][0]+(p[hi][0]-p[lo][0])*u,p[lo][1]+(p[hi][1]-p[lo][1])*u,Math.atan2(p[hi][0]-p[lo][0],p[hi][1]-p[lo][1])]}
+const pxLen=()=>PX.len==='sprint'?Math.min(PX.course.L,PX.course.jL):PX.course.L;
+function pxAt(s){if(!PX.rev)return pxRaw(Math.min(s,PX.goal));const q=pxRaw(PX.goal-Math.max(0,s));q[2]+=Math.PI;return q}
+function pxSetup(){if(!PX.course)PX.course=pxCourse();return !!PX.course}
+async function pxReady(){if(!PX.cl)PX.cl=await (await fetch('data/city-limits.json')).json();return pxSetup()}
+// ---- today's conditions. The wind is worked out against the way the trail runs, stretch by stretch
+function pxWind(){const w=PX.wx==='calm'?null:PX.wx==='gusty'?{kmh:45,gust:72,dir:PX.wd}:wxNow(),dir=w&&w.kmh!=null?wnDir(w):null;if(dir==null)return {x:0,z:0,ms:0,gust:0,none:PX.wx==='real'&&!w};
+  const ms=w.kmh/3.6,a=dir*Math.PI/180;return {x:-Math.sin(a)*ms,z:Math.cos(a)*ms,ms,gust:w.gust?Math.max(ms,w.gust/3.6):ms,dir,kmh:w.kmh,gk:w.gust}}
+function pxMood(){const m={},say=[],w=wxNow();for(const r of PX.R)m[r.k]=1;const by=(o,t)=>{for(const k in o)m[k]*=o[k];say.push(t)};if(PX.wx!=='real'||!w)return {m,say};
+  const F=w.tC!=null?Math.round(w.tC*9/5+32):null,h=lincolnNow().sec/3600;
+  if(F!=null&&F<50)by({bee:.988,turtle:.985},'the cold slows the honeybee and the turtle');else if(F!=null&&F>=88)by({turtle:1.012,deer:.988,mam:.98,bison:.985},'the heat suits the turtle, not the deer');
+  if(w.precip==='rain')by({cat:1.025,bee:.978,lark:.99,crane:1.01},'the catfish loves the rain');else if(w.precip==='snow')by({deer:1.015,bison:1.025,mam:1.03,cat:.985,bee:.98},'the snow suits the big animals');
+  if(h<6.5||h>=18.5)by({cat:1.01,deer:1.01,bee:.986},'after dark the deer and the catfish are wide awake');return {m,say}}
+// everything the rules need to know about this course and this weather, worked out once
+function pxCfg(){const L=pxLen(),w=pxWind(),md=pxMood(),key=[PX.len,PX.rev,PX.lvl,PX.stag,PX.wx,w.x.toFixed(2),w.z.toFixed(2),w.gust.toFixed(1),JSON.stringify(md.m)].join('|');if(PX.cfg&&PX.cfg.key===key)return PX.cfg;
+  const n=120,al=[],sl=[],f=Math.min(1.5,w.ms/9),ux=w.ms>.5?w.x/w.ms:0,uz=w.ms>.5?w.z/w.ms:0;for(let j=0;j<n;j++){const a=PX.rev?L-L*j/n:L*j/n,b=PX.rev?L-L*(j+1)/n:L*(j+1)/n,A=pxRaw(a),B=pxRaw(b),dx=B[0]-A[0],dz=B[1]-A[1],d=Math.hypot(dx,dz)||1;al.push((dx*ux+dz*uz)/d*f);sl.push((hAt(B[0],B[1])-hAt(A[0],A[1]))/(L/n))}
+  const T=PX.len==='sprint'?55:110,C=PX.cfg={key,goal:L,K:L/T,T,lvl:PX.lvl,al,sl,nc:n,gu:w.ms>2&&w.gust>w.ms*1.2?Math.min(1,(w.gust-w.ms)/6):0,mph:w.ms*2.237,wind:w,wm:md.m,say:md.say,wait:null};
+  // a head start for the slow ones: each waits for most of the time it would otherwise win by
+  if(PX.stag){const t=PX.R.map((r,i)=>{let s=0;for(let k=0;k<6;k++){const S=pxNew(-1,[i],-1);while(!S.n&&S.t<900)pxTick(S,.3);s+=S.t/6}return s}),m=Math.max(...t);C.wait=t.map(v=>.8*(m-v))}return C}
+function pxNew(wild,who,lvl){const C=pxCfg(),L=who||[0,1,2,3,4].concat(wild>=0?[wild]:[]);const S={goal:C.goal,K:C.K,T:C.T,lvl:lvl===undefined?C.lvl:lvl,al:C.al,sl:C.sl,nc:C.nc,gu:C.gu,mph:C.mph,t:0,n:0,next:0,R:L.map((i,j)=>{const r=PX.R[i];return {i:j,ri:i,k:r.k,w:r.w*3.2,ww:r.w,s:0,v:r.v*C.wm[r.k]*(.95+.1*Math.random()),wait:C.wait?C.wait[i]:0,stop:0,go:0,gk:1,slow:0,back:0,hide:0,hk:1,fin:0,ft:0}})};
+  S.next=pxGap(S)*(.5+.5*Math.random());return S}
+const pxGap=S=>S.lvl===0?16+10*Math.random():S.lvl===2?3.2+3*Math.random():8+6*Math.random();
+// ---- the mix-ups. Each changes the race and says who it happened to
+function pxMix(S,type,cb){const L=S.R.filter(q=>!q.fin&&q.wait<=0).sort((a,b)=>b.s-a.s);if(L.length<2)return null;
+  if(!type){const W=[['devil',.7+Math.min(1.6,S.mph/14)],['ball',1],['kolache',1.1],['hydrant',.8],['wrong',.8],['geese',1],['corn',.9],['gust',1.1*S.gu]];let r=Math.random()*W.reduce((a,q)=>a+q[1],0);type='kolache';for(const q of W){r-=q[1];if(r<=0){type=q[0];break}}}
+  const any=a=>a[Math.random()*a.length|0],o={type,who:[]};
+  if(type==='devil'){const a=any(L),N=L.filter(q=>q!==a&&Math.abs(q.s-a.s)<S.goal*.14);if(!N.length)return pxMix(S,'kolache',cb);const b=any(N),s=a.s;a.s=b.s;b.s=s;a.stop=b.stop=.5;a.hide=b.hide=0;o.who=[a,b]}
+  else if(type==='ball'){const a=L[0];a.stop=Math.max(a.stop,1.7);a.go=a.hide=0;o.who=[a]}
+  else if(type==='kolache'){const a=L[L.length-1];a.go=3.2;a.gk=2.3;a.stop=0;o.who=[a]}
+  else if(type==='hydrant'){const c=L.find(q=>q.k==='cat');if(!c)return pxMix(S,'geese',cb);for(const q of L)if(q===c){q.go=3;q.gk=2.2;q.stop=0}else if(q.k==='turtle'){q.go=2.4;q.gk=1.5}else if(q.k==='bee')q.slow=2.4;o.who=[c]}
+  else if(type==='wrong'){const a=any(L.slice(0,2));a.back=1.3;a.go=a.stop=a.hide=0;o.who=[a]}
+  else if(type==='geese'){const a=L[Math.min(1,L.length-1)];a.stop=Math.max(a.stop,1.5);a.go=a.hide=0;o.who=[a]}
+  else if(type==='corn'){const a=any(L.slice(1));a.hide=1.7;a.hk=3;a.stop=0;o.who=[a];a.corn=true}
+  else{let up=0;for(const q of L){const g=S.al[Math.min(S.nc-1,Math.max(0,q.s/S.goal*S.nc|0))]*q.w;if(g>.05){q.go=2.4;q.gk=1+g;up++;o.who.push(q)}else if(g<-.05){q.slow=2.4;up--;o.who.push(q)}}if(!o.who.length)return pxMix(S,'devil',cb);o.up=up}
+  if(cb)cb(o);return o}
+// ---- one small step of time. cb, if given, hears about everything that happens
+function pxTick(S,dt,cb){S.t+=dt;if(S.lvl>=0&&S.t>S.next&&S.n<3){S.next=S.t+pxGap(S);pxMix(S,null,cb)}
+  let lead=0;for(const q of S.R)if(q.s>lead)lead=q.s;
+  for(const q of S.R){if(q.fin)continue;if(q.wait>0){q.wait-=dt;continue}let v=q.v*S.K;
+    if(q.stop>0){q.stop-=dt;v=0}else if(q.back>0){q.back-=dt;v*=-.75}
+    else{if(!(q.go>0||q.hide>0))for(const e of PX.E[q.k])if(Math.random()<e[0]*dt){const d=e[2]+Math.random()*(e[3]||0);if(e[1]==='stop')q.stop=d;else if(e[1]==='go'){q.go=d;q.gk=e[4]}else{q.hide=d;q.hk=e[4];q.corn=false}if(cb)cb({type:'own',who:[q],kind:e[1]});break}
+      if(q.go>0){q.go-=dt;v*=q.gk}else if(q.hide>0){q.hide-=dt;v*=q.hk}if(q.slow>0){q.slow-=dt;v*=.6}
+      const j=Math.min(S.nc-1,Math.max(0,q.s/S.goal*S.nc|0));v*=1+q.ww*S.al[j];if(q.k==='turtle'&&S.sl[j]<-.004)v*=1.14; // the turtle tucks in and slides downhill
+      v*=1+.12*Math.min(1,(lead-q.s)/S.goal/.12)} // whoever is behind tries a little harder
+    // once three are home, the crowd carries the rest in so nobody waits forever
+    if(S.n>=3)v*=2.2;if(S.t>S.T*1.75)v*=4;q.s=Math.min(S.goal,Math.max(0,q.s+v*dt));if(q.s>=S.goal){q.fin=++S.n;q.ft=S.t;q.go=q.stop=q.hide=q.back=q.slow=0;if(cb)cb({type:'home',who:[q]})}}}
+const pxOne=S=>{let g=0;while(!S.n&&g++<4000)pxTick(S,.3);return S.R.find(q=>q.fin===1)};
+const pxPick=()=>5+(Math.random()*3|0);
+function pxMesh(k,c){if(k==='mam'){const m=mamMesh(),w=new THREE.Group();m.scale.setScalar(.5);w.add(m);m.traverse(o=>{if(o.material)pxGlow(o.material)});w.userData={k,m:m.userData,body:m};return w}
+  const g=new THREE.Group(),MC={},M=(col,op)=>{const key=col+'_'+(op||1);return MC[key]||(MC[key]=pxGlow(new THREE.MeshLambertMaterial(op?{color:col,transparent:true,opacity:op,depthWrite:false}:{color:col})))},
+  B=(w,h,d,col,x,y,z,p,op)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(col,op));m.position.set(x,y,z);(p||g).add(m);return m},
+  S=(r,col,x,y,z,sx,sy,sz,p,op)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),M(col,op));m.position.set(x,y,z);m.scale.set(sx||1,sy||1,sz||1);(p||g).add(m);return m},
+  P=(x,y,z,p)=>{const o=new THREE.Group();o.position.set(x,y,z);(p||g).add(o);return o},u={k,legs:[],wings:[]};g.userData=u;
+  if(k==='lark'){// western meadowlark: streaky brown back, yellow breast with a black V, white outer tail feathers
+    const body=P(0,.65,0);u.body=body;S(.32,0x8a6a3a,0,0,0,1,.9,1.5,body);S(.27,0xf2c200,0,-.06,-.12,1,.85,1.25,body);
+    B(.36,.07,.06,0x1b1b1b,0,.06,-.42,body).rotation.x=.3;B(.05,.2,.05,0x1b1b1b,-.1,-.02,-.4,body).rotation.z=.5;B(.05,.2,.05,0x1b1b1b,.1,-.02,-.4,body).rotation.z=-.5;
+    for(const z of[-.1,.1,.3])B(.3,.02,.06,0x4a3620,0,.27,z,body);
+    const hd=P(0,.28,-.45,body);u.head=hd;S(.17,0x8a6a3a,0,0,0,1,1,1.1,hd);S(.12,0xf2c200,0,-.06,-.07,1,.8,1,hd);B(.04,.02,.22,0xf2e6cc,0,.12,0,hd);
+    for(const sx of[-.12,.12])S(.03,0x111111,sx,.04,-.07,1,1,1,hd);const bk=B(.05,.05,.28,0x9a8a6a,0,-.02,-.24,hd);bk.rotation.x=.12;u.beak=bk;
+    const tl=P(0,.02,.42,body);B(.28,.04,.4,0x6a5030,0,0,.18,tl);for(const sx of[-.13,.13])B(.05,.045,.4,0xffffff,sx,.005,.18,tl);tl.rotation.x=-.25;u.tail=tl;
+    for(const s of[-1,1]){const w=P(s*.28,.1,0,body);B(.6,.04,.5,0x7a5a32,s*.3,0,.02,w);for(const z of[-.12,.08])B(.55,.045,.05,0x3a2a18,s*.3,.01,z,w);u.wings.push([w,s])}
+    for(const s of[-1,1]){const l=P(s*.1,-.22,0,body);B(.04,.3,.04,0xc9a27a,0,-.15,0,l);B(.12,.03,.14,0xc9a27a,0,-.3,-.04,l);u.legs.push(l)}}
+  else if(k==='bee'){// honeybee: fuzzy amber thorax, striped abdomen, glassy wings that buzz
+    const body=P(0,.75,0);u.body=body;S(.2,0xc9902a,0,.05,-.08,1,1,1,body);S(.16,0x2a1a0a,0,.05,-.33,1,1,1,body);
+    for(const sx of[-.1,.1]){S(.07,0x111111,sx,.09,-.43,1,1.3,.6,body);const an=B(.025,.3,.025,0x1a1a1a,sx*.6,.27,-.42,body);an.rotation.set(-.6,0,sx*2)}
+    const ab=P(0,0,.12,body);u.abdomen=ab;const cols=[0xf2b31b,0x1b1208,0xf2b31b,0x1b1208,0xf2b31b,0x1b1208];cols.forEach((col,i)=>S(.21-i*.025,col,0,-.02*i,.05+i*.08,1,1,.5,ab));B(.025,.025,.14,0x222222,0,-.12,.52,ab);
+    for(const s of[-1,1]){const w=P(s*.1,.22,-.1,body);B(.5,.015,.25,0xe8f4ff,s*.26,0,.06,w,.55);B(.32,.015,.16,0xe8f4ff,s*.18,0,.3,w,.45);u.wings.push([w,s])}
+    for(const s of[-1,1])for(const z of[-.15,-.05,.05]){const l=P(s*.12,-.1,z,body);B(.025,.22,.025,0x1a1a1a,s*.05,-.1,0,l).rotation.z=s*.5;u.legs.push(l)}
+    const pol=S(.06,0xffd84a,0,-.15,.03,1,1,1,body);pol.visible=true}
+  else if(k==='deer'){// white-tailed deer: tan coat, white belly and throat, a white flag tail, a buck's antlers
+    const body=P(0,1.3,0);u.body=body;B(.5,.55,1.35,c,0,0,0,body);B(.42,.12,1.1,0xf2ead8,0,-.28,0,body);S(.3,c,0,.02,.6,1,1,1,body);S(.29,c,0,.06,-.58,1,1,1,body);
+    const nk=P(0,.2,-.62,body);u.neck=nk;const n=B(.24,.6,.26,c,0,.22,-.08,nk);n.rotation.x=-.45;B(.16,.25,.08,0xffffff,0,.12,-.2,nk).rotation.x=-.45;
+    const hd=P(0,.52,-.28,nk);u.head=hd;B(.24,.24,.32,c,0,0,0,hd);B(.18,.16,.26,c,0,-.05,-.26,hd);B(.1,.07,.06,0x1a1a1a,0,-.02,-.4,hd);B(.2,.05,.08,0xffffff,0,-.12,-.3,hd);
+    for(const s of[-1,1]){S(.04,0x111111,s*.12,.04,-.08,1,1,1,hd);const e=B(.08,.22,.04,c,s*.15,.17,.08,hd);e.rotation.z=s*-.7;
+      const an=P(s*.07,.13,0,hd);const m1=B(.035,.32,.035,0xd8c8a0,0,.15,0,an);m1.rotation.set(-.3,0,s*-.35);const m2=B(.035,.36,.035,0xd8c8a0,s*.09,.27,-.12,an);m2.rotation.set(-1.1,0,s*-.2);for(const t of[0,1])B(.03,.16,.03,0xd8c8a0,s*(.1+t*.02),.34,-.06-t*.12,an).rotation.z=s*-.15}
+    const tl=P(0,.18,.68,body);u.tail=tl;B(.14,.08,.3,c,0,0,.12,tl);B(.13,.07,.28,0xffffff,0,-.04,.13,tl);
+    for(const sx of[-.16,.16])for(const sz of[-.52,.52]){const l=P(sx,-.22,sz,body);B(.11,.5,.11,c,0,-.25,0,l);const lo=P(0,-.5,0,l);B(.08,.48,.08,c,0,-.24,0,lo);B(.09,.08,.11,0x2a2018,0,-.5,-.01,lo);u.legs.push([l,lo,sz<0])}}
+  else if(k==='cat'){// channel catfish riding a little red wagon with a water tank: forked tail, whiskers, spotted gray-blue
+    const wg=P(0,0,0);u.wagon=wg;B(1.2,.28,1.8,0xc81e1e,0,.42,0,wg);B(1.24,.06,1.84,0xe23a3a,0,.57,0,wg);u.wheels=[];
+    for(const sx of[-.64,.64])for(const sz of[-.6,.6]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.1,14),M(0x222222));w.rotation.z=Math.PI/2;w.position.set(sx,.24,sz);wg.add(w);const hub=B(.11,.08,.08,0xdddddd,sx*1.04,.24,sz,wg);u.wheels.push(w)}
+    const hd=B(.06,.06,.8,0x555555,0,.32,-1.25,wg);hd.rotation.x=.5;B(.4,.06,.06,0x555555,0,.15,-1.6,wg);
+    B(1.1,.8,1.7,0x5fb6e8,0,.98,0,wg,.35);B(1.12,.04,1.72,0xbfe6ff,0,1.32,0,wg,.6);
+    const f=P(0,.95,0,wg);u.fish=f;S(.22,0x6e7f8c,0,0,-.15,1.1,.9,2.4,f);S(.17,0xdfe4e8,0,-.09,-.15,1,.6,2.1,f);for(let i=0;i<7;i++)S(.035,0x2a2f33,(i%2?.15:-.15)+(i%3-1)*.03,.1,-.5+i*.12,1,1,1,f);
+    B(.03,.18,.25,0x5a6a78,0,.24,-.25,f);S(.18,0x6e7f8c,0,0,-.66,1.2,.8,1,f);for(const s of[-1,1]){S(.035,0x111111,s*.17,.05,-.7,1,1,1,f);for(const yy of[0,-.09]){const wh=B(.02,.02,.45,0x3a3a3a,s*.2,-.04+yy,-.82,f);wh.rotation.y=s*.6;wh.rotation.x=yy?.35:0}}
+    const tl=P(0,0,.42,f);u.tail=tl;B(.04,.12,.3,0x5a6a78,0,0,.1,tl);B(.03,.35,.2,0x5a6a78,0,.14,.28,tl).rotation.x=.5;B(.03,.35,.2,0x5a6a78,0,-.14,.28,tl).rotation.x=-.5}
+  else if(k==='crane'){// sandhill crane: gray body, long neck, red crown, legs trailing, broad wings with dark tips
+    const body=P(0,1.5,0);u.body=body;S(.34,0x9c9a96,0,0,0,.9,.85,1.7,body);S(.26,0xa8815c,0,.1,.22,1,.7,1.3,body);const tl=P(0,.02,.62,body);B(.42,.1,.36,0x8a8884,0,0,.05,tl);u.tail=tl;
+    const nk=P(0,.12,-.5,body);u.neck=nk;const n=B(.11,.12,.95,0xa3a19d,0,.2,-.42,nk);n.rotation.x=.42;const hd=P(0,.42,-.88,nk);u.head=hd;S(.12,0xb4b2ae,0,0,0,1,1,1.25,hd);S(.1,0xc8202c,0,.05,-.05,1,.75,1.1,hd);B(.05,.05,.42,0x4a463e,0,-.02,-.3,hd);
+    for(const s of[-1,1]){S(.025,0x111111,s*.09,.02,-.08,1,1,1,hd);const w=P(s*.25,.1,-.05,body);B(1.15,.05,.62,0xa09e9a,s*.58,0,.05,w);B(.55,.05,.5,0x3e3c3a,s*1.36,0,.08,w);u.wings.push([w,s]);const l=P(s*.1,-.18,.3,body);B(.045,.045,1.1,0x2a2826,0,0,.55,l);u.legs.push(l)}}
+  else if(k==='bison'){// bison: high shoulder hump, dark woolly head and beard, short curved horns, small hindquarters
+    const body=P(0,1.45,0);u.body=body;B(.95,1.05,1.1,0x5a3a20,0,.12,-.32,body);S(.62,0x4a2f1a,0,.52,-.4,.85,.75,1.05,body);B(.8,.8,1.2,0x6b4626,0,-.02,.6,body);const nk=P(0,.02,-.95,body);u.neck=nk;const hd=P(0,-.05,-.2,nk);u.head=hd;
+    B(.62,.72,.62,0x2e1c10,0,0,0,hd);B(.36,.34,.3,0x1e120a,0,-.18,-.42,hd);B(.22,.34,.16,0x1e120a,0,-.5,-.18,hd);for(const s of[-1,1]){S(.045,0xffffff,s*.3,.06,-.2,1,1,1,hd);S(.03,0x111111,s*.32,.06,-.22,1,1,1,hd);const h=B(.09,.28,.09,0xd8ccb0,s*.38,.36,.02,hd);h.rotation.z=s*-.45}
+    const tl=P(0,.25,1.2,body);u.tail=tl;B(.07,.6,.07,0x3a2414,0,-.3,.02,tl);for(const sx of[-.28,.28])for(const sz of[-.55,.75]){const l=P(sx,-.38,sz,body);B(.24,.5,.24,0x3a2414,0,-.22,0,l);const lo=P(0,-.45,0,l);B(.16,.5,.16,0x2a1a0e,0,-.24,0,lo);u.legs.push([l,lo,sz<0])}}
+  else {// ornate box turtle: domed dark shell with yellow lines radiating from each scute, yellow-flecked head and legs
+    const body=P(0,.32,0);u.body=body;S(.62,0x3a2a14,0,.1,0,1,.62,1.15,body);S(.6,0xd8b84a,0,-.07,0,1,.18,1.08,body);
+    for(let i=0;i<5;i++)for(const s of[-1,1]){if(i===0&&s>0)continue;const sx=i?s*.28:0,sz=-.42+i*.21;for(let r=0;r<6;r++){const a=r/6*Math.PI*2,l=B(.025,.02,.16,0xf2d24a,0,0,0,body);const nx=sx+Math.cos(a)*.08,nz=sz+Math.sin(a)*.08,ny=.1+.36*Math.sqrt(Math.max(0,1-(nx*nx)/.39-(nz*nz)/.51));l.position.set(nx,ny,nz);l.rotation.y=-a+Math.PI/2;l.rotation.z=nx*.9}}
+    const hd=P(0,0,-.62,body);u.head=hd;S(.15,0x5a4a28,0,0,-.08,1,.9,1.3,hd);for(const sx of[-.08,.04,.1])S(.03,0xf2d24a,sx,.08,-.12,1,1,1,hd);for(const s of[-1,1])S(.035,0xc23a1a,s*.12,.04,-.18,1,1,1,hd);
+    for(const sx of[-.42,.42])for(const sz of[-.42,.42]){const l=P(sx,-.08,sz,body);S(.12,0x5a4a28,0,-.06,0,1.1,.7,1.3,l);S(.03,0xf2d24a,0,0,-.08,1,1,1,l);u.legs.push(l)}
+    const tl=B(.08,.06,.16,0x5a4a28,0,-.06,.66,body)}
+  return g}
+// animate a racer: legs in gait, wings flapping or buzzing, tails wagging, and special moves while paused or boosting
+function pxAnim(q,now,run){const u=q.g.userData;if(!u)return;const t=now*.001,i=q.i,e=q.q,b=e.go>0&&run,p=!run||e.stop>0;
+  if(u.k==='lark'){const f=p?0:Math.sin(t*(b?38:26)+i)*.9;for(const [w,s] of u.wings)w.rotation.z=s*(p?-.05:f*.8);u.body.rotation.x=p?-.25:Math.sin(t*3+i)*.08;u.beak.rotation.x=p?.12+Math.abs(Math.sin(t*14))*.35:.12;u.head.rotation.x=p?-.45:0;u.tail.rotation.x=-.25+(p?Math.sin(t*6)*.25:0);u.legs.forEach((l,k)=>l.rotation.x=p?0:.6)}
+  else if(u.k==='bee'){for(const [w,s] of u.wings)w.rotation.z=s*(Math.sin(t*90+i)*.6);u.abdomen.rotation.x=Math.sin(t*(p?9:4)+i)*(p?.25:.1);u.body.rotation.z=Math.sin(t*2+i)*.12;u.body.position.y=.75+(p?-.3+Math.sin(t*5)*.05:Math.sin(t*6+i)*.08);u.legs.forEach((l,k)=>l.rotation.x=.4+Math.sin(t*12+k)*.2)}
+  else if(u.k==='crane'){const f=p?.25:Math.sin(t*(b?9:6)+i)*.75;for(const [w,s] of u.wings)w.rotation.z=s*(p?.5+Math.sin(t*7)*.35:f*.7);u.body.position.y=1.5+(p?Math.abs(Math.sin(t*5))*.8:Math.sin(t*6+i)*.12);u.body.rotation.x=p?.2:0;u.head.rotation.x=p?Math.sin(t*7)*.4:0;u.legs.forEach(l=>l.rotation.x=p?1.3:0)}
+  else if(u.k==='mam'){const sp=p?0:b?13:8,m=u.m;m.legs.forEach((l,k)=>{l.rotation.x=Math.sin(t*sp+(k%3?0:Math.PI))*(b?.7:.45)});m.seg.forEach((s,k)=>s.rotation.x=.12*Math.sin(t*2.2+k*.6)+(p?.28:0));m.fl.visible=p;u.body.position.y=p?0:Math.abs(Math.sin(t*sp))*(b?.35:.12)}
+  else if(u.k==='bison'){const sp=p?0:b?15:10,ph=t*sp+i;u.legs.forEach(([l,lo,fr],k)=>{const sw=Math.sin(ph+(fr?0:Math.PI)+(k%2)*.5);l.rotation.x=p?-1.2:sw*(b?.8:.5);lo.rotation.x=p?1.4:Math.max(0,-Math.cos(ph+(fr?0:Math.PI)))*.8});u.body.position.y=p?.75:1.45+Math.abs(Math.sin(ph))*(b?.32:.1);u.body.rotation.z=p?Math.sin(t*5)*.9:0;u.neck.rotation.x=p?.2:.1+Math.sin(ph)*.06;u.tail.rotation.x=b?-1.1:Math.sin(t*4)*.2}
+  else if(u.k==='deer'){const sp=p?0:b?16:11,ph=t*sp+i;u.legs.forEach(([l,lo,fr],k)=>{const off=(fr?0:Math.PI)+(k%2)*.4,sw=Math.sin(ph+off);l.rotation.x=p?0:sw*(b?.9:.6);lo.rotation.x=p?0:Math.max(0,-Math.cos(ph+off))*(b?1.1:.8)});
+    u.body.position.y=1.3+(p?0:Math.abs(Math.sin(ph))*(b?.45:.15));u.body.rotation.x=p?0:Math.sin(ph)*(b?.18:.06);u.neck.rotation.x=p?-.35:.1;u.head.rotation.y=p?Math.sin(t*3)*.6:0;u.tail.rotation.x=p||b?-1.2+Math.sin(t*20)*.15:-.1}
+  else if(u.k==='cat'){for(const w of u.wheels)w.rotation.x=0;u.wheels.forEach(w=>w.rotation.y=(e.s||0)*1.5);u.tail.rotation.y=Math.sin(t*(b?14:6)+i)*(b?.7:.4);u.fish.rotation.y=Math.sin(t*(b?14:6)+i+1.6)*.12;u.fish.position.y=.95+(b?Math.abs(Math.sin(t*7))*.25:0);u.wagon.rotation.z=p?0:Math.sin(t*9+i)*.03}
+  else {const sp=p?0:b?9:5;u.legs.forEach((l,k)=>{l.rotation.x=Math.sin(t*sp+(k%3?0:Math.PI))*.5;l.rotation.y=Math.sin(t*sp+k)*.3});u.head.position.z=-.62-(p?-.12:0)+Math.sin(t*1.5+i)*.05;u.head.rotation.y=Math.sin(t*.8+i)*.3;u.body.rotation.z=Math.sin(t*sp)*.04}}
+function pxDirector(kind,x,z,ang){const g=new THREE.Group(),M=col=>new THREE.MeshLambertMaterial({color:col}),B=(w,h,d,col,px,py,pz)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(col));m.position.set(px,py,pz);g.add(m)};
+  const c=kind==='fox'?0xd2691e:0x8a8a8a;B(.5,.5,1,c,0,.55,0);B(.45,.4,.45,c,0,.95,-.55);B(.12,.12,.2,0x222222,0,.92,-.85);if(kind==='fox'){B(.25,.25,.8,c,0,.6,.8);B(.2,.2,.2,0xffffff,0,.6,1.2)}else{B(.47,.14,.47,0x222222,0,1,-.56);for(let i=0;i<4;i++)B(.22,.22,.18,i%2?0x222222:0xaaaaaa,0,.6,.55+i*.18)}
+  B(.06,1.6,.06,0x5a4a3a,.45,1.3,-.2);const fc=document.createElement('canvas');fc.width=64;fc.height=48;const cx=fc.getContext('2d');if(kind==='fox'){cx.fillStyle='#2fa84f';cx.fillRect(0,0,64,48)}else for(let i=0;i<8;i++)for(let j=0;j<6;j++){cx.fillStyle=(i+j)%2?'#111':'#fff';cx.fillRect(i*8,j*8,8,8)}
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(.8,.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(fc),side:THREE.DoubleSide}));fl.position.set(.85,1.9,-.2);g.add(fl);g.userData.flag=fl;
+  g.position.set(x,hAt(x,z),z);g.rotation.y=ang;scene.add(g);return g}
+// ---- what a mix-up looks like and what gets said about it
+const PXM={
+ devil:{em:'🌪️',t:o=>`Dust devil! The ${o.a} and the ${o.b} traded places.`,n:'riding a dust devil',st:'rode a dust devil',fx:o=>{for(const w of o.w)pxFxDevil(w)}},
+ ball:{em:'🏐',t:o=>`A giant volleyball bonked the ${o.a}.`,n:'bonked by a volleyball',st:'took a volleyball to the head',fx:o=>pxFxBall(o.w[0])},
+ kolache:{em:'🍒',t:o=>`Free kolaches! The ${o.a} is on a sugar rush.`,n:'sugar rush!',st:'ran on kolaches',fx:o=>pxFxTreat(o.w[0])},
+ hydrant:{em:'💦',t:()=>'Somebody opened a hydrant. The catfish is thrilled.',n:'back in the water!',st:'found an open hydrant',fx:o=>pxFxWater(o.w[0])},
+ wrong:{em:'↩️',t:o=>`Wrong turn! The ${o.a} is running backward.`,n:'going the wrong way',st:'ran the wrong way for a bit',fx:o=>pxFxSign(o.w[0])},
+ geese:{em:'🦆',t:o=>`Geese on the trail. Nobody argues with geese, so the ${o.a} waits.`,n:'waiting on the geese',st:'waited on the geese',fx:o=>pxFxGeese(o.w[0])},
+ corn:{em:'🌽',t:o=>`The ${o.a} cut through the corn.`,n:'somewhere in the corn',st:'cut through the corn',fx:o=>pxFxCorn(o.w[0])},
+ gust:{em:'💨',t:o=>{const g=Math.round(PX.cfg.wind.gust*2.237);return `A ${g} mph gust, right ${o.up>0?'at their backs':'in their faces'}.`},fx:()=>pxFxGust()}};
+function pxHear(o,quiet){const w=o.who.map(q=>PX.racers[q.i]);
+  if(o.type==='own'){const t=o.kind==='stop'?w[0].r.st:w[0].r.go;w[0].note=t[0];w[0].story=t[1];return}
+  if(o.type==='home'){const p=w[0].q.fin;w[0].note='';if(quiet)return;if(p===1)pxFxConfetti();PX.say=p===1?`Raccoon: The ${w[0].r.s} takes it!`:`Raccoon: The ${w[0].r.s} is home, ${['','','second','third','fourth','fifth','sixth'][p]}.`;PX.sayT=performance.now();return}
+  const M=PXM[o.type];if(M.n)for(const x of w){x.note=M.n;x.story=M.st}if(quiet)return;
+  // a swap carries both of them through the air instead of blinking from one spot to the other
+  if(o.type==='devil'&&!PX.calm)for(const x of w)x.jump={x:x.g.position.x,y:x.g.position.y,z:x.g.position.z,k:0};
+  const t=M.t({a:w[0].r.s,b:w[1]&&w[1].r.s,up:o.up});pxToast(M.em,t);PX.say=t;PX.sayT=performance.now();M.fx({w})}
+function pxToast(em,t,ms){pxCss();let e=$('pxToast');if(!e){e=document.createElement('div');e.id='pxToast';e.setAttribute('role','status');document.body.appendChild(e)}e.innerHTML=`<span aria-hidden="true">${em}</span><b>${esc(t)}</b>`;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');clearTimeout(PX.tt);PX.tt=setTimeout(()=>{const q=$('pxToast');if(q)q.remove()},ms||3200)}
+// ---- small shows that ride along with a racer. Each is a group, a length in seconds and what to do as it runs from 0 to 1
+function pxFx(g,secs,fn){scene.add(g);PX.fx.push({g,secs,fn,k:0})}
+const pxMat=(c,o)=>new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:.3,transparent:o!==undefined,opacity:o===undefined?1:o,depthWrite:o===undefined,side:THREE.DoubleSide}),pxB=(g,w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o};
+const pxOn=(g,w,f,up)=>{const a=w.a||0,s=PX.sc;g.position.set(w.g.position.x+Math.sin(a)*(f||0)*s,w.g.position.y+(up||0)*s,w.g.position.z+Math.cos(a)*(f||0)*s);g.rotation.y=a+Math.PI;g.scale.setScalar(s)};
+function pxFree(g){scene.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&!o.material.map)o.material.dispose()})}
+function pxFxStep(dt,now){for(let i=PX.fx.length-1;i>=0;i--){const f=PX.fx[i];f.k+=dt/f.secs;if(f.k>=1){pxFree(f.g);PX.fx.splice(i,1)}else f.fn(f.k,now)}}
+function pxFxDevil(w){const g=new THREE.Group(),m=pxMat(0xc9a878,.42),R=[];for(let i=0;i<6;i++){const r=.5+i*.42,c=new THREE.Mesh(new THREE.CylinderGeometry(r+.36,r,1.25,18,1,true),m);c.position.y=.6+i*1.15;g.add(c);R.push(c)}const D=[],dm=pxMat(0x7a5c34);for(let i=0;i<14;i++)D.push(pxB(g,.16,.16,.16,dm,0,0,0));
+  pxFx(g,1.9,(k,now)=>{pxOn(g,w);const s=Math.sin(Math.PI*Math.min(1,k*1.05));g.scale.multiplyScalar(.35+.75*s);m.opacity=.5*s;R.forEach((c,i)=>{c.rotation.y=now*.02+i;c.position.x=Math.sin(now*.008+i*.7)*.12*i;c.position.z=Math.cos(now*.007+i*.7)*.12*i});D.forEach((d,i)=>{const a=now*.014+i*1.3,h=(i*.53+now*.003)%6.5,r=.7+h*.42;d.position.set(Math.cos(a)*r,h,Math.sin(a)*r)})})}
+function pxFxBall(w){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.SphereGeometry(1.5,20,14),new THREE.MeshLambertMaterial({map:vbTexture(),emissive:0x442222}));g.add(b);
+  pxFx(g,2,k=>{pxOn(g,w);if(k<.28){const u=k/.28;b.position.set(0,1.5+Math.abs(Math.sin(u*6))*1.4,-15*(1-u)-1.6)}else{const u=(k-.28)/.72;b.position.set(u*9,1.8+Math.sin(u*Math.PI)*8-u*.6,-1.6-u*4)}b.rotation.x+=.3})}
+function pxFxTreat(w){const g=new THREE.Group(),K=[],d=pxMat(0xdca554),j=pxMat(0xb3122c);for(let i=0;i<3;i++){const c=new THREE.Group(),a=new THREE.Mesh(new THREE.CylinderGeometry(.62,.7,.34,18),d),f=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.38,14),j);f.position.y=.04;c.add(a,f);g.add(c);K.push(c)}
+  pxFx(g,1.7,(k,now)=>{pxOn(g,w);K.forEach((c,i)=>{const u=Math.min(1,Math.max(0,k*2.2-i*.35)),a=now*.005+i*2.1;c.visible=u<1;c.position.set(Math.cos(a)*1.7*(1-u),3.6-2.4*u,Math.sin(a)*1.7*(1-u));c.rotation.set(.7,a,0);c.scale.setScalar(1-.6*u)})})}
+function pxFxWater(w){const g=new THREE.Group(),r=pxMat(0xd5202c),h=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(.34,.4,1.3,12),r);c.position.y=.65;h.add(c);const t=new THREE.Mesh(new THREE.SphereGeometry(.36,12,8),r);t.position.y=1.35;h.add(t);pxB(h,1.1,.3,.3,r,0,.85,0);h.position.set(-2.3,0,-1);g.add(h);
+  const n=46,m=new THREE.InstancedMesh(new THREE.SphereGeometry(.14,6,5),pxMat(0x9fdcff,.85),n);m.frustumCulled=false;g.add(m);pxFx(g,3,(k,now)=>{pxOn(g,w);for(let i=0;i<n;i++){const u=(i/n+now*.0011)%1,s=((i*7)%11)/11-.5;lP.set(-2.1+u*4.4,.95+Math.sin(u*Math.PI)*(2.3+s),-1+s*2.6*u);lQ.identity();lS.setScalar(k>.85?(1-k)/.15:1);lM.compose(lP,lQ,lS);m.setMatrixAt(i,lM)}m.instanceMatrix.needsUpdate=true})}
+function pxFxSign(w){const g=new THREE.Group(),cv=document.createElement('canvas');cv.width=256;cv.height=160;const c=cv.getContext('2d');c.fillStyle='#c8102e';c.fillRect(0,0,256,160);c.strokeStyle='#fff';c.lineWidth=10;c.strokeRect(9,9,238,142);c.fillStyle='#fff';c.textAlign='center';c.font='800 58px system-ui,sans-serif';c.fillText('WRONG',128,72);c.fillText('WAY',128,130);
+  const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Mesh(new THREE.PlaneGeometry(2.7,1.7),new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide}));s.position.y=3.9;pxB(g,.12,3.2,.12,pxMat(0x9aa0a6),0,1.6,0);g.add(s);pxFx(g,1.7,k=>{pxOn(g,w,1.2);g.position.x+=Math.cos(w.a)*2*PX.sc;g.position.z-=Math.sin(w.a)*2*PX.sc;const b=k<.12?k/.12:k>.9?(1-k)/.1:1;g.scale.multiplyScalar(Math.max(.01,b));s.rotation.y=Math.sin(k*22)*.18})}
+function pxFxGeese(w){const g=new THREE.Group(),L=[],br=pxMat(0x7a6a56),bk=pxMat(0x15130f),wh=pxMat(0xf4f1ea);for(let i=0;i<4;i++){const o=new THREE.Group(),b=new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),br);b.scale.set(.8,.75,1.35);b.position.y=.72;o.add(b);const n=pxB(o,.15,.75,.15,bk,0,1.28,.42);n.rotation.x=.15;const h=new THREE.Mesh(new THREE.SphereGeometry(.17,8,6),bk);h.position.set(0,1.7,.52);o.add(h);pxB(o,.3,.1,.12,wh,0,1.62,.5);pxB(o,.08,.07,.22,bk,0,1.68,.74);pxB(o,.05,.4,.05,bk,-.13,.2,0);pxB(o,.05,.4,.05,bk,.13,.2,0);const W=[];for(const s of[-1,1]){const q=new THREE.Group();q.position.set(s*.3,.85,0);pxB(q,.8,.05,.5,br,s*.4,0,0);o.add(q);W.push([q,s])}o.position.set((i-1.5)*1.35,0,-3.4+(i%2)*.7);g.add(o);L.push([o,W])}
+  pxFx(g,2.3,(k,now)=>{pxOn(g,w);const fly=Math.max(0,(k-.66)/.34);L.forEach(([o,W],i)=>{o.position.y=fly*fly*13;o.position.x=(i-1.5)*(1.35+fly*3);o.rotation.x=fly?-.3:Math.sin(now*.012+i)*.09;for(const [q,s] of W)q.rotation.z=s*(fly?Math.sin(now*.035+i)*.8:1.25+Math.sin(now*.02+i)*(i%2?.1:.45))})})}
+function pxFxCorn(w){const g=new THREE.Group(),gr=pxMat(0x5f9a34),ye=pxMat(0xf2c530),L=[];for(let i=0;i<26;i++){const c=new THREE.Group(),h=2.6+((i*7)%5)*.22;pxB(c,.1,h,.1,gr,0,h/2,0);for(const s of[-1,1]){const l=pxB(c,1,.05,.2,gr,s*.42,h*.62,0);l.rotation.z=s*.6}pxB(c,.2,.52,.2,ye,.16,h*.55,.08);c.position.set(((i%5)-2)*.95+(i%2)*.3,0,((i/5|0)-2.4)*1.15);g.add(c);L.push(c)}
+  pxFx(g,1.9,(k,now)=>{pxOn(g,w);const s=k<.15?k/.15:k>.85?(1-k)/.15:1;g.scale.y*=Math.max(.02,s);L.forEach((c,i)=>{c.rotation.z=Math.sin(now*.018+i*1.7)*.22;c.rotation.x=Math.cos(now*.021+i)*.16})})}
+function pxFxGust(){const W=PX.cfg.wind,ux=W.x/W.ms,uz=W.z/W.ms,g=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide}),L=[];for(let i=0;i<20;i++){const o=new THREE.Mesh(new THREE.PlaneGeometry(9+(i%4)*3,.42),m);o.rotation.x=-1;const q=new THREE.Group();q.add(o);g.add(q);L.push(q)}
+  pxFx(g,2.4,k=>{const w=pxWho(),s=PX.sc;g.position.copy(w.g.position);g.scale.setScalar(s);g.rotation.y=Math.atan2(ux,uz)-Math.PI/2;m.opacity=.55*Math.sin(Math.PI*k);L.forEach((q,i)=>{const u=((i*.37+k*2.1)%1)-.5;q.position.set(u*44,1.2+(i%5)*1.5+Math.sin(k*9+i)*.4,((i*5)%20-9.5)*1.25)})})}
+function pxFxConfetti(){const [x,z,a]=pxAt(PX.goal),n=mobile?70:130,g=new THREE.InstancedMesh(new THREE.PlaneGeometry(.34,.5),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}),n),c=new THREE.Color(),P=[...'ffe14a,ff7b6b,62b8ff,7be07b,ffffff,e41c38'.split(',')];g.frustumCulled=false;const V=[];for(let i=0;i<n;i++){c.set('#'+P[i%P.length]);g.setColorAt(i,c);V.push([(Math.random()-.5)*9,7+Math.random()*9,(Math.random()-.5)*9,Math.random()*6])}
+  pxFx(g,4,(k,now)=>{const t=k*4,s=PX.sc;g.position.set(x,hAt(x,z),z);g.scale.setScalar(s);g.rotation.y=a;for(let i=0;i<n;i++){const v=V[i],e=Math.min(t,1.1);lP.set(v[0]*(.3+Math.min(1,t)),Math.max(.1,v[1]*e-3.4*e*e-Math.max(0,t-1.1)*2.6),v[2]*(.3+Math.min(1,t)));lE.set(now*.004+v[3],now*.006+v[3],0);lQ.setFromEuler(lE);lS.setScalar(k>.85?(1-k)/.15:1);lM.compose(lP,lQ,lS);g.setMatrixAt(i,lM)}g.instanceMatrix.needsUpdate=true})}
+// racers light up a little after dark
+function pxGlow(m){m.emissive=m.color.clone();m.emissiveIntensity=.12;PX.glow.add(m);return m}
+// ---- the race camera. It rides with whoever it is told to follow, turns with the trail and looks a little ahead.
+// Grab the map and it lets go; let go of the map and it catches up. A turn, a tilt or a zoom of your own is kept.
+const PXC={m:'me',i:0,ox:0,oz:0,y:0,az:0,el:24,d:430,lt:null,la:0,le:0,ld:0,held:-1e9,hand:-1e9,P:{},m0:'me',adopt:false};
+for(const [el,ev] of [[canvas,'pointerdown'],[canvas,'wheel'],[$('nav'),'pointerdown'],[$('nav'),'pointermove'],[$('knobs'),'input']])el.addEventListener(ev,()=>{PXC.hand=performance.now()},{passive:true});
+const pxPref=()=>PXC.P[PXC.m]||(PXC.P[PXC.m]={f:1,el:null,ua:0});
+const pxTurn=(a,b)=>{const d=(b-a)%360;return d>180?d-360:d<-180?d+360:d};
+function pxLead(){let b=null;for(const w of PX.racers)if(!b||w.q.s>b.q.s||(w.q.fin&&b.q.fin&&w.q.fin<b.q.fin))b=w;return b}
+function pxWho(){return PXC.m==='lead'||(PXC.m==='fin'&&PXC.m0==='lead')?pxLead():PXC.m==='one'?PX.racers[PXC.i]||PX.racers[PX.pick]:PX.racers[PX.pick]||PX.racers[0]}
+// the zoom buttons, a double-click and the like change how far back the camera rides instead of stopping it
+function pxZoom(f){if(!PX.on||!PXC.lt||PXC.m==='fin')return false;const p=pxPref();p.f=Math.max(.16,Math.min(12,p.f*f));dirty=true;return true}
+function pxCam(now,dt){const t=controls.target;if(!PX.racers.length||fly||walk.on||ride||NSKY.on||pan||panV||(g2&&!g2.sp)){if(pan||panV||g2)PXC.held=now;if(g2)PXC.adopt=true;PXC.lt=null;return}
+  const v=viewAngles(),hand=now-PXC.hand<700||ptrs.size>0||navHold,p=pxPref(),k=r=>PX.calm&&r<9?1:1-Math.exp(-dt*r);let x,z,h=null,d0,e0=24,ahead=0;
+  if(PXC.m==='all'){let a=1e9,b=1e9,c=-1e9,e=-1e9;const L=PX.racers.filter(w=>!w.q.fin);for(const w of L.length?L:PX.racers){const q=w.g.position;a=Math.min(a,q.x);c=Math.max(c,q.x);b=Math.min(b,q.z);e=Math.max(e,q.z)}x=(a+c)/2;z=(b+e)/2;d0=Math.min(14000,Math.max(620,Math.hypot(c-a,e-b)*1.32+430));e0=50}
+  else if(PXC.m==='fin'){const q=pxAt(PX.goal);x=q[0];z=q[1];h=q[2]/RD-68;d0=300;e0=12}
+  else{const w=pxWho(),s=w.q.s,A=pxAt(Math.max(0,s-70)),B=pxAt(Math.min(PX.goal,s+330));x=w.g.position.x;z=w.g.position.z;if(Math.hypot(B[0]-A[0],B[1]-A[1])>25)h=Math.atan2(B[0]-A[0],B[1]-A[1])/RD;d0=mobile?500:430;ahead=mobile?-.2:.13}
+  // before the start the camera faces the racers, then it swings around behind them
+  const T=(now-PX.t0)/1000,front=PX.t0&&T<2.6&&PXC.m!=='all'&&!PX.calm?148:0;
+  if(PXC.lt&&hand){const dx=t.x-PXC.lt[0],dz=t.z-PXC.lt[1];if(Math.hypot(dx,dz)>1){PXC.ox+=dx;PXC.oz+=dz;PXC.held=now}const da=pxTurn(PXC.la,v.az);if(Math.abs(da)>.05){p.ua+=da;PXC.az+=da}if(Math.abs(v.el-PXC.le)>.05){p.el=v.el;PXC.el=v.el}if(Math.abs(v.d/PXC.ld-1)>.002){p.f*=v.d/PXC.ld;PXC.d=v.d}}
+  else if(!PXC.lt){PXC.ox=t.x-x;PXC.oz=t.z-z;PXC.y=t.y;PXC.az=v.az;PXC.el=v.el;PXC.d=v.d;if(PXC.adopt){p.f=v.d/d0;p.el=v.el;if(h!==null)p.ua=pxTurn(h+180,v.az);PXC.adopt=false}}
+  const dW=Math.max(70,Math.min(20000,d0*p.f)),eW=p.el===null?e0:p.el;PXC.d*=Math.exp(Math.log(dW/PXC.d)*k(1.7));PXC.el+=(eW-PXC.el)*k(1.8);
+  if(h!==null&&!(PX.calm&&PXC.lt))PXC.az+=pxTurn(PXC.az,h+180+p.ua+front)*k(front?6:1.55);
+  const hd=$('pxHud'),side=innerWidth>760&&hd&&!hd.classList.contains('min')?Math.min(.2,150/innerWidth*1.25):0,sa=PXC.az*RD,hr=(h===null?0:h)*RD,ax=Math.sin(hr)*ahead*dW-Math.cos(sa)*side*dW,az=Math.cos(hr)*ahead*dW+Math.sin(sa)*side*dW,q=now-PXC.held>650?k(2.9):0;PXC.ox+=(ax-PXC.ox)*q;PXC.oz+=(az-PXC.oz)*q;
+  const tx=clX(x+PXC.ox),tz=clZ(z+PXC.oz);PXC.y+=(hAt(tx,tz)+PX.sc*(PXC.m==='all'?0:1.1)-PXC.y)*k(9);
+  const a=PXC.az*RD,e=PXC.el*RD;t.set(tx,PXC.y,tz);camera.position.set(tx+PXC.d*Math.sin(a)*Math.cos(e),PXC.y+PXC.d*Math.sin(e),tz+PXC.d*Math.cos(a)*Math.cos(e));
+  const g=hAt(camera.position.x,camera.position.z)+7;if(camera.position.y<g)camera.position.y=g;camera.lookAt(t);PXC.lt=[t.x,t.z];const n=viewAngles();PXC.la=n.az;PXC.le=n.el;PXC.ld=n.d}
+function pxFollow(m,i){if(m==='one'&&i===PX.pick)m='me';PXC.m=m;if(i!==undefined)PXC.i=i;PX.ph=0;pxHudBtns()}
+const PXSAY={start:['Fox: Racers, take your marks!','Fox: Remember, it is not a race, it is a Prix.','Fox: Nobody eats anybody today.'],
+ mid:['Raccoon: I can see the whole field from this trash can.','Fox: The turtle has a culvert map. Unbelievable.','Raccoon: Somebody dropped a roller dog at mile two. Investigating.','Fox: I have seen closer races. I have not seen stranger ones.','Raccoon: The catfish is asking for a hose.','Fox: If you are cheering, cheer louder. They can hear you.']};
+async function pxStart(){try{if(!await pxReady())throw 0}catch(e){showCard('The Prix is not ready','The trails or the city limits did not load. Try again in a moment.');return}
+  pxEnd(true);closeSheet();hideCard();stopTour();panV=null;if(CORE.on)coreSet(false);if(PX.pick===5)PX.wild=true;
+  const C=pxCfg(),L=C.goal,wild=PX.wild?pxPick():-1;PX.goal=L;PX.S=pxNew(wild);Object.assign(PX,{on:true,done:false,spd:1,cT:0,mT:0,ph:0,phd:false,t0:0,last:0,sc:14,hist:[],ol:null,gn:-1});
+  // practice races with this exact field give the odds at the start line
+  {const w=PX.S.R.map(()=>0),n=mobile?160:360;for(let i=0;i<n;i++){const S=pxNew(wild),q=pxOne(S);if(q)w[q.i]++}PX.od0=w.map(v=>v/n);PX.odds=PX.od0.slice();PX.low=PX.od0.map(o=>({o,left:L}));PX.hist=[{t:0,o:PX.od0}]}
+  PX.racers=PX.S.R.map((q,i)=>{const r=PX.R[q.ri],g=pxMesh(r.k,r.c),me=i===PX.pick,hue=new THREE.Color(r.hue);scene.add(g);
+    const disc=new THREE.Mesh(me?new THREE.RingGeometry(1.4,1.68,40):new THREE.CircleGeometry(1.35,28),new THREE.MeshBasicMaterial({color:me?0xffd34d:hue,transparent:true,opacity:me?.8:.28,depthWrite:false,side:THREE.DoubleSide}));disc.rotation.x=-Math.PI/2;disc.position.y=.09;disc.renderOrder=7;
+    const tr=new THREE.Group(),tm=new THREE.MeshBasicMaterial({color:hue,transparent:true,opacity:.55,depthWrite:false});for(const [x,y,l] of [[-.55,.7,4.2],[0,1.15,5.6],[.55,.7,4.2]])pxB(tr,.13,.13,l,tm,x,y,1.4+l/2);tr.visible=false;const base=new THREE.Group();base.add(disc);scene.add(base);g.add(tr);
+    return {r,i,q,g,base,tr,note:'',story:'',jump:null,a:undefined,lb:{t:r.n,sub:'',x:0,y:0,z:0,k:3,pri:me?4000:2500-i,near:0,far:30000}}});
+  {const P=[];let a=null;for(let d=0;d<=L+14;d+=15){const [x,z]=pxRaw(Math.min(L,d)),b=[x,hAt(x,z)+1.8,z];if(a)P.push(...a,...b);a=b}const g=new LineSegmentsGeometry();g.setPositions(P);const m=new LineMaterial({color:0xffd36a,linewidth:mobile?3:4,transparent:true,opacity:.92,depthTest:false,worldUnits:false,fog:false});m.resolution.set(innerWidth,innerHeight);LM.lineMats.push(m);PX.line=new LineSegments2(g,m);PX.line.frustumCulled=false;PX.line.renderOrder=6;scene.add(PX.line)}
+  const [sx,sz,sa]=pxAt(0),[fx,fz,fa]=pxAt(L),J='Jamaica North Trail at the south city limit',E=PX.len==='sprint'?'Jamaica North, before the turn to MoPac':'MoPac Trail where it leaves the city limits';PX.dir=[pxDirector('fox',sx+6,sz,sa),pxDirector('raccoon',fx+6,fz,fa+Math.PI)];
+  const lb=(t,sub,x,z)=>({t,sub,x,y:hAt(x,z)+14,z,k:3,pri:3000,near:0,far:20000});PX.flb=[Object.assign(lb('START · Fox, race director',PX.rev?E:J,sx,sz),{far:2600}),lb('FINISH · Raccoon, race director',PX.rev?J:E,fx,fz)];
+  // the wind that pushes them is drawn around them, even with the weather off
+  PX.wn=null;if(!wxOn&&C.wind.ms>2.5){PX.wn={kmh:C.wind.kmh,gust:C.wind.gk,dir:C.wind.dir};setWind(PX.wn)}
+  document.body.classList.add('racing');layoutCard();PXC.m='me';PXC.P={};PXC.lt=null;PXC.adopt=false;PXC.held=-1e9;PXC.hand=-1e9;PX.say=PXSAY.start[Math.random()*3|0];pxHudRace();
+  if(wild>=0)pxToast(PX.R[wild].em,`The mystery racer is a ${PX.R[wild].n.toLowerCase().replace('american ','').replace('columbian ','')}!`,4200);
+  flyTo(camTo(sx,sz,PX.calm?430:250,sa/RD+(PX.calm?180:-32),PX.calm?30:15),PX.calm?400:1500)}
+function pxEnd(quiet){if(PX.line){const i=LM.lineMats.indexOf(PX.line.material);if(i>=0)LM.lineMats.splice(i,1);scene.remove(PX.line);PX.line.geometry.dispose();PX.line.material.dispose();PX.line=null}
+  for(const w of PX.racers){pxFree(w.g);pxFree(w.base)}for(const d of PX.dir)scene.remove(d);for(const f of PX.fx)pxFree(f.g);PX.fx=[];PX.glow.clear();PX.racers=[];PX.dir=[];PX.on=false;PXC.lt=null;if(PX.wn){PX.wn=null;if(!wxOn)setWind(null)}
+  for(const id of ['pxCount','pxToast'])if($(id))$(id).remove();{const h=$('pxHud');if(h&&!quiet)h.remove()}document.body.classList.remove('racing');layoutCard();if(!quiet)hideCard();dirty=true}
+// a close finish runs in slow motion, seen from the side of the line
+function pxPhoto(dt){const S=PX.S;if(PX.ph>0){PX.ph-=dt;if(PX.ph<=0||S.n>=2){PX.ph=0;PXC.m=PXC.m0;PXC.lt=null;return 1}return .3}
+  if(PX.phd||S.n||PX.spd>=30)return 1;const L=S.R.slice().sort((a,b)=>b.s-a.s),a=L[0],b=L[1];if(b&&S.goal-a.s<S.goal*.013&&a.s-b.s<S.goal*.0045){PX.phd=true;PX.ph=7;if(!PX.calm){PXC.m0=PXC.m;PXC.m='fin';PXC.lt=null}pxToast('📸','Photo finish!',2600);return .3}return 1}
+// the chance each one has of winning from right here: finish the race over and over from this moment and count
+function pxLive(){const S=PX.S;if(S.n||S.t<=0)return;const O=PX.ol||(PX.ol={w:S.R.map(()=>0),n:0}),N=mobile?6:12;for(let i=0;i<N;i++){const q=pxOne(Object.assign({},S,{R:S.R.map(r=>Object.assign({},r))}));if(q)O.w[q.i]++;O.n++}
+  if(O.n<(mobile?96:180))return;PX.odds=O.w.map(v=>v/O.n);PX.ol=null;PX.hist.push({t:S.t,o:PX.odds});PX.odds.forEach((o,i)=>{if(o<PX.low[i].o)PX.low[i]={o,left:S.goal-S.R[i].s}})}
+function stepPX(now){if(!PX.on)return;const S=PX.S;if(!PX.t0){if(fly){pxDraw(now,.016,false);return}PX.t0=now;PX.last=now;PX.sayT=now}
+  const dt=Math.min(.25,(now-PX.last)/1000);PX.last=now;const el=(now-PX.t0)/1000,go=el>3;pxCount(el);
+  if(go&&!PX.done){if(!S.t){PX.say='Fox: And they are off!';PX.sayT=now}if(PX.spd>=30){for(let i=0;i<9000&&S.n<S.R.length;i++)pxTick(S,.1,o=>pxHear(o,true))}
+    else{let t=dt*PX.spd*pxPhoto(dt);PX.cT-=dt;PX.mT-=dt;while(t>1e-4){const d=Math.min(.05,t);pxTick(S,d,pxHear);t-=d}pxLive()}}
+  pxFxStep(dt,now);pxDraw(now,dt,go);pxCam(now,dt);
+  if(!PX.done&&now-PX.sayT>6500){PX.sayT=now;PX.say=PXSAY.mid[Math.random()*PXSAY.mid.length|0]}
+  if(go&&S.n===S.R.length&&!PX.done){PX.done=true;pxResults()}else if(!PX.done&&now-PX.cardT>200){PX.cardT=now;pxHudTick(el)}
+  ambient=true;dirty=true}
+function pxDraw(now,dt,go){const S=PX.S,n=PX.racers.length,d=camera.position.distanceTo(controls.target),want=Math.max(5,d/22);if(PX.t0)PX.sc+=(want-PX.sc)*Math.min(1,dt*3);else PX.sc=PX.calm?19:12;const sc=PX.sc,ny=U.uNight.value,ord=PX.racers.slice().sort((a,b)=>(a.q.fin||99)-(b.q.fin||99)||b.q.s-a.q.s);PX.ord=ord;
+  if(Math.abs(ny-PX.gn)>.02){PX.gn=ny;for(const m of PX.glow)m.emissiveIntensity=.1+.5*ny}
+  for(const w of PX.racers){const q=w.q,[x,z,a0]=pxAt(q.s),[x2,z2]=pxAt(q.s+25),ah=Math.hypot(x2-x,z2-z)>1?Math.atan2(x2-x,z2-z):a0;if(w.a===undefined)w.a=ah;w.a+=Math.atan2(Math.sin(ah-w.a),Math.cos(ah-w.a))*Math.min(1,dt*4);
+    const lane=(w.i-(n-1)/2)*1.75*sc,run=go&&!q.fin&&q.wait<=0,fl=w.r.k==='lark'||w.r.k==='bee'||w.r.k==='crane';let px=x+Math.cos(w.a)*lane,pz=z-Math.sin(w.a)*lane,py=hAt(px,pz),lift=fl?(q.stop>0&&w.r.k!=='bee'?0:1.1*sc*.35+Math.sin(now*.006+w.i)*.12*sc):0,spin=0;
+    if(w.jump){const j=w.jump;j.k+=dt/1.25;if(j.k>=1)w.jump=null;else{const e=j.k*j.k*(3-2*j.k),D=Math.hypot(px-j.x,pz-j.z);px=j.x+(px-j.x)*e;pz=j.z+(pz-j.z)*e;py=Math.max(hAt(px,pz),j.y+(py-j.y)*e)+Math.sin(Math.PI*j.k)*Math.min(420,D*.16+4*sc);spin=j.k*12}}
+    w.g.position.set(px,py+lift,pz);w.g.rotation.y=w.a+Math.PI+spin+(q.back>0?Math.PI:0)+(q.stop>0&&/volleyball/.test(w.note)?Math.sin(now*.02)*.9:0);w.g.visible=!(q.hide>0&&!q.corn&&run);w.g.scale.setScalar(sc);
+    w.base.position.set(px,(w.jump?hAt(px,pz):py)+.5,pz);w.base.scale.setScalar(sc*(w.i===PX.pick?1+.06*Math.sin(now*.006):1));w.tr.visible=run&&(q.go>0||q.hide>0);if(w.tr.visible)w.tr.scale.z=.8+.3*Math.sin(now*.03+w.i);pxAnim(w,now,run);
+    const busy=q.stop>0||q.go>0||q.hide>0||q.back>0||q.slow>0;if(!busy&&w.note&&!q.fin)w.note='';const pos=ord.indexOf(w)+1,od=PX.odds?PX.odds[w.i]:0;w.lb.t=(w.i===PX.pick?'★ ':'')+w.r.em+' '+w.r.n;
+    w.lb.sub=q.fin?PXN[q.fin]+' place':q.wait>0&&go?'starts in '+Math.ceil(q.wait)+' s':busy&&w.note?w.note:!go?'':PXN[pos]+(S.n?'':' · '+pxPct(od)+' to win');w.lb.x=px;w.lb.y=py+lift+2.7*sc;w.lb.z=pz;lifeLabels.push(w.lb)}
+  for(const l of PX.flb)lifeLabels.push(l);for(const g of PX.dir)if(g.userData.flag)g.userData.flag.rotation.y=Math.sin(now*.008)*.6}
+const PXN=['','1st','2nd','3rd','4th','5th','6th'],pxPct=v=>v<=0?'0%':v<.01?'<1%':v>.99&&v<1?'>99%':Math.round(100*v)+'%';
+// ---- your part in it: cheer for your racer, or roll the dice for everybody
+function pxCheer(){const w=PX.racers[PX.pick],q=w&&w.q;if(!w||PX.done||PX.S.t<=0||q.fin||q.wait>0||PX.cT>0)return;PX.cT=5;const r=Math.random();
+  if(r<.62){q.stop=0;q.go=Math.max(q.go,2);q.gk=Math.max(q.gk,1.7);w.note='heard you cheering!';w.story='heard you cheering';pxToast('📣',`The ${w.r.s} heard you!`,2000)}else if(r<.85)pxToast('📣',`Too loud out there. The ${w.r.s} missed that one.`,2000);else{q.stop=1;q.go=0;w.note='waving at you';w.story='stopped to wave at you';pxToast('👋',`The ${w.r.s} stopped to wave at you.`,2000)}pxHudBtns()}
+function pxRoll(){if(PX.done||PX.S.t<=0||PX.S.n>=3||PX.mT>0)return;PX.mT=7;if(!pxMix(PX.S,null,pxHear))pxToast('🎲','The dice came up empty.',1600);pxHudBtns()}
+// ---- the race panel, the results and the setup sheet
+function pxCss(){if($('pxCss'))return;const st=document.createElement('style');st.id='pxCss';st.textContent=`
+body.racing #tools,body.racing #tbar,body.racing #hint,body.racing #title span,body.racing #title #wx,body.racing #title a,body.racing #title button,body.racing #cback,body.racing #bottom>:not(#row0),body.racing #row0>:not(#attr){display:none!important}body.racing{--barh:0px}
+#pxHud{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-height:calc(100vh - 84px);overflow:auto;width:min(348px,calc(100vw - 24px));background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);z-index:30;font-size:14px}
+#pxHud .pxTop{display:flex;align-items:center;gap:8px;font-weight:700}#pxHud .pxTop span{margin-left:auto;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums}
+#pxHud .pxIco{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
+#pxHud .pxSay{margin:6px 0 6px;color:var(--dim);font-style:italic;min-height:2.6em;line-height:1.3}
+#pxHud .pxCap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);padding:0 7px 3px}
+#pxHud ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+#pxHud li{display:flex}#pxHud li>button,#pxHud li>div{flex:1;min-width:0;display:grid;grid-template-columns:20px 24px minmax(0,1fr) auto;align-items:center;gap:2px 5px;padding:4px 7px;border-radius:9px;background:none;border:1px solid transparent;color:inherit;font:inherit;text-align:left}
+#pxHud li>button{cursor:pointer;min-height:38px}#pxHud li>button:hover{background:rgba(255,255,255,.07)}#pxHud li.me>*{background:rgba(233,185,73,.16);border-color:rgba(233,185,73,.55)}#pxHud li.cam>button{border-color:#fff}
+#pxHud li .pos{color:var(--dim);font-variant-numeric:tabular-nums}#pxHud li .nm{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pxHud li .nt{color:var(--dim);font-size:11.5px;margin-left:6px}#pxHud li .od{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;min-width:38px;text-align:right}#pxHud li .od.up{color:#8be28b}#pxHud li .od.dn{color:#ff9d8f}
+#pxHud li .bar{grid-column:3/-1;height:5px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}#pxHud li .bar i{display:block;height:100%;width:0;border-radius:3px;transition:width .25s linear}
+#pxHud .pxBtns{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:9px}#pxHud .pxBtns button{grid-column:span 2;min-height:42px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:12.5px;line-height:1.15;cursor:pointer;padding:5px 6px}#pxHud .pxBtns button.big{grid-column:span 3;font-size:14px;font-weight:700;min-height:46px}
+#pxHud .pxBtns button.on{border-color:var(--accent);color:var(--accent)}#pxHud .pxBtns button.pri{background:var(--accent);color:#111;font-weight:700;border-color:var(--accent)}#pxHud .pxBtns button.wide{grid-column:1/-1}#pxHud .pxBtns button:disabled{opacity:.5;cursor:default}
+#pxHud.min .pxSay,#pxHud.min .pxCap,#pxHud.min ol,#pxHud.min .pxBtns{display:none}
+#pxHud .pxHead{font-size:17px;font-weight:700;margin:4px 0 2px}#pxHud .pxNote{color:var(--dim);font-size:12.5px;margin-top:6px;line-height:1.35}#pxHud .pxChart{margin:8px 0 2px}#pxHud .pxChart svg{display:block;width:100%;height:78px}
+#pxHud button:focus-visible,.pxPick:focus-visible,.pxSeg button:focus-visible,.pxGo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#pxCount{position:fixed;left:50%;top:21%;transform:translate(-50%,-50%);font-size:min(28vw,150px);font-weight:800;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6),0 0 2px #000;pointer-events:none;z-index:31;font-variant-numeric:tabular-nums}
+#pxToast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:min(430px,calc(100vw - 24px));padding:9px 16px 9px 12px;border-radius:14px;background:rgba(14,18,26,.9);border:1px solid var(--accent);color:#fff;z-index:32;pointer-events:none;box-shadow:0 6px 26px rgba(0,0,0,.5);font-size:15px;line-height:1.25}#pxToast span{font-size:28px;line-height:1}
+@media (min-width:761px){#pxCount{left:calc(50% + 100px)}#pxToast{left:calc(50% + 100px)}}
+@media (prefers-reduced-motion:no-preference){#pxCount.pop{animation:pxPop .9s ease-out}#pxToast.pop{animation:pxIn .28s ease-out}}@keyframes pxPop{0%{transform:translate(-50%,-50%) scale(1.5);opacity:.5}25%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:.9}}@keyframes pxIn{0%{transform:translate(-50%,-14px) scale(.94);opacity:0}100%{transform:translateX(-50%);opacity:1}}
+.pxGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}.pxPick{display:flex;gap:9px;align-items:center;text-align:left;min-height:64px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;font:inherit}
+.pxPick .em{font-size:28px;line-height:1}.pxPick b{display:block;font-size:14px}.pxPick span{font-size:12px;color:var(--dim);line-height:1.25}.pxPick .pc{margin-left:auto;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.pxPick.on{border-color:var(--accent);background:rgba(233,185,73,.14)}.pxPick{position:relative}.pxPick.on::after{content:'✓';position:absolute;right:9px;top:5px;color:var(--accent);font-weight:800;font-size:13px}
+.pxSeg{display:flex;gap:6px;margin:6px 0 10px}.pxSeg button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;font:inherit;font-size:13.5px;line-height:1.2;padding:6px}.pxSeg button.on{border-color:var(--accent);color:var(--accent);background:rgba(233,185,73,.12)}
+.pxLab{font-size:13px;color:var(--ink);font-weight:700}#gbody .pxSm{font-size:12px;color:var(--dim);margin:0 0 12px;line-height:1.4}.pxGo{position:sticky;bottom:0;box-shadow:0 -14px 18px 8px rgba(16,20,26,.94);display:block;width:100%;min-height:50px;margin-top:6px;border-radius:12px;border:0;background:var(--accent);color:#111;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+@media (max-width:420px){.pxGrid{gap:6px}.pxPick{min-height:58px;padding:7px 8px;gap:7px}.pxPick .em{font-size:23px}.pxPick b{font-size:13px}.pxPick .tg{display:none}}
+@media (max-width:700px){#pxToast{top:calc(env(safe-area-inset-top) + 58px);font-size:14px}#pxHud{bottom:calc(26px + env(safe-area-inset-bottom));width:calc(100vw - 84px);padding:7px 9px}#pxHud:not(.res) li:not(.me):not(.lead):not(.cam){display:none}#pxHud:not(.res) .pxCap{display:none}#pxHud:not(.res) .pxSay{min-height:0;margin:2px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}#pxHud:not(.res) .pxBtns{margin-top:6px;gap:5px}#pxHud:not(.res) .pxBtns button{font-size:12px;min-height:40px;padding:3px 2px}#pxHud:not(.res) .pxBtns button.big{font-size:13px;min-height:42px}#pxHud.res{width:calc(100vw - 24px);max-height:62vh}}`;document.head.appendChild(st)}
+function pxHudEl(){pxCss();let h=$('pxHud');if(!h){h=document.createElement('div');h.id='pxHud';h.setAttribute('role','region');h.setAttribute('aria-label','Little Bluestem Star City Prix');document.body.appendChild(h);
+    h.addEventListener('click',e=>{const li=e.target.closest('li[data-i] button');if(li){pxFollow('one',+li.parentNode.dataset.i);return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+      if(a==='min'){h.classList.toggle('min');const m=h.classList.contains('min');b.textContent=m?'▴':'▾';b.setAttribute('aria-expanded',String(!m));b.setAttribute('aria-label',m?'Open race panel':'Minimize race panel')}
+      else if(a==='cheer')pxCheer();else if(a==='roll')pxRoll();else if(a==='cam')pxFollow(PXC.m==='all'?'me':PXC.m==='me'?'lead':'all');else if(a==='spd'){PX.spd=PX.spd===1?2:1;pxHudBtns()}else if(a==='skip'){PX.spd=30;pxHudBtns()}
+      else if(a==='end'||a==='done')pxEnd();else if(a==='again')pxStart();else if(a==='change'){pxEnd(true);const q=$('pxHud');if(q)q.remove();pxOpen()}else if(a==='share')pxShare(b)})}
+  return h}
+function pxHudBtns(){const h=$('pxHud');if(!h||PX.done||!PX.racers.length)return;const set=(a,t,on,off)=>{const b=h.querySelector(`[data-a=${a}]`);if(!b)return;if(b.textContent!==t)b.textContent=t;b.classList.toggle('on',!!on);b.disabled=!!off},f=pxWho(),me=PX.racers[PX.pick],go=PX.S.t>0;
+  set('cheer',PX.cT>0?'📣 '+Math.ceil(PX.cT):'📣 Cheer',false,PX.cT>0||!go||me.q.fin);set('roll',PX.mT>0?'🎲 '+Math.ceil(PX.mT):'🎲 Mix it up',false,PX.mT>0||!go||PX.S.n>=3);
+  set('cam','📍 '+(PXC.m==='all'?'Everyone':PXC.m==='lead'?'The leader':PXC.m==='fin'?'Finish line':f===me?'My racer':'The '+f.r.s),true);set('spd',PX.spd>=2?'⏩ 2× speed':'▶ 1× speed',PX.spd>=2);
+  for(const li of h.querySelectorAll('li[data-i]'))li.classList.toggle('cam',(PXC.m==='me'||PXC.m==='lead'||PXC.m==='one')&&f&&f.i===+li.dataset.i)}
+function pxHudRace(){const h=pxHudEl();h.classList.remove('min','res');h.innerHTML='<div class="pxTop">🏁 Star City Prix<span class="pxPct"></span><button class="pxIco" data-a="min" aria-label="Minimize race panel" aria-expanded="true">▾</button></div><div class="pxSay"></div><div class="pxCap"><span>Tap a racer to follow it</span><span>Chance to win</span></div><ol>'+
+   PX.racers.map(w=>`<li data-i="${w.i}" class="${w.i===PX.pick?'me':''}"><button aria-label="Follow the ${w.r.s}"><span class="pos"></span><span aria-hidden="true">${w.r.em}</span><span class="nm">${w.r.n}${w.i===PX.pick?' ★':''}<span class="nt"></span></span><span class="od"></span><span class="bar"><i style="background:${w.r.hue}"></i></span></button></li>`).join('')+
+   '</ol><div class="pxBtns"><button class="big" data-a="cheer"></button><button class="big" data-a="roll"></button><button data-a="cam" aria-label="Change who the camera follows"></button><button data-a="spd"></button><button data-a="skip" aria-label="Skip to the finish">⏭ Skip</button><button class="wide" data-a="end" style="min-height:34px">✕ End race</button></div>';pxHudBtns();pxHudTick(0)}
+function pxHudTick(el){const h=$('pxHud');if(!h||PX.done)return;const say=h.querySelector('.pxSay'),line=PX.say.replace(/^(Fox|Raccoon): /,(m,w)=>w==='Fox'?'🦊 ':'🦝 ');if(say&&say.textContent!==line)say.textContent=line;const ord=PX.ord||PX.racers,G=PX.goal,lead=ord[0],p=h.querySelector('.pxPct');if(p)p.textContent=el<3?'get ready':Math.round(100*lead.q.s/G)+'% of '+(G/1609).toFixed(1)+' mi';
+  ord.forEach((w,n)=>{const li=h.querySelector(`li[data-i="${w.i}"]`);if(!li)return;const q=w.q,o=PX.odds[w.i],was=PX.od0[w.i];li.style.order=n;li.classList.toggle('lead',n===0);li.querySelector('.pos').textContent=(n+1)+'.';li.querySelector('.bar i').style.width=(100*q.s/G).toFixed(1)+'%';
+    li.querySelector('.nt').textContent=q.fin?'':q.wait>0&&el>3?'starts in '+Math.ceil(q.wait)+' s':w.note||'';const d=li.querySelector('.od');d.textContent=q.fin?PXN[q.fin]:PX.S.n?'':pxPct(o);d.className='od'+(q.fin||PX.S.n?'':o>was+.04?' up':o<was-.04?' dn':'')});pxHudBtns()}
+function pxCount(el){let c=$('pxCount');const t=el<1?'3':el<2?'2':el<3?'1':el<4?'GO!':'';if(!t){if(c)c.remove();return}if(!c){pxCss();c=document.createElement('div');c.id='pxCount';c.setAttribute('aria-live','assertive');document.body.appendChild(c)}if(c.textContent!==t){c.textContent=t;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
+const pxOdd=v=>{const n=Math.round(100*v);return v<.01?'less than a 1% chance':`a${n===8||n===11||n===18||(n>79&&n<90)?'n':''} ${n}% chance`};
+function pxResults(){const P=PX.racers.slice().sort((a,b)=>a.q.fin-b.q.fin),me=PX.racers[PX.pick],pl=me.q.fin,win=P[0],h=pxHudEl(),lo=PX.low[win.i],gap=P[1].q.ft-win.q.ft;h.classList.remove('min');h.classList.add('res');PX.spd=1;for(const id of ['pxCount','pxToast'])if($(id))$(id).remove();
+  const head=pl===1?`🏆 Your ${me.r.s} won!`:`Your ${me.r.s} finished ${['','first','second','third','fourth','fifth','sixth'][pl]}`,left=(lo.left/1609).toFixed(1);
+  let tale=`The ${win.r.s} started with ${pxOdd(PX.od0[win.i])}`;if(lo.o<PX.od0[win.i]*.6&&lo.left>200)tale+=` and was down to ${lo.o<.01?'under 1%':Math.round(100*lo.o)+'%'} with ${left} miles to go`;tale+=gap<.45?'. It came down to a nose.':'.';
+  h.innerHTML='<div class="pxTop">🏁 Results<span>'+(PX.goal/1609).toFixed(1)+' mi</span></div><div class="pxHead" aria-live="polite">'+head+'</div><div class="pxSay" style="min-height:0">'+tale+'</div><div class="pxCap"><span></span><span>Chance at the start</span></div><ol>'+
+   P.map((w,i)=>`<li class="${w===me?'me':''}"><div><span class="pos">${['🥇','🥈','🥉','4.','5.','6.'][i]}</span><span aria-hidden="true">${w.r.em}</span><span class="nm">${w.r.n}${w===me?' ★':''}<span class="nt">${w.story}</span></span><span class="od">${pxPct(PX.od0[w.i])}</span></div></li>`).join('')+'</ol>'+pxChart()+
+   '<div class="pxBtns"><button class="pri big" data-a="again">↻ Race again</button><button class="big" data-a="share">📤 Share this</button><button class="big" data-a="change">Change the race</button><button class="big" data-a="done">Done</button></div>';
+  if(!fly){const [x,z,a]=pxAt(PX.goal);PXC.lt=null;PXC.m='fin'}}
+// how each one's chance moved, start to finish
+function pxChart(){const H=PX.hist;if(H.length<8||H[H.length-1].t<PX.racers.find(w=>w.q.fin===1).q.ft*.75)return ''; // skipped ahead: there is no story to draw
+  const T=H[H.length-1].t||1,W=320,Y=70,step=Math.max(1,Math.floor(H.length/70)),K=H.filter((q,i)=>i%step===0||i===H.length-1),win=PX.racers.find(w=>w.q.fin===1),L=PX.racers.slice().sort((a,b)=>(a.i===PX.pick)-(b.i===PX.pick));
+  return `<div class="pxChart"><div class="pxCap" style="padding:0 0 2px"><span>How the odds moved</span><span>top of the chart is 100%</span></div><svg viewBox="0 0 ${W} ${Y+4}" preserveAspectRatio="none" role="img" aria-label="Each racer's chance of winning from start to finish. The ${win.r.s} went from ${pxPct(PX.od0[win.i])} to first."><path d="M0 ${Y/2+2}H${W}" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>`+
+   L.map(w=>`<path d="M${K.map(q=>(q.t/T*W).toFixed(1)+' '+(2+Y*(1-q.o[w.i])).toFixed(1)).join('L')}L${W} ${w===win?2:Y+2}" fill="none" stroke="${w.r.hue}" stroke-width="${w.i===PX.pick?3:1.7}" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="${w.i===PX.pick||w===win?1:.65}"/>`).join('')+'</svg></div>'}
+async function pxShare(b){const me=PX.racers[PX.pick],pl=me.q.fin,url=location.origin+location.pathname+'#prix',text=pl===1?`My ${me.r.s} won the Star City Prix in Lincoln, Nebraska at ${pxPct(PX.od0[PX.pick])} odds.`:`My ${me.r.s} finished ${PXN[pl]} in the Star City Prix in Lincoln, Nebraska. Think you can pick a winner?`;
+  try{if(navigator.share&&mobile){await navigator.share({title:'The Little Bluestem Star City Prix',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+' '+url);b.textContent='✓ Copied, ready to paste'}catch(e){b.textContent='Copy the link: '+url}}
+// ---- the setup sheet. The chances come from practice races run on the spot with the settings shown
+function pxWxLine(){const w=pxWind(),md=pxMood(),o=wxNow();if(PX.wx==='calm')return 'No wind, no weather. Just legs, wings and fins.';if(PX.wx==='gusty')return `A 28 mph wind from the ${wnFace(PX.wd)}, gusting to 45.`+pxLegs();if(!o)return 'Live weather has not loaded, so this one runs in still air.';
+  const F=o.tC!=null?Math.round(o.tC*9/5+32)+'°':'';return `Right now: ${F}${F?', ':''}${w.ms<1?'calm':o.dir==null?wxWind(o):`wind from the ${wnFace(w.dir)} at ${Math.round(w.kmh*.6214)} mph${w.gk?', gusts '+Math.round(w.gk*.6214):''}`}.`+(w.ms>=1?pxLegs():'')+(md.say.length?' '+md.say.map((t,i)=>i?t:t.charAt(0).toUpperCase()+t.slice(1)).join(', and ')+'.':'')}
+function pxLegs(){if(!PX.course)return '';const C=pxCfg(),cut=PX.len==='sprint'?C.nc:Math.round(C.nc*(PX.rev?1-PX.course.jL/PX.course.L:PX.course.jL/PX.course.L)),avg=(a,b)=>{let s=0;for(let i=a;i<b;i++)s+=C.al[i];return s/Math.max(1,b-a)/Math.min(1.5,C.wind.ms/9||1)},say=v=>v>.35?'a tailwind':v<-.35?'a headwind':'a crosswind',J='on Jamaica North',M='on MoPac';
+  if(PX.len==='sprint')return ` That is ${say(avg(0,cut))} for the flyers.`;const a=say(avg(0,cut)),b=say(avg(cut,C.nc));return a===b?` That is ${a} most of the way.`:` That is ${a} ${PX.rev?M:J}, then ${b} ${PX.rev?J:M}.`}
+function pxHTML(){pxCss();const seg=(k,opts)=>'<div class="pxSeg" role="group">'+opts.map(([v,l])=>`<button data-px="${k}:${v}" class="${String(PX[k])===v?'on':''}" aria-pressed="${String(PX[k])===v}">${l}</button>`).join('')+'</div>',tg=(k,l)=>`<button data-px="${k}:tog" class="${PX[k]?'on':''}" aria-pressed="${PX[k]}">${l}</button>`,me=PX.pick<5?PX.R[PX.pick]:null;
+  const card=(i,em,n,t)=>`<button class="pxPick${PX.pick===i?' on':''}" data-px="pick:${i}" aria-pressed="${PX.pick===i}"><span class="em" aria-hidden="true">${em}</span><span><b>${n}</b><span class="tg">${t}</span></span><span class="pc" data-pc="${i}">${PX.sheetOdds&&PX.sheetOdds[i]!=null?pxPct(PX.sheetOdds[i]):''}</span></button>`;
+  return '<p style="margin-top:0">Nebraska\'s state animals race Lincoln\'s trails, and the camera rides along. The fox starts them, the raccoon waves them home, and the real weather gets a say.</p><div class="pxLab">Your racer, and its chance to win</div><div class="pxGrid">'+PX.R.slice(0,5).map((r,i)=>card(i,r.em,r.n,r.tag)).join('')+card(5,'❓','Mystery racer',PX.wild?'you find out at the start line':'tap to add a sixth')+'</div>'+
+   '<div class="pxLab">Mix it up</div><div class="pxSeg" role="group">'+tg('stag','Slow ones start first')+tg('rev','Run it backward')+'<button data-px="rand:1">🎲 Surprise me</button></div>'+
+   '<div class="pxLab">How much chaos?</div>'+seg('lvl',[['0','A little'],['1','Normal'],['2','Mayhem']])+'<p class="pxSm">Dust devils, geese, wrong turns, free kolaches and a giant volleyball can hit anyone, any time.</p>'+
+   '<div class="pxLab">Weather</div>'+seg('wx',[['real','Real, right now'],['calm','Calm'],['gusty','Windy']])+`<p class="pxSm" id="pxWx">${pxWxLine()}</p>`+
+   '<div class="pxLab">Course</div>'+seg('len',[['full','Full Prix, about 18 miles'],['sprint','Jamaica sprint, about 8']])+
+   `<button class="pxGo" data-px="go:1">Start the race with the ${me?me.s+' '+me.em:'mystery racer ❓'}</button><p class="pxSm" style="margin-top:8px">About two minutes, or one for the sprint. During the race you can cheer, roll the dice, switch cameras or skip ahead. Chances come from ${mobile?240:500} practice races your device just ran.</p>`}
+function pxSheet(){const b=$('gbody');if(!b||sheet!==PXS)return;const y=b.scrollTop,f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.px:null;b.innerHTML=pxHTML();b.scrollTop=y;if(f){const q=b.querySelector(`[data-px="${f}"]`);if(q)q.focus({preventScroll:true})}}
+async function pxOdds(){const id=++PX.oid;try{if(!await pxReady())return}catch(e){return}if(id!==PX.oid||sheet!==PXS)return;const w=$('pxWx');if(w)w.textContent=pxWxLine();const N=mobile?240:500,W=[0,0,0,0,0,0];let n=0;
+  const step=()=>{if(id!==PX.oid||sheet!==PXS)return;const t=Date.now();while(n<N&&Date.now()-t<14){const q=pxOne(pxNew(PX.wild?pxPick():-1));if(q)W[Math.min(5,q.ri)]++;n++}if(n>=60){PX.sheetOdds=W.map((v,i)=>i===5&&!PX.wild?null:v/n);for(const e of document.querySelectorAll('[data-pc]')){const o=PX.sheetOdds[+e.dataset.pc];e.textContent=o==null?'':pxPct(o)}}if(n<N)setTimeout(step,0)};step()}
+const PXS={title:'The Little Bluestem <i>Star City Prix</i>',tabs:['Race'],html:pxHTML,click:e=>{const b=e.target.closest('[data-px]');if(!b)return;const [k,v]=b.dataset.px.split(':');if(k==='go'){pxStart();return}
+  if(k==='pick'){PX.pick=+v;if(PX.pick===5)PX.wild=true;else if(PX.wild&&PX.pick<5&&b.classList.contains('on'))PX.wild=false}else if(k==='rand'){PX.stag=Math.random()<.5;PX.rev=Math.random()<.5;PX.wild=Math.random()<.7;PX.lvl=1+(Math.random()*2|0);PX.wx=Math.random()<.5?'real':'gusty';PX.wd=45*(Math.random()*8|0);PX.pick=Math.random()*(PX.wild?6:5)|0}
+  else if(v==='tog')PX[k]=!PX[k];else{PX[k]=k==='lvl'?+v:v;if(k==='wx'&&v==='gusty')PX.wd=45*(Math.random()*8|0)}
+  PX.sheetOdds=null;pxSheet();pxOdds()}};
+function pxOpen(){if(PX.on)pxEnd(true);{const h=$('pxHud');if(h)h.remove()}PX.sheetOdds=null;openSheet(PXS,0);pxOdds()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&PX.on)pxEnd()});
+
+
 // ---------- loop
 let dirty=true,lastF=0,fAvg=20,fN=0,perfStep=0;
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();for(const l of LM.trailLines||[])l.material.resolution.set(w,h);for(const m of LM.lineMats)m.resolution.set(w,h);layoutCard();dirty=true}
@@ -6529,7 +6843,7 @@ function frame(now){requestAnimationFrame(frame);
   {const dtp=Math.min(60,now-(frame.pt||now));frame.pt=now;if(panV){if(pan||fly||walk.on||ride)panV=null;else{shiftView(panV.x*dtp,panV.z*dtp);const k=Math.exp(-dtp/290);panV.x*=k;panV.z*=k;if(Math.hypot(panV.x,panV.z)*1000<camera.position.distanceTo(controls.target)*.03)panV=null}}
    else if(!fly&&!walk.on&&!ride){const t=controls.target;if(t.x<BX0||t.x>BX1||t.z<BZ0||t.z>BZ1)shiftView(0,0)}}
   if(prevR){const c=now-prevT;if(c<5000)frCost=frCost*.75+c*.25}prevT=now;prevR=false;stepFly(now);if(ride)stepRide(now);frameMore(now);if(walk.on){stepWalk(now);if(walk.mx||walk.mz||wkGo||Object.values(walk.keys).some(v=>v))dirty=true}else if(controls.update())dirty=true;
-  {const dtw=Math.min(.1,(now-(frame.t||now))/1000);frame.t=now;if(wxOn||liveOn){wetCheck(false);if(precip)stepPrecip(dtw)}if(wxOn){stepWind(dtw,now);stepStorm(dtw,now)}stepLife(dtw,now+simOff);zoomFlat(performance.now());viewHist();haloStep(performance.now())}
+  {const dtw=Math.min(.1,(now-(frame.t||now))/1000);frame.t=now;if(wxOn||liveOn){wetCheck(false);if(precip)stepPrecip(dtw)}if(wxOn){stepWind(dtw,now);stepStorm(dtw,now)}else if(PX.wn)stepWind(dtw,now);stepLife(dtw,now+simOff);zoomFlat(performance.now());viewHist();haloStep(performance.now())}
   if(!fly&&!walk.on){const t=controls.target,gy=hAt(t.x,t.z);if(t.y<gy-.5||t.y>gy+160){const d=(gy-t.y)*.25;t.y+=d;camera.position.y+=d;dirty=true}}
   if(!walk.on){const cy=hAt(camera.position.x,camera.position.z)+(ride?1.5:6);if(camera.position.y<cy){camera.position.y=cy;dirty=true}}
   fogFit();
@@ -6561,13 +6875,14 @@ function frame(now){requestAnimationFrame(frame);
   setupSax();
   if(location.protocol.startsWith('http')){loadWeather();loadWater();loadSightings()}
   requestAnimationFrame(frame);
-  window.__dbg=()=>JSON.stringify({pan:pan&&{rel:pan.rel,touch:pan.touch},fly:!!fly,ptrs:ptrs.size,walk:walk.on,ride:!!ride});window.__ready=true;window.__x={get H(){return H},get PL(){return PL},get CRASH(){return CRASH},crashOpen:()=>crashOpen(),plOpen:k=>plOpen(k),reset:()=>birdsEye(),bbOpen:k=>bbOpen(k),get MPP(){return MPP},get CS(){return CS},get LM(){return LM},get CTL(){return controls},redraw(){dirty=true},DOGR,MAM,dogFind,pxMesh,pxAnim,hAt,pxOpen,fmOpen,FM,chtTour,get CR(){return CR},hkSeasonsHTML,get HK(){return HK},ssOpen,SSG,devCard,capitolDeck,setTime,setWalk,topoOpen,TOPO,wrkOpen,GD,startTour,poke(){lastInput=performance.now()},get LL(){return lifeLabels},get CAM(){return camera},rainArm,rainDrop,RAIN,pick,get scene(){return scene},flyTo,camTo,pxLink,pxPath,PX,pxOpen,pxStart,CS,get lifeLabels(){return lifeLabels},langOpen,FSQ,fsqDbg:()=>[!!TR.X,TR.X?ybTrees(-2328,-6677,350).length:0,TR.X?ybTrees(-2328,-6677,800).length:0,FSQ.list.length],pick,scopeDive,zoomPoke:d=>{zoomT=performance.now();zoomDir=d},get flat(){return flat},budOpen,BUD,ecOpen,pvOpen,PV,lfOpen,MPP,tourMenu,flyThrough,uniOpen,uniMap,repShowX:(x,z)=>repShow(x,z),byShow,byAreas,byCount,BYD,ldLoadX:()=>ldLoad(),psQuad,frShow,get CHTX(){return CHT},CR,os:openSheet,cs:closeSheet,SKYCS,skyPreview,SKYEV,phShow,scopeStart,scopeLook,scopeTarget,setSky,SQR,SQRS,sqLoadAll,LM,chtTour,VBK,TR,setFall,U,camTo,flyTo,controls,get critters(){return critters},get bikers(){return bikers},setWindX:w=>setWind(w),rcShow,showB,LD,ldShow,ldAt,ldLoad,FR,frShow,LM,PL,plOpen,plShow,plOff,GR,grShow,grSet,SH,hoaShow,HOA,UP,upOpen,upShow,upArea,PS,PSS,psAreaHTML,psOpen,psArea,psCC,arOff,AR,fallView,TR,CHT,chtOpen,chtTour,INS,insOpen,insShow,insAt,get cam(){return camera},get ctl(){return controls},FV,fvPlay,cpaOpen,CPA,VPA,vpaLoad,cpaRefresh,radarClean,setRadar,crashOpen,crashNear,CRASH,CR,setCreatures,ydOpen,spotSheetDoc,t25Share,turnoutOpen,t25Line,valOpen,unlOpen,UNLM,finderApply,finderOpen,FIND,moneyMap,moneyGroupCard,reMap,SAX,spotOpen,moneyCard,growOpen,growSet,growClose,rainDrop,RAIN,GROW,setVotes,dmShow,dmCard,civicStack,civArm,setNative,openSheet,closeSheet,NUMS,NILS,HUSK,TAXS,reTour,setWalk,walkTap,walkToB,setFlights,setCreatures,setVB,councilCard,demoCard,setDemo,setWx,capitolMore,capitolDeck,wxDetail,rollOpen,rollClose,huskOpen,hkParse,hkAfter,HK,DM,CR,FLT,CIV,ROLL,labels,walk,LM,numStats,vbTally,resetAll,dlSet,setTraffic,flyTo,camTo,showB,bByName,bAt,streetNear,setTime,pick,H,S,DL,pickables,placeStorms,updateLabels,TR,treeCard,treePick,treeNear,rideRoute,bgNearest,bikeGraph,setRideMode,stopRide,get ride(){return ride},get sheet(){return sheet},setSky,NSKY,skyCard,skyTap,skyShift,devFest,FEST,festLabels,busNear,stopCard,busCard,BX,BUSS,stopNext,busState,BIRDSS,birdPool,birdYear,birdLook,intentCard,sgList,sgDraw,nowTap,safeCard,cityData,cdLoad,CD,CITYD,describeView,accSet,ACC,VBS,vbSeason,rollData,setFall,fallAmt,setLive,pulseCard,CORE,coreSet,trayDraw,CMPS,CMP,cmpDraw,cmpCorr,sleepy,SLEEP,RE,setRE,reCard,rentCard,FEED,setFeeds,feedText,CHS,chartsFor,BED,get fly(){return !!fly},get tour(){return tour},SALESS,saleRows,setLook,LOOK,showB:showB,trayItems,panOut,get trafOn(){return trafOn},get wxOn(){return wxOn},get liveOn(){return liveOn},get flocks(){return flocks},councilOpen,COUNCILS,FORKS,viewExit,MENUS,SG,CC,sowerWear,sowerCard,SWEAR,cardReopen,devCard,devBillLines,aboutCard,knobShow,knobSync,viewAngles,setView,SQ,sqPoke,sqMode,sqSpot,sqPts,sqWet,get sower(){return LM.sower}};window.__dl=(id,on)=>{dlSet(id,on);return dlOn.map(L=>L.id)};window.__dls=()=>[...DL.values()].map(L=>[L.id,L.def.k,L.n,L.on]);window.__biz=setBiz;window.__bizf=o=>{Object.assign(bizF,o);bizApply();bizRender();return [bizL.shown,bizL.local]};window.__code=setCode;window.__pulse=pulseCard;window.__around=aroundCard;window.__sheet=(n,t)=>openSheet(n==='tax'?TAXS:n==='lay'?LAYS:GUIDE,t);window.__paint=paintBuildings;window.__showB=showB;window.__reset=birdsEye;window.__solo=t=>dlTop&&dlSolo(dlTop,t);window.__hs=(h,a)=>{dlHS=h;if(a!==undefined)dlAL=a;dirty=true};window.__dbg={renderer,sun,scene,camera,controls};window.__go=(i)=>{fly=null;const d=list[i][1];camera.position.copy(d.p);controls.target.copy(d.t);controls.update();shadowDirty=true;dirty=true};window.__time=h=>{$('sunR').value=h;$('sunR').oninput({target:$('sunR')})};window.__live=setLive;window.__trail=name=>{const ti=H.tnames.indexOf(name);const w=LM.trails.findIndex(T=>T.tn===ti&&T.tc<3);if(w>=0){showTrail(w);return w}return -1};window.__ride=()=>ride?{s:ride.s,L:ride.L,v:ride.v}:null;window.__tap=(x,y)=>pick(x,y);window.__cam=(tx,tz,dist,az,el,ty)=>{fly=null;const d=camTo(tx,tz,dist,az,el,ty||0);camera.position.copy(d.p);controls.target.copy(d.t);controls.update();shadowDirty=true;dirty=true};window.__info=()=>{let v=0;scene.traverse(o=>{if(o.geometry&&o.geometry.attributes.position)v+=o.geometry.attributes.position.count*(o.isInstancedMesh?1:1)});return {verts:v,tris:renderer.info.render.triangles,calls:renderer.info.render.calls}};window.__wake=()=>{lastInput=performance.now()};window.__amb=v=>{ambOK=v;return v};window.__sim=(sec,step)=>{step=step||.05;let t=(frame.t||performance.now())+simOff;for(let q=0;q<sec;q+=step){t+=step*1000;simOff+=step*1000;lastInput=performance.now();stepLife(step,t)}dirty=true;return 1};window.__vb=setVB;window.__guide=setGuide;window.__pen=()=>zoo&&zoo.pen?[Math.round(zoo.pen.px),Math.round(zoo.pen.pz)]:null;window.__tl=name=>{const ti=H.tnames.indexOf(name),q=(H.tlabels||[]).find(l=>l[0]===ti);return q?[q[1],-q[2]]:null};window.__share=()=>({n:birdShare.length,src:shareSrc,top:birdShare.slice(0,3).map(q=>q.c+' '+pct(q.p/birdShare.tot))});window.__chips=()=>list.map(l=>l[0]);window.__prideR=v=>{if(v!==undefined)LM.prideR=v;return Math.round(LM.prideR||0)};window.__bikers=()=>bikers&&!bikers.none?{n:bikers.list.length,vis:bikers.m.visible,paths:new Set(bikers.list.map(q=>q.T)).size}:null;window.__traf=setTraffic;window.__sight=()=>({n:sightings.length,fail:sightFail,flocks:flocks.filter(f=>f.sg).map(f=>f.lb.t+' | '+f.lb.sub)});window.__loadSight=()=>{sightT=0;return loadSightings().then(()=>sightings.length)};window.__view=()=>{const v=viewAngles(),t=controls.target;return {x:Math.round(t.x),z:Math.round(t.z),d:Math.round(v.d),az:Math.round(v.az),el:Math.round(v.el),pan:!!pan,panV:!!panV}};window.__zoom=zoomBy;window.__g=(x,y)=>{const h=groundAt(x,y);return h?[Math.round(h.x),Math.round(h.z)]:null};window.__2d=set2D;window.__roofed=()=>LM.roofed;window.__lm=()=>({dev:LM.dev,statue:LM.cookStatue,zoo:H.zoo,dogs:(H.dogparks||[]).map(q=>q[3]),pid:S.b_p1?S.b_p1.length:0});window.__link=()=>[...$('clinks').children].map(a=>a.textContent+' -> '+a.href).join(' | ')||null;window.__perf=()=>({frCost:+frCost.toFixed(1),lblScale,perfStep});window.__pride=setPride;window.__life=()=>({flocks:flocks.map(f=>f.b[0]),birds:birdMesh?birdMesh.count:0,eaten:zoo?zoo.eaten:-1,lettuce:zoo?zoo.let.length:-1,dogs:dogs?dogs.list.length:0,sites:dogs?dogs.sites.length:0,month:birdMonth(),dev:devI});window.__wx=setWx;window.__demo=setDemo;window.__wxs=()=>({wx,alerts:alerts.length,wet:ovl?ovl.wet:null,radar:!!(ovl&&ovl.radar),precip,thunder,wind:windV?+windV.ms.toFixed(1):0,funnels:funnels.length,fail:wxFail,bolt:!!bolt,rain:!!(LM.rainL&&LM.rainL.visible),snow:!!(pPts&&pPts.visible)});window.__bg=()=>{const g=bikeGraph();return {nodes:g.NV,arcs:g.na,bikeEdges:g.nE,mi:+(g.total/1609.344).toFixed(1),islands:g.islands,linkMi:+(g.linkLen/1609.344).toFixed(1),links:g.links.length,bridges:g.nb,dead:g.dead,ms:g.ms}};window.__rideMode=setRideMode;window.__route=(x0,z0,x1,z1)=>{bikeGraph();const a=bgNearest(x0,z0,1e9,false),b=bgNearest(x1,z1,1e9,false);setPin(0,a);setPin(1,b);rideRoute(a,b);return $('cp').textContent};window.__allSim=()=>{const g=bikeGraph();const t0=performance.now();const R=newRide('all');R.u=bgNearest(controls.target.x,controls.target.z,1e9,true);R.cov=new Uint8Array(g.nE);let legs=0;for(;;){const P=allNext(R);if(!P)break;appendLeg(R,P);legs++}let un=0,unL=0;for(let e=0;e<g.nE;e++)if(!R.cov[e]){un++;unL+=g.eLen[e]}const mi=m=>+(m/1609.344).toFixed(1);return {legs,routeMi:mi(R.L),coveredMi:mi(R.cv[R.cv.length-1]),totalMi:mi(g.total),uncoveredEdges:un,uncoveredFt:Math.round(unL*3.281),newMi:mi(R.sm[0]),retraceMi:mi(R.sm[1]),linkMi:mi(R.sm[2]),bridgeMi:mi(R.sm[3]),turns:R.turns,ms:Math.round(performance.now()-t0),pts:R.pts.length/2}};window.__card=()=>$('card').style.display==='block'?$('ch').textContent+' | '+$('cp').textContent:null;window.__bus=()=>busState.length;window.__walk=setWalk;window.__w=walk;window.__fog=()=>!!scene.fog;
+  window.__dbg=()=>JSON.stringify({pan:pan&&{rel:pan.rel,touch:pan.touch},fly:!!fly,ptrs:ptrs.size,walk:walk.on,ride:!!ride});window.__ready=true;window.__x={get H(){return H},get PL(){return PL},get CRASH(){return CRASH},crashOpen:()=>crashOpen(),plOpen:k=>plOpen(k),reset:()=>birdsEye(),bbOpen:k=>bbOpen(k),get MPP(){return MPP},get CS(){return CS},get LM(){return LM},get CTL(){return controls},redraw(){dirty=true},DOGR,MAM,dogFind,pxMesh,pxAnim,hAt,pxOpen,fmOpen,FM,chtTour,get CR(){return CR},hkSeasonsHTML,get HK(){return HK},ssOpen,SSG,devCard,capitolDeck,setTime,setWalk,topoOpen,TOPO,wrkOpen,GD,startTour,poke(){lastInput=performance.now()},get LL(){return lifeLabels},get CAM(){return camera},rainArm,rainDrop,RAIN,pick,get scene(){return scene},flyTo,camTo,pxLink,pxPath,PX,PXC,pxOpen,pxStart,pxCfg,pxNew,pxTick,pxMix,pxOne,pxHear,pxCheer,pxRoll,pxFollow,CS,get lifeLabels(){return lifeLabels},langOpen,FSQ,fsqDbg:()=>[!!TR.X,TR.X?ybTrees(-2328,-6677,350).length:0,TR.X?ybTrees(-2328,-6677,800).length:0,FSQ.list.length],pick,scopeDive,zoomPoke:d=>{zoomT=performance.now();zoomDir=d},get flat(){return flat},budOpen,BUD,ecOpen,pvOpen,PV,lfOpen,MPP,tourMenu,flyThrough,uniOpen,uniMap,repShowX:(x,z)=>repShow(x,z),byShow,byAreas,byCount,BYD,ldLoadX:()=>ldLoad(),psQuad,frShow,get CHTX(){return CHT},CR,os:openSheet,cs:closeSheet,SKYCS,skyPreview,SKYEV,phShow,scopeStart,scopeLook,scopeTarget,setSky,SQR,SQRS,sqLoadAll,LM,chtTour,VBK,TR,setFall,U,camTo,flyTo,controls,get critters(){return critters},get bikers(){return bikers},setWindX:w=>setWind(w),WN,get windV(){return windV},rcShow,showB,LD,ldShow,ldAt,ldLoad,FR,frShow,LM,PL,plOpen,plShow,plOff,GR,grShow,grSet,SH,hoaShow,HOA,UP,upOpen,upShow,upArea,PS,PSS,psAreaHTML,psOpen,psArea,psCC,arOff,AR,fallView,TR,CHT,chtOpen,chtTour,INS,insOpen,insShow,insAt,get cam(){return camera},get ctl(){return controls},FV,fvPlay,cpaOpen,CPA,VPA,vpaLoad,cpaRefresh,radarClean,setRadar,crashOpen,crashNear,CRASH,CR,setCreatures,ydOpen,spotSheetDoc,t25Share,turnoutOpen,t25Line,valOpen,unlOpen,UNLM,finderApply,finderOpen,FIND,moneyMap,moneyGroupCard,reMap,SAX,spotOpen,moneyCard,growOpen,growSet,growClose,rainDrop,RAIN,GROW,setVotes,dmShow,dmCard,civicStack,civArm,setNative,openSheet,closeSheet,NUMS,NILS,HUSK,TAXS,reTour,setWalk,walkTap,walkToB,setFlights,setCreatures,setVB,councilCard,demoCard,setDemo,setWx,capitolMore,capitolDeck,wxDetail,rollOpen,rollClose,huskOpen,hkParse,hkAfter,HK,DM,CR,FLT,CIV,ROLL,labels,walk,LM,numStats,vbTally,resetAll,dlSet,setTraffic,flyTo,camTo,showB,bByName,bAt,streetNear,setTime,pick,H,S,DL,pickables,placeStorms,updateLabels,TR,treeCard,treePick,treeNear,rideRoute,bgNearest,bikeGraph,setRideMode,stopRide,get ride(){return ride},get sheet(){return sheet},setSky,NSKY,skyCard,skyTap,skyShift,devFest,FEST,festLabels,busNear,stopCard,busCard,BX,BUSS,stopNext,busState,BIRDSS,birdPool,birdYear,birdLook,intentCard,sgList,sgDraw,nowTap,safeCard,cityData,cdLoad,CD,CITYD,describeView,accSet,ACC,VBS,vbSeason,rollData,setFall,fallAmt,setLive,pulseCard,CORE,coreSet,trayDraw,CMPS,CMP,cmpDraw,cmpCorr,sleepy,SLEEP,RE,setRE,reCard,rentCard,FEED,setFeeds,feedText,CHS,chartsFor,BED,get fly(){return !!fly},get tour(){return tour},SALESS,saleRows,setLook,LOOK,showB:showB,trayItems,panOut,get trafOn(){return trafOn},get wxOn(){return wxOn},get liveOn(){return liveOn},get flocks(){return flocks},councilOpen,COUNCILS,FORKS,viewExit,MENUS,SG,CC,sowerWear,sowerCard,SWEAR,cardReopen,devCard,devBillLines,aboutCard,knobShow,knobSync,viewAngles,setView,SQ,sqPoke,sqMode,sqSpot,sqPts,sqWet,get sower(){return LM.sower}};window.__dl=(id,on)=>{dlSet(id,on);return dlOn.map(L=>L.id)};window.__dls=()=>[...DL.values()].map(L=>[L.id,L.def.k,L.n,L.on]);window.__biz=setBiz;window.__bizf=o=>{Object.assign(bizF,o);bizApply();bizRender();return [bizL.shown,bizL.local]};window.__code=setCode;window.__pulse=pulseCard;window.__around=aroundCard;window.__sheet=(n,t)=>openSheet(n==='tax'?TAXS:n==='lay'?LAYS:GUIDE,t);window.__paint=paintBuildings;window.__showB=showB;window.__reset=birdsEye;window.__solo=t=>dlTop&&dlSolo(dlTop,t);window.__hs=(h,a)=>{dlHS=h;if(a!==undefined)dlAL=a;dirty=true};window.__dbg={renderer,sun,scene,camera,controls};window.__go=(i)=>{fly=null;const d=list[i][1];camera.position.copy(d.p);controls.target.copy(d.t);controls.update();shadowDirty=true;dirty=true};window.__time=h=>{$('sunR').value=h;$('sunR').oninput({target:$('sunR')})};window.__live=setLive;window.__trail=name=>{const ti=H.tnames.indexOf(name);const w=LM.trails.findIndex(T=>T.tn===ti&&T.tc<3);if(w>=0){showTrail(w);return w}return -1};window.__ride=()=>ride?{s:ride.s,L:ride.L,v:ride.v}:null;window.__tap=(x,y)=>pick(x,y);window.__cam=(tx,tz,dist,az,el,ty)=>{fly=null;const d=camTo(tx,tz,dist,az,el,ty||0);camera.position.copy(d.p);controls.target.copy(d.t);controls.update();shadowDirty=true;dirty=true};window.__info=()=>{let v=0;scene.traverse(o=>{if(o.geometry&&o.geometry.attributes.position)v+=o.geometry.attributes.position.count*(o.isInstancedMesh?1:1)});return {verts:v,tris:renderer.info.render.triangles,calls:renderer.info.render.calls}};window.__wake=()=>{lastInput=performance.now()};window.__amb=v=>{ambOK=v;return v};window.__sim=(sec,step)=>{step=step||.05;let t=(frame.t||performance.now())+simOff;for(let q=0;q<sec;q+=step){t+=step*1000;simOff+=step*1000;lastInput=performance.now();stepLife(step,t)}dirty=true;return 1};window.__vb=setVB;window.__guide=setGuide;window.__pen=()=>zoo&&zoo.pen?[Math.round(zoo.pen.px),Math.round(zoo.pen.pz)]:null;window.__tl=name=>{const ti=H.tnames.indexOf(name),q=(H.tlabels||[]).find(l=>l[0]===ti);return q?[q[1],-q[2]]:null};window.__share=()=>({n:birdShare.length,src:shareSrc,top:birdShare.slice(0,3).map(q=>q.c+' '+pct(q.p/birdShare.tot))});window.__chips=()=>list.map(l=>l[0]);window.__prideR=v=>{if(v!==undefined)LM.prideR=v;return Math.round(LM.prideR||0)};window.__bikers=()=>bikers&&!bikers.none?{n:bikers.list.length,vis:bikers.m.visible,paths:new Set(bikers.list.map(q=>q.T)).size}:null;window.__traf=setTraffic;window.__sight=()=>({n:sightings.length,fail:sightFail,flocks:flocks.filter(f=>f.sg).map(f=>f.lb.t+' | '+f.lb.sub)});window.__loadSight=()=>{sightT=0;return loadSightings().then(()=>sightings.length)};window.__view=()=>{const v=viewAngles(),t=controls.target;return {x:Math.round(t.x),z:Math.round(t.z),d:Math.round(v.d),az:Math.round(v.az),el:Math.round(v.el),pan:!!pan,panV:!!panV}};window.__zoom=zoomBy;window.__g=(x,y)=>{const h=groundAt(x,y);return h?[Math.round(h.x),Math.round(h.z)]:null};window.__2d=set2D;window.__roofed=()=>LM.roofed;window.__lm=()=>({dev:LM.dev,statue:LM.cookStatue,zoo:H.zoo,dogs:(H.dogparks||[]).map(q=>q[3]),pid:S.b_p1?S.b_p1.length:0});window.__link=()=>[...$('clinks').children].map(a=>a.textContent+' -> '+a.href).join(' | ')||null;window.__perf=()=>({frCost:+frCost.toFixed(1),lblScale,perfStep});window.__pride=setPride;window.__life=()=>({flocks:flocks.map(f=>f.b[0]),birds:birdMesh?birdMesh.count:0,eaten:zoo?zoo.eaten:-1,lettuce:zoo?zoo.let.length:-1,dogs:dogs?dogs.list.length:0,sites:dogs?dogs.sites.length:0,month:birdMonth(),dev:devI});window.__wx=setWx;window.__demo=setDemo;window.__wxs=()=>({wx,alerts:alerts.length,wet:ovl?ovl.wet:null,radar:!!(ovl&&ovl.radar),precip,thunder,wind:windV?+windV.ms.toFixed(1):0,funnels:funnels.length,fail:wxFail,bolt:!!bolt,rain:!!(LM.rainL&&LM.rainL.visible),snow:!!(pPts&&pPts.visible)});window.__bg=()=>{const g=bikeGraph();return {nodes:g.NV,arcs:g.na,bikeEdges:g.nE,mi:+(g.total/1609.344).toFixed(1),islands:g.islands,linkMi:+(g.linkLen/1609.344).toFixed(1),links:g.links.length,bridges:g.nb,dead:g.dead,ms:g.ms}};window.__rideMode=setRideMode;window.__route=(x0,z0,x1,z1)=>{bikeGraph();const a=bgNearest(x0,z0,1e9,false),b=bgNearest(x1,z1,1e9,false);setPin(0,a);setPin(1,b);rideRoute(a,b);return $('cp').textContent};window.__allSim=()=>{const g=bikeGraph();const t0=performance.now();const R=newRide('all');R.u=bgNearest(controls.target.x,controls.target.z,1e9,true);R.cov=new Uint8Array(g.nE);let legs=0;for(;;){const P=allNext(R);if(!P)break;appendLeg(R,P);legs++}let un=0,unL=0;for(let e=0;e<g.nE;e++)if(!R.cov[e]){un++;unL+=g.eLen[e]}const mi=m=>+(m/1609.344).toFixed(1);return {legs,routeMi:mi(R.L),coveredMi:mi(R.cv[R.cv.length-1]),totalMi:mi(g.total),uncoveredEdges:un,uncoveredFt:Math.round(unL*3.281),newMi:mi(R.sm[0]),retraceMi:mi(R.sm[1]),linkMi:mi(R.sm[2]),bridgeMi:mi(R.sm[3]),turns:R.turns,ms:Math.round(performance.now()-t0),pts:R.pts.length/2}};window.__card=()=>$('card').style.display==='block'?$('ch').textContent+' | '+$('cp').textContent:null;window.__bus=()=>busState.length;window.__walk=setWalk;window.__w=walk;window.__fog=()=>!!scene.fog;
   const ld=$('load');if(ld){ld.style.opacity=0;setTimeout(()=>ld.remove(),700)}
   const want=list.find(l=>'#'+l[1].slug===location.hash);let shared=null;{const m=/^#v=(-?\d+),(-?\d+),(\d+),(-?\d+),(-?\d+)$/.exec(location.hash||'');if(m){const q=m.slice(1).map(Number);if(q[0]>=BX0&&q[0]<=BX1&&q[1]>=BZ0&&q[1]<=BZ1)shared=camTo(q[0],q[1],Math.min(24000,Math.max(45,q[2])),q[3],Math.min(89,Math.max(4,q[4])))}}
   // always open on the Capitol; only an explicit shared view (#v=...) starts somewhere else
   {const cap=list.find(l=>/capitol/i.test(l[0]))||list[1];if(!shared&&/^#[a-z0-9-]+$/.test(location.hash||'')&&want&&want!==cap){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}setTimeout(()=>flyTo(shared||cap[1],shared?2600:4200),900)}
   // a link ending in #bike opens straight into the bike layer, ready to ride everything
   {const h=location.hash;if(h==='#play')setTimeout(()=>{const s=hkVenue('Memorial Stadium');if(s)flyTo(camTo(s.x,s.z,900,120,32),2200);openSheet(NILS,0)},5600);if(h==='#unl')setTimeout(()=>unlOpen(0),5600);if(h==='#lead')setTimeout(()=>ldShow(),5600);if(h==='#potholes')setTimeout(()=>phShow(),5600);if(h==='#recycling')setTimeout(()=>rcShow(),5600);if(h==='#trees'||h==='#champions')setTimeout(()=>chtOpen(0),5600);if(h==='#insurance')setTimeout(()=>insOpen(0),5600);if(h==='#plans')setTimeout(()=>plOpen(0),5600);if(h==='#growth')setTimeout(()=>grShow(),5600);if(h==='#hoa')setTimeout(()=>hoaShow(),5600);if(h==='#safety')setTimeout(()=>psOpen(0),5600);if(h==='#uplnk'||h==='#fixit')setTimeout(()=>upOpen(0),5600);if(h==='#dollar')setTimeout(()=>ydOpen(0),5600);if(h==='#east')setTimeout(()=>{chipGo('UNL East Campus');unlOpen(2)},5600)}
+  if(location.hash==='#prix')setTimeout(()=>pxOpen(),5600);
   if(location.hash==='#bike')setTimeout(()=>{if(!rideMode)setRideMode(true)},5600);
 })();
 </script>
