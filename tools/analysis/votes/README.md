@@ -33,7 +33,7 @@ The 2023 and 2024 reports are not posted on the county's site. The Lancaster Cou
 - Lancaster County's totals for the top race match the state's certified canvass in 2012, 2014, 2016, 2018, 2020, 2022 and 2024. So do the president, both Senate seats and the House seat in 2024, and ten statewide questions from 2016 to 2024.
 - The 2025 and 2026 sums match the county's official final reports.
 - The 2022 and 2025 rows were worked out twice, the second time from scratch, and agree to within 0.3 points. Corrections to the paper are listed on the [verification page](https://starcitylincoln.org/verification.html).
-- The comparison of the mayor's race with party races, and the count of questions that went one way everywhere, were worked out a second time with separate code and came out the same.
+- The comparison of the mayor's race with party races, the count of questions that went one way everywhere, and the spring and November ballot counts were worked out again with separate code, the last time starting from the county's own reports, and came out the same.
 
 ## What cannot be remade here
 

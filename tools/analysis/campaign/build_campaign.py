@@ -31,7 +31,15 @@ race=lambda r:('Mayor' if 'MAYOR' in r[JK].upper() else 'City Council, '+('at la
 yr=lambda r:r['Expenditure Date'][-4:]
 tot=sum(num(r['Expenditure Amount']) for r in X)
 byk=collections.Counter();
-for r in X: byk[kind(r['Description'])]+=num(r['Expenditure Amount'])
+# When a filed item is changed, the state's file keeps the first entry, adds a negative entry that takes it back out, and adds the
+# corrected one. The negative entry has no description of its own, so it is sorted with the entry it cancels.
+PAYEE='Payee or Recipient or In-Kind Contributor Name';offset=lambda r:'OFFSET DUE TO' in r['Description'].upper()
+def kindof(r):
+    if not offset(r): return kind(r['Description'])
+    o=[q for q in X if not offset(q) and all(q[k]==r[k] for k in ('Filer Name','Expenditure Date',PAYEE)) and abs(num(q['Expenditure Amount'])+num(r['Expenditure Amount']))<.005]
+    assert o,r['Expenditure ID'];return kind(sorted(o,key=lambda q:q['Amended']!='Y')[0]['Description'])
+for r in X: byk[kindof(r)]+=num(r['Expenditure Amount'])
+assert abs(sum(byk.values())-tot)<.01 and all(v>0 for v in byk.values())
 grp=collections.defaultdict(list)
 for r in X: grp[r['Filer Name']].append(r)
 G=sorted(grp.items(),key=lambda q:-sum(num(r['Expenditure Amount']) for r in q[1]))
@@ -81,16 +89,31 @@ V25={k:sum(int(float(r['2025may_council_'+k] or 0)) for r in P25) for k in ('was
 ballots25=sum(int(float(r['2025may_ballots'] or 0)) for r in P25 if r['2025may_council_washington'])
 # What counts as spending: what the committee paid for, and goods and services given to it. Left out, because the money is already
 # counted or was not for the campaign: a vendor's own payments, bills and loans being repaid, office costs, gifts to charity and
-# bookkeeping entries. A record filed twice, once marked amended, is counted once.
+# bookkeeping entries. Every row is added up as filed, the negative entries included, so a changed item counts once.
+SPEND=('Campaign Expense','In-Kind Contribution (Exp)')
 def spent(f,y):
-    g=collections.defaultdict(list)
-    for r in E:
-        if r['Filer Name']==f and r['Expenditure Transaction Type'] in ('Campaign Expense','In-Kind Contribution (Exp)') and inrace(r['Expenditure Date'],y):
-            g[(r['Expenditure Transaction Type'],r['Expenditure Date'],r['Expenditure Amount'],r['Payee or Recipient or In-Kind Contributor Name'],r['Description'])].append(r['Amended'])
     c=collections.Counter()
-    for k,v in g.items():
-        n=1 if len(set(v))>1 else len(v);c['paid' if k[0]=='Campaign Expense' else 'given']+=num(k[2])*n;c['twice']+=num(k[2])*(len(v)-n)
+    for r in E:
+        if r['Filer Name']==f and r['Expenditure Transaction Type'] in SPEND and inrace(r['Expenditure Date'],y): c['paid' if r['Expenditure Transaction Type']=='Campaign Expense' else 'given']+=num(r['Expenditure Amount'])
     return c
+# An item can be on file twice: an outside group reports spending for a candidate, and the candidate's committee reports the same
+# amount, within a week, as a service given to it. It is counted once in the per-vote figures, in the committee's column.
+def both(f,tag,y):
+    given=collections.Counter();out=[]
+    for r in E:
+        if r['Filer Name']==f and r['Expenditure Transaction Type']=='In-Kind Contribution (Exp)': given[r['Expenditure Date']+'|'+r[PAYEE]]+=num(r['Expenditure Amount'])
+    for r in X:
+        if tag in norm(r['Candidate Name or Ballot Issue']) and r['Support Or Oppose'].upper()=='SUPPORT' and inrace(r['Expenditure Date'],y):
+            hit=[k for k,v in given.items() if abs(v-num(r['Expenditure Amount']))<.005 and abs((day(k[:10])-day(r['Expenditure Date'])).days)<=7]
+            if hit: out.append((r,hit[0][:10]))
+    return out
+# The same amount to the same payee more than once on one day, $5,000 or more, with changed items taken back out
+def repeats(f,y):
+    c=collections.Counter()
+    for r in E:
+        if r['Filer Name']==f and r['Expenditure Transaction Type'] in SPEND and inrace(r['Expenditure Date'],y):
+            a=num(r['Expenditure Amount']);c[(r[PAYEE],r['Expenditure Date'],abs(a))]+=1 if a>0 else -1
+    return [(k[2],n) for k,n in c.items() if n>1 and k[2]>=5000]
 def outside(tag,y):
     c=collections.Counter()
     for r in X:
@@ -111,17 +134,18 @@ for name,y,seats,L in RACES:
     q=[]
     for cn,f,tag in L:
         v=V23[cn] if y==2023 else V25[tag.lower()];sp=spent(f,y) if f else collections.Counter();fo,ag=outside(tag,y)
-        q.append(dict(race=name,year=y,name=cn,committee=T(f) if f else '',votes=v,paid=sp['paid'],given=sp['given'],twice=sp['twice'],own=sp['paid']+sp['given'],fo=fo,ag=ag,rec=raised(f,y) if f else None))
+        tw=both(f,tag,y) if f else [];rp=repeats(f,y) if f else []
+        q.append(dict(race=name,year=y,name=cn,committee=T(f) if f else '',votes=v,paid=sp['paid'],given=sp['given'],own=sp['paid']+sp['given'],fo=fo,ag=ag,both=sum(num(r['Expenditure Amount']) for r,_ in tw),bothrows=tw,rep=rp,rec=raised(f,y) if f else None))
     q.sort(key=lambda c:-c['votes'])
     for i,c in enumerate(q):
-        c['won']=i<seats;c['help']=c['fo']+(q[1-i]['ag'] if len(q)==2 else 0)
-    R.append(dict(name=name,year=y,seats=seats,c=q,money=sum(c['own']+c['fo']+c['ag'] for c in q),votes=sum(c['votes'] for c in q)))
+        c['won']=i<seats;c['help']=c['fo']-c['both']+(q[1-i]['ag'] if len(q)==2 else 0)
+    R.append(dict(name=name,year=y,seats=seats,c=q,money=sum(c['own']+c['fo']+c['ag']-c['both'] for c in q),votes=sum(c['votes'] for c in q)))
 M=R[0];mb,mg=M['c'];big=R[-1];pv=lambda a,b:f'${a/b:,.2f}';pd=lambda a,b:f'${a/b:,.0f}'
 assert all(c['fo']+c['ag']==0 or c['committee'] for r in R for c in r['c']) and abs(sum(c['fo']+c['ag'] for r in R for c in r['c'])-tot)<1
 with open(os.path.join(PUB,'city_campaign_money_2023_2025.csv'),'w',newline='',encoding='utf-8') as f:
-    w=csv.writer(f);w.writerow(['race','candidate','elected','votes','committee','committee_paid','goods_and_services_given','committee_spent','outside_for','outside_against','raised_for_this_race','raised_outside_these_dates'])
+    w=csv.writer(f);w.writerow(['race','candidate','elected','votes','committee','committee_paid','goods_and_services_given','committee_spent','outside_for','outside_against','in_both_committee_spent_and_outside_for','raised_for_this_race','raised_outside_these_dates'])
     for r in R:
-        for c in r['c']: w.writerow([r['name'],c['name'],'yes' if c['won'] else 'no',c['votes'],c['committee']]+([round(c['paid']),round(c['given']),round(c['own'])] if c['committee'] else ['','',''])+[round(c['fo']),round(c['ag'])]+([round(c['rec']['t']),round(c['rec']['other'])] if c['committee'] else ['','']))
+        for c in r['c']: w.writerow([r['name'],c['name'],'yes' if c['won'] else 'no',c['votes'],c['committee']]+([round(c['paid']),round(c['given']),round(c['own'])] if c['committee'] else ['','',''])+[round(c['fo']),round(c['ag']),round(c['both'])]+([round(c['rec']['t']),round(c['rec']['other'])] if c['committee'] else ['','']))
 # bars are plain page elements, so they stay readable on a phone
 top=max(r['money']/r['votes'] for r in R)
 bars=''.join(f'<div style="display:grid;grid-template-columns:minmax(118px,30%) 1fr;gap:10px;align-items:center;margin:7px 0"><span>{esc(r["name"])}</span><span style="display:flex;align-items:center;gap:8px"><i style="display:block;height:18px;background:#2b303b;width:{r["money"]/r["votes"]/top*78:.1f}%"></i><b>{pd(r["money"],r["votes"])}</b></span></div>' for r in sorted(R,key=lambda r:-r['money']/r['votes']))
@@ -146,15 +170,57 @@ def cash(f):
     o=sum(num(r['Expenditure Amount']) for r in E if r['Filer Name']==f and r['Expenditure Transaction Type'] not in ('Third Party Expenditure','Debt Payment','In-Kind Contribution (Exp)','Miscellaneous Expenses','Pledge Forgiveness Granted'))
     return i-o
 files={cn:f for _,_,_,L in RACES for cn,f,_ in L if f}
-bal={c['name']:cash(files[c['name']])+c['twice'] for r in R for c in r['c'] if c['committee']}
+bal={c['name']:cash(files[c['name']]) for r in R for c in r['c'] if c['committee']}
 short={k:-v for k,v in bal.items() if v<-1};votes={c['name']:c['votes'] for r in R for c in r['c']};worst=max(short[k]/votes[k] for k in short)
 WORDS=('none','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen')
 print('cash in less cash out',{k:round(v) for k,v in bal.items()},'worst per vote',round(worst,2))
 # the same count up to the date of the first 2023 filing, which reporters added up at the time
 feb={f:sum(num(r['Expenditure Amount']) for r in E if r['Filer Name']==f and r['Expenditure Transaction Type'] in ('Campaign Expense','In-Kind Contribution (Exp)') and day(r['Expenditure Date'])<=datetime.date(2023,2,28)) for f in ('SUZANNE GEIST FOR MAYOR','LEIRION FOR LINCOLN MAYOR')}
-twice=[c for r in R for c in r['c'] if c['twice']];shoe=next(c for c in big['c'] if 'Shoecraft' in c['name'])
-top2=sorted(big['c'],key=lambda c:-(c['own']+c['fo']))[:2]
-assert len(twice)==1 and shoe['name']==big['c'][4]['name'] and {c['name'] for c in top2}=={big['c'][1]['name'],big['c'][4]['name']} and (top2[1]['own']+top2[1]['fo'])>1.25*sorted(c['own']+c['fo'] for c in big['c'])[-3] and abs(top2[0]['own']+top2[0]['fo']-top2[1]['own']-top2[1]['fo'])<5000 and all(r['c'][0]['own']>r['c'][1]['own'] for r in R[1:5]) and mg['own']+mg['help']>mb['own']+mb['help']
+febr={f:sum(num(r['Receipt Amount']) for r in C if r['Filer Name']==f and r['Receipt Transaction/Contribution Type']!='Pledge' and day(r['Receipt Date'])<=datetime.date(2023,2,28)) for f in feb}
+shoe=next(c for c in big['c'] if 'Shoecraft' in c['name']);byfo=sorted((c for c in big['c'] if c['committee']),key=lambda c:-(c['own']+c['fo']))
+assert shoe['name']==big['c'][4]['name']==byfo[0]['name'] and byfo[3]['name']==big['c'][0]['name'] and all(r['c'][0]['own']>r['c'][1]['own'] for r in R[1:5]) and mg['own']+mg['help']>mb['own']+mb['help']
+# every changed item in these committees must have its offsetting entry, or adding up the rows as filed would count it twice
+mine=[r for r in E if r['Filer Name'] in files.values()];kk=lambda r:(r['Filer Name'],r['Expenditure Transaction Type'],r[PAYEE],round(abs(num(r['Expenditure Amount'])),2))
+assert not collections.Counter(kk(r) for r in mine if r['Amended']=='Y')-collections.Counter(kk(r) for r in mine if offset(r)) and all(num(r['Expenditure Amount'])<0 for r in mine if offset(r)) and not [r for r in mine if num(r['Expenditure Amount'])<0 and not offset(r)]
+# the one item on file twice, and what was spent against the winner of the mayor's race before the April 4, 2023 primary
+tw=[(c,r,d) for r_ in R for c in r_['c'] for r,d in c['bothrows']]
+assert len(tw)==1 and tw[0][0] is mb and tw[0][2]==tw[0][1]['Expenditure Date'] and 'PHONE BANK' in tw[0][1]['Description'].upper()
+twg,twa=T(tw[0][1]['Filer Name']),num(tw[0][1]['Expenditure Amount'])
+early=sum(num(r['Expenditure Amount']) for r in X if 'GAYLOR BAIRD' in norm(r['Candidate Name or Ballot Issue']) and r['Support Or Oppose'].upper()=='OPPOSE' and day(r['Expenditure Date'])<=datetime.date(2023,4,4))
+assert 0<early<mb['ag']
+# an entry cancelled more often than it was filed: one is known, and it is left as the state's file has it
+pos=collections.Counter((kk(r),r['Expenditure Date']) for r in mine if not offset(r));neg=collections.Counter((kk(r),r['Expenditure Date']) for r in mine if offset(r))
+extra=[(k,neg[k]-pos[k]) for k in neg if neg[k]>pos[k]]
+assert len(extra)==1 and extra[0][1]==1 and extra[0][0][0][0]==files[mb['name']]
+# committees that both paid a party organization and reported goods or services given by it, and what that party reported spending on the two largest
+def party(f,y):
+    c=collections.defaultdict(lambda:[0,0])
+    for r in E:
+        if r['Filer Name']==f and r['Expenditure Transaction Type'] in SPEND and inrace(r['Expenditure Date'],y) and 'PARTY' in r[PAYEE].upper(): c[r[PAYEE].upper()][r['Expenditure Transaction Type']!='Campaign Expense']+=num(r['Expenditure Amount'])
+    return {k:v for k,v in c.items() if v[0]>.005 and v[1]>.005}
+pty={c['name']:party(files[c['name']],r['year']) for r in R for c in r['c'] if c['committee']};pty={k:v for k,v in pty.items() if v}
+def theirs(cn,y):
+    (pn,(paid,given)),=pty[cn].items()
+    return pn,paid+given,sum(num(r['Expenditure Amount']) for r in E if r['Filer Name']==pn and r['Expenditure Transaction Type']=='In-Kind Expenditure' and r[PAYEE].upper()==files[cn] and inrace(r['Expenditure Date'],y))
+big2=sorted(pty,key=lambda k:-sum(v[1] for v in pty[k].values()))[:2];pc=[theirs(k,2023) for k in big2]
+assert len(pty)==7 and big2==[mb['name'],'James Michael Bowers'] and pc[0][0]==pc[1][0]=='NEBRASKA DEMOCRATIC PARTY' and all(.8<a/b<1.25 for _,a,b in pc)
+print('paid a party and given by it',{k:{p:[round(x) for x in v] for p,v in d.items()} for k,d in pty.items()},'| the party on its side',[(k,round(a),round(b)) for k,(_,a,b) in zip(big2,pc)],'| cancelled once too often',extra)
+# payments that repeat on one day
+rp=[c for r in R for c in r['c'] if c.get('rep')]
+assert [c['name'] for c in rp]==['Brodey B. Weber','Sandra J. Washington','Tom Beckius'] and all(len(c['rep'])==1 and c['rep'][0][1]==2 for c in rp) and rp[1]['rep']==rp[2]['rep']
+cents=sorted(100*c['rep'][0][0]/c['votes'] for c in rp)
+# what the groups spent on themselves in a year when they spent in these races
+adm=[]
+for g,rs in G:
+    for y in sorted({yr(r) for r in rs}):
+        a=sum(num(r['Expenditure Amount']) for r in E if r['Filer Name']==g and r['Expenditure Transaction Type']=='Administrative Expenses' and r['Expenditure Date'][-4:]==y)
+        ie=sum(num(r['Expenditure Amount']) for r in E if r['Filer Name']==g and r['Expenditure Transaction Type']=='Independent Expenditure' and r['Expenditure Date'][-4:]==y)
+        if a>0: adm.append(dict(g=T(g),y=y,a=a,share=sum(num(r['Expenditure Amount']) for r in rs if yr(r)==y)/ie))
+adm.sort(key=lambda q:-q['a'])
+assert [(q['g'],q['y']) for q in adm]==[('Together Nebraska','2023'),('Onward Lincoln','2025'),('Lincoln Independent Business Association PAC','2023')] and abs(adm[0]['share']-1)<1e-9 and .45<adm[1]['share']<.55
+print('on file twice',twg,twa,'| against the winner by the primary',round(early),'| repeats',[(c['name'],c['rep']) for c in rp],'| admin',[(q['g'],q['y'],round(q['a']),round(q['share'],2)) for q in adm],'| receipts through Feb 28 2023',{k:round(v) for k,v in febr.items()})
+forgiven=sum(num(r['Receipt Amount']) for r in C if r['Filer Name']=='ELINA NEWMAN FOR CITY COUNCIL' and r['Receipt Transaction/Contribution Type']=='Debt Forgiveness' and day(r['Receipt Date'])>datetime.date(2023,6,30))
+assert 7000<forgiven<9000
 asof='November 21, 2026';updated=sys.argv[3] if len(sys.argv)>3 else 'December 23, 2026'
 body=f'''<main>
 <h1>Who Paid for Lincoln's City Campaigns</h1>
@@ -178,9 +244,9 @@ body=f'''<main>
 <p>A group's donors paid for everything the group did, across the state and across several years. No filing ties a particular donor to a particular mailer or ad. Read these lists as who stood behind each group, not as who paid for a specific message. Names are spelled as the state's files spell them, so one person can appear on two lines.</p>
 {''.join(sec2)}
 <h2>The candidates' own committees</h2>
-<p>This is what each candidate on the May 2023 and May 2025 general election ballots raised through a committee of their own. A committee can last through several races, so only the two years ending June 30 after the election are counted, and what it took in at other times is in the last column. Loans and donated goods and services are included.</p>
+<p>This is what each candidate on the May 2023 and May 2025 general election ballots raised through a committee of their own. A committee can last through several races, so only the two years ending June 30 after the election are counted, and what it took in at other times is in the last column. Loans and donated goods and services are included. Candidates are named here as on the ballot. The table above spells them as the state's files do, so Tom Beckius is Thomas Beckius there.</p>
 {rtable()}
-<p>The last column matters most for two people. Leirion Gaylor Baird's committee took in {money(mb['rec']['other'])} outside the two years counted for the 2023 race, most of it from 2024 on. Stan Parker ran for mayor in 2023 and for council in 2025 with the same committee, and only the 2025 race is shown here.</p>
+<p>The last column matters most for two people. Leirion Gaylor Baird's committee took in {money(mb['rec']['other'])} outside the two years counted for the 2023 race, most of it from 2024 on. Stan Parker ran for mayor in 2023 and for council in 2025 with the same committee, and only the 2025 race is shown here. For Elina Newman the column includes {money(forgiven)} of debt forgiven after the 2023 election.</p>
 <p>Shares may not add to 100% because of rounding. The three columns for place also leave out gifts with no address on file, such as donors of $250 or less.</p>
 <h2>What each vote cost</h2>
 <p>Dollars per vote is the money in a race divided by the votes. Counting the candidates' own committees and every outside group, the 2023 mayor's race came to {pv(M['money'],M['votes'])} for each vote cast for the two finalists.</p>
@@ -188,15 +254,17 @@ body=f'''<main>
 <p>All the money in each race, divided by the votes for its candidates. In the 2025 council race each voter could choose three people, so it also comes to about {pd(big['money'],ballots25)} for each ballot cast in the city's precincts.</p>
 <h3>Races between two people</h3>
 {vtable(R[:5],'Per vote, with outside money')}
-<p>Outside money that helped is what outside groups spent for that candidate, plus what they spent against the opponent.</p>
+<p>Outside money that helped is what outside groups spent for that candidate, plus what they spent against the opponent. One item is on file twice. {esc(twg)} reported {money(twa)} for phone banks as its own spending for {esc(mb['name'])}, and her committee reported the same amount on the same day as a service given to it. It is counted once here, in her committee's column.</p>
+<p>Of the {money(mb['ag'])} spent against {esc(mb['name'])}, {money(early)} was spent by the April 4 primary, when Stan Parker was also on the ballot. All of it is credited here to {esc(mg['name'])}, the other finalist.</p>
 <h3>Council at large, six people for three seats</h3>
 {vtable([big],'Per vote, with outside money')}
 <p>Here outside money that helped is only what was spent for that candidate. The {money(shoe['ag'])} spent against Jerry Shoecraft cannot be credited to any one of the others. It is counted in the race's total and in no candidate's row.</p>
 <h3>How to read these numbers</h3>
 <ul>
 <li><strong>It is an average, not a price.</strong> It does not mean a vote was bought, and it does not say what one more vote would have cost. Many people would have voted the same way with no campaign at all.</li>
+<li><strong>The money is for the whole campaign.</strong> It covers the two years ending June 30 after the election, so the April primary is included. The votes are from the May general election alone. People who ran only in a primary are not counted.</li>
 <li><strong>A losing campaign looks more expensive,</strong> because its money is divided by fewer votes.</li>
-<li><strong>Money and winning did not always go together.</strong> In the mayor's race the candidate with more money behind her lost. In all four council districts the candidate whose committee spent more won. In 2025 the two candidates with the most money behind them, about {money(round(min(c['own']+c['fo'] for c in top2),-3))} each, finished second and fifth of six. Six races are too few to show what money does.</li>
+<li><strong>Money and winning did not always go together.</strong> In the mayor's race the candidate with more money behind her lost. In all four council districts the candidate whose committee spent more won. In 2025 the candidate with the most money behind him, about {money(round(byfo[0]['own']+byfo[0]['fo'],-3))}, finished fifth of six, and the candidate with the most votes ranked fourth in money. Six races are too few to show what money does.</li>
 <li><strong>The cost of one more voter is a different question,</strong> and researchers answer it with field experiments. A <a href="https://www.philanthropy.com/article/cost-of-door-to-door-canvassing-is-19-per-vote-research-finds/" rel="noopener">2004 summary of that work</a> put knocking on doors at about $19 for each added vote, with canvassers paid $16 an hour.</li>
 <li><strong>It cannot be worked out by precinct.</strong> The filings do not say where the money was aimed. The <a href="votes.html">votes paper</a> has the results by precinct.</li>
 </ul>
@@ -212,12 +280,15 @@ body=f'''<main>
 <li><strong>Source.</strong> Nebraska Accountability and Disclosure Commission bulk data: Contributions and Loans, and Expenditures, for 2022 through 2026, downloaded {asof}. {len(E):,} expenditure records and {len(C):,} receipt records after removing repeated record IDs across the yearly files. A few records have a stray quote mark inside a name or an address. This script keeps them. A stricter reader drops 21, which would take $304 from one committee's receipts here and change nothing else.</li>
 <li><strong>Which races.</strong> Records whose office field reads "Lincoln - Mayor" or "Lincoln - City Council", and whose type is Independent Expenditure. The office label is the state's own.</li>
 <li><strong>Candidates' committees.</strong> Matched by hand to everyone on the May 2023 and May 2025 general election ballots, from the candidate names in the state's files. People who ran only in an April primary are not shown. Taylor Wyatt's committee is registered as Wyatt for Nebraska; all of its filings are from 2023 on, and it is counted for the council race.</li>
-<li><strong>What counts as a committee's spending.</strong> What it paid for, plus goods and services given to it. Left out are a vendor's own payments, which repeat a payment already counted, and repaid bills and loans, office costs, gifts to charity and bookkeeping entries. One {money(twice[0]['twice'])} payment in {esc(twice[0]['name'])}'s filings appears twice, once marked amended, and is counted once.</li>
-<li><strong>How the spending was checked.</strong> A committee cannot pay out more than it takes in, so cash in and cash out were compared for all {WORDS[len(bal)]}. In {WORDS[len(bal)-len(short)]}, cash in covers it. In {WORDS[len(short)]}, cash out is higher by {money(min(short.values()))} to {money(max(short.values()))}. Money on hand before these files begin, bills not yet paid and a payment entered twice can each cause that. None of it would move a per-vote figure by more than about ${worst:.2f}. Counted the same way, spending through February 28, 2023 comes to {money(feb['SUZANNE GEIST FOR MAYOR'])} for Suzanne Geist and {money(feb['LEIRION FOR LINCOLN MAYOR'])} for Leirion Gaylor Baird. That March <a href="https://www.1011now.com/2023/03/20/mudslinging-money-spent-closer-look-mayors-race/" rel="noopener">10/11 News</a> reported nearly $742,000 and $189,000 from the state's filings.</li>
+<li><strong>What counts as a committee's spending.</strong> What it paid for, plus goods and services given to it. Left out are a vendor's own payments, which repeat a payment already counted, and repaid bills and loans, office costs, gifts to charity and bookkeeping entries. When a filing is changed, the state's file keeps the first entry, adds a negative entry that cancels it and adds the corrected one. All of them are added up, so a changed item counts once.</li>
+<li><strong>One item reported two ways.</strong> When an outside group reports spending for a candidate and that candidate's committee reports the same amount, within a week, as a service given to it, the per-vote figures count it once. There is one such item, the {money(twa)} described above. The spreadsheet has a column for it.</li>
+<li><strong>What a group spent on itself.</strong> Only spending that a group reported for or against a named candidate is counted. Three groups also reported administrative expenses in the same year, such as research, consulting and polling, which the filings do not tie to a race: {esc(adm[0]['g'])} {money(adm[0]['a'])} in {adm[0]['y']}, {esc(adm[1]['g'])} {money(adm[1]['a'])} in {adm[1]['y']} and {esc(adm[2]['g'])} {money(adm[2]['a'])} in {adm[2]['y']}. The mayor's race was the only race {esc(adm[0]['g'])} reported spending on in {adm[0]['y']}; adding its administrative expenses would raise that race by about {pv(adm[0]['a'],M['votes'])} a vote. About half of {esc(adm[1]['g'])}'s independent spending in {adm[1]['y']} was in the council race.</li>
+<li><strong>How the spending was checked.</strong> A committee cannot pay out more than it takes in, so cash in and cash out were compared for all {WORDS[len(bal)]}. In {WORDS[len(bal)-len(short)]}, cash in covers it. In {WORDS[len(short)]}, cash out is higher by {money(min(short.values()))} to {money(max(short.values()))}. Money on hand before these files begin, bills not yet paid or later forgiven, and a payment entered twice can each cause that. None of it would move a per-vote figure by more than about ${worst:.2f}. Counted the same way, spending through February 28, 2023 comes to {money(feb['SUZANNE GEIST FOR MAYOR'])} for Suzanne Geist and {money(feb['LEIRION FOR LINCOLN MAYOR'])} for Leirion Gaylor Baird. That March <a href="https://www.1011now.com/2023/03/20/mudslinging-money-spent-closer-look-mayors-race/" rel="noopener">10/11 News</a> reported nearly $742,000 and $189,000 from the state's filings. Money raised does not match as closely. The same report gave $1.1 million and $820,000, and receipts dated through February 28, 2023 in these files come to {money(febr['SUZANNE GEIST FOR MAYOR'])} and {money(febr['LEIRION FOR LINCOLN MAYOR'])}. The second is about {money(round(820000-febr['LEIRION FOR LINCOLN MAYOR'],-3))} below the reported figure, and that gap was not resolved. Money raised before these files begin would not be in them.</li>
 <li><strong>Votes.</strong> For 2023, the totals in the Election Commissioner's Results by Precinct. For 2025, the official precinct results added up. Both are in the project's repository.</li>
 <li><strong>What it bought.</strong> Sorted by keywords in each record's description (mail, postage, print; TV, radio, digital). A record that says only "advertising" is counted as advertising with no kind stated.</li>
 <li><strong>Geography.</strong> Lincoln means a Nebraska address with a ZIP code starting 685. Donors of $250 or less are reported as a lump with no address.</li>
-<li><strong>Not checked against paper filings.</strong> Amended filings are included as the state's file holds them. Two pairs of outside spending records share the same date, amount and payee and were kept as filed.</li>
+<li><strong>Not checked against paper filings.</strong> Amended filings are included as the state's file holds them. Two pairs of outside spending records share the same date, amount and payee and were kept as filed. So were payments that repeat on one day in three committees' filings: {money(rp[0]['rep'][0][0])} twice to one vendor for {esc(rp[0]['name'])}, and {money(rp[1]['rep'][0][0])} twice for {esc(rp[1]['name'])} and for {esc(rp[2]['name'])}. Those may be two mailings or one payment entered twice. Counted once, those three per-vote figures would be {cents[0]:.0f} to {cents[-1]:.0f} cents lower. One deleted {money(extra[0][0][0][3])} entry in {esc(mb['name'])}'s filings is cancelled twice in the state's file and was left that way.</li>
+<li><strong>Committees and parties.</strong> {WORDS[len(pty)].capitalize()} committees both paid a party organization and reported goods or services given by it, and both are counted as filed. The party's own filings give a check on the two largest. The {esc(T(pc[0][0]))} reported spending {money(pc[0][2])} on {esc(big2[0])}'s campaign and {money(pc[1][2])} on {esc(big2[1])}'s. Counted here as paid to the party or given by it are {money(pc[0][1])} and {money(pc[1][1])}.</li>
 <li><strong>What this cannot show.</strong> Spending that was never reported, spending described as education and not as support or opposition, federal races, and the donors behind organizations that are not required to list them.</li>
 <li><strong>Names.</strong> Campaign donors and filers are public record under Nebraska law. They appear here only as the state publishes them. If a record here is wrong, report it on the project's <a href="https://github.com/RobotWhiteBread/STARCITY/issues" rel="noopener">issues page</a> and it will be checked against the state's file and corrected.</li>
 </ul>

@@ -137,7 +137,7 @@ for name, a, b, c, d in PAIRS:
     x = [(share(k, a, b, 40), share(k, c, d, 40)) for k in A if lincoln(k)]
     x = [(u, v) for u, v in x if u is not None and v is not None]
     g = [100 * abs(u - v) for u, v in x]
-    OUT['beside'].append(dict(name=name, n=len(g), within=sum(v <= 5 for v in g), gap=round(mean(g) + 1e-9, 1), rank=round(spearman([u for u, v in x], [v for u, v in x]), 2)))
+    OUT['beside'].append(dict(name=name, n=len(g), within=sum(v <= 5 for v in g), gap=round(mean(g) + 1e-9, 1), signed=round(100 * mean([u - v for u, v in x]), 1), rank=round(spearman([u for u, v in x], [v for u, v in x]), 2)))
     print(' ', OUT['beside'][-1])
 
 # Questions since 2022 that went the same way in every precinct of this table, the campus precinct included. The table leaves out one precinct with
@@ -169,7 +169,7 @@ for name, c in TURN:
     q = [pc(mean([s[k] for k in g])) for g in quarters(s)]
     city = [sum(num(V[k][c + x]) for k in t) for x in ('_ballots', '_registered')]
     campus = V['03D00']
-    e = dict(name=name, n=len(s), city=pc(city[0] / city[1]), quarters=q, ratio=round(q[3] / q[0], 2), gap=round(q[3] - q[0], 1), campus=[int(campus[c + '_ballots']), int(campus[c + '_registered']), pc(t['03D00'])], campus_lowest=min(t, key=t.get) == '03D00')
+    e = dict(name=name, n=len(s), city=pc(city[0] / city[1]), ballots=int(city[0]), registered=int(city[1]), quarters=q, ratio=round(q[3] / q[0], 2), gap=round(q[3] - q[0], 1), campus=[int(campus[c + '_ballots']), int(campus[c + '_registered']), pc(t['03D00'])], campus_lowest=min(t, key=t.get) == '03D00')
     OUT['turnout'].append(e)
     print(f"  {name}  Lincoln {e['city']}%  {e['quarters']}  highest over lowest {e['ratio']}  gap {e['gap']}  precinct 3 D {e['campus']} lowest of all: {e['campus_lowest']}")
 # Each city general election came six months after a November one: ballots in the spring for every 100 in the November before
@@ -188,7 +188,7 @@ if os.path.exists(f'{D}/turnout_by_age_2023_2024.csv'):
     for el in dict.fromkeys(r['election'] for r in R):
         q = [r for r in R if r['election'] == el]
         reg, vot = sum(int(r['registered']) for r in q), sum(int(r['voted']) for r in q)
-        OUT['age'][el] = dict(total=pc(vot / reg), rows=[dict(age=r['age'], turnout=pc(int(r['voted']) / int(r['registered'])), of_registered=pc(int(r['registered']) / reg), of_voters=pc(int(r['voted']) / vot)) for r in q if r['age'] != 'under 18'])
+        OUT['age'][el] = dict(total=pc(vot / reg), registered=reg, voted=vot, rows=[dict(age=r['age'], turnout=pc(int(r['voted']) / int(r['registered'])), of_registered=pc(int(r['registered']) / reg), of_voters=pc(int(r['voted']) / vot)) for r in q if r['age'] != 'under 18'])
         young = [r for r in q if r['age'] in ('under 18', '18 to 24', '25 to 44')]
         old = [r for r in q if r['age'] == 'over 65']
         OUT['age'][el]['counts'] = dict(under45=[sum(int(r[c]) for r in young) for c in ('voted', 'registered')], over65=[sum(int(r[c]) for r in old) for c in ('voted', 'registered')])
