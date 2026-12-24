@@ -7,6 +7,17 @@ python votes.py tables.json        every table in the paper, from the files in d
 python build_page.py tables.json   fills votes.html from those tables
 ```
 
+## What Lincoln leaves blank
+
+[blanks.html](https://starcitylincoln.org/blanks.html) counts the contests voters left blank. It is made from the same files.
+
+```
+python blanks.py blanks.json              every table in that paper
+python build_blanks_page.py blanks.json   fills blanks.html from those tables
+```
+
+For May 2023 and November 2024 a blank is an undervote as the county's report counts it. For 2022, 2025 and 2026 it is ballots cast less counted votes. Every figure was worked out a second time with separate code, starting from the county's reports.
+
 ## The files
 
 | File in `data_public/` | What it holds |
