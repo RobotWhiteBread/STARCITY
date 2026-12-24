@@ -126,6 +126,36 @@ both = [k for k in V if h[k] is not None and o[k] is not None]
 OUT['split'] = dict(n=len(both), ahead=sum(o[k] > h[k] for k in both), by=pc(mean([o[k] - h[k] for k in both])), rep_president=sum(h[k] < .5 for k in both), rep_president_osborn=sum(h[k] < .5 < o[k] for k in both))
 print('Osborn 2024 against the Democratic ticket for president', OUT['split'])
 
+# How closely the 2023 mayor's race followed party races, precinct by precinct, beside how closely party races follow each other
+PAIRS = (('Mayor 2023 and president 2024', '2023_mayor_gaylorbaird', '2023_mayor_geist', '2024_president_harris', '2024_president_trump'), ('Mayor 2023 and governor 2022', '2023_mayor_gaylorbaird', '2023_mayor_geist', '2022_governor_blood', '2022_governor_pillen'),
+         ('Senate (two-year seat) and president, same 2024 ballot', '2024_senate2_love', '2024_senate2_ricketts', '2024_president_harris', '2024_president_trump'),
+         ('House and president, same 2024 ballot', '2024_house1_blood', '2024_house1_flood', '2024_president_harris', '2024_president_trump'), ('Governor 2022 and president 2024', '2022_governor_blood', '2022_governor_pillen', '2024_president_harris', '2024_president_trump'),
+         ('Stormwater bond and president, same 2024 ballot', '2024_stormwater_for', '2024_stormwater_against', '2024_president_harris', '2024_president_trump'), ('Volleyball complex and governor, same 2026 ballot', '2026_q1_for', '2026_q1_against', '2026_governor_walz', '2026_governor_pillen'))
+OUT['beside'] = []
+print('How close two races ran, Lincoln precincts, difference in the first side\'s share')
+for name, a, b, c, d in PAIRS:
+    x = [(share(k, a, b, 40), share(k, c, d, 40)) for k in A if lincoln(k)]
+    x = [(u, v) for u, v in x if u is not None and v is not None]
+    g = [100 * abs(u - v) for u, v in x]
+    OUT['beside'].append(dict(name=name, n=len(g), within=sum(v <= 5 for v in g), gap=round(mean(g) + 1e-9, 1), signed=round(100 * mean([u - v for u, v in x]), 1), rank=round(spearman([u for u, v in x], [v for u, v in x]), 2)))
+    print(' ', OUT['beside'][-1])
+
+# Questions since 2022 that went the same way in every precinct of this table, the campus precinct included. The table leaves out one precinct with
+# fewer than 25 ballots, and the few rural precincts that cast ballots in city elections have no votes on city questions.
+OUT['everywhere'] = []
+for y, name, a, b, (yes, no) in VOTES:
+    if any(w in name for w in ('Mayor', 'President', 'Senate', 'House 1', 'Governor')):
+        continue
+    s = {k: share(k, a, b, 10) for k in V}
+    s = {k: v for k, v in s.items() if v is not None}
+    led = [k for k, v in s.items() if (v > .5 if yes > no else v < .5)]
+    rep = [k for k in s if h[k] is not None and h[k] < .5]
+    OUT['everywhere'].append(dict(year=y, name=name, passed=yes > no, n=len(s), led=len(led), rep=len(rep), rep_led=len(set(rep) & set(led))))
+print('Questions since 2022:', len(OUT['everywhere']), '; the same way in every precinct:')
+for q in OUT['everywhere']:
+    if q['led'] == q['n']:
+        print('  ', q)
+
 # The rows read on December 7, 2026 from the county's older files, which are not in the repository
 OUT['older'] = [dict(year=r['year'], name=r['vote'], result=float(r['result']), quarters=[float(r[c]) for c in ('lowest', 'second', 'third', 'highest')], home=float(r['link_home_value']), dem=float(r['link_registered_democratic'])) for r in csv.DictReader(open(f'{D}/city_votes_2011_2019_by_quarter.csv', encoding='utf-8'))]
 
@@ -139,9 +169,18 @@ for name, c in TURN:
     q = [pc(mean([s[k] for k in g])) for g in quarters(s)]
     city = [sum(num(V[k][c + x]) for k in t) for x in ('_ballots', '_registered')]
     campus = V['03D00']
-    e = dict(name=name, n=len(s), city=pc(city[0] / city[1]), quarters=q, ratio=round(q[3] / q[0], 2), gap=round(q[3] - q[0], 1), campus=[int(campus[c + '_ballots']), int(campus[c + '_registered']), pc(t['03D00'])], campus_lowest=min(t, key=t.get) == '03D00')
+    e = dict(name=name, n=len(s), city=pc(city[0] / city[1]), ballots=int(city[0]), registered=int(city[1]), quarters=q, ratio=round(q[3] / q[0], 2), gap=round(q[3] - q[0], 1), campus=[int(campus[c + '_ballots']), int(campus[c + '_registered']), pc(t['03D00'])], campus_lowest=min(t, key=t.get) == '03D00')
     OUT['turnout'].append(e)
     print(f"  {name}  Lincoln {e['city']}%  {e['quarters']}  highest over lowest {e['ratio']}  gap {e['gap']}  precinct 3 D {e['campus']} lowest of all: {e['campus_lowest']}")
+# Each city general election came six months after a November one: ballots in the spring for every 100 in the November before
+OUT['back'] = []
+print('Ballots cast in the city election for every 100 cast six months earlier, Lincoln precincts')
+for name, a, b in (('November 2022 to May 2023', '2022_ballots', '2023_ballots'), ('November 2024 to May 2025', '2024_ballots', '2025may_ballots')):
+    t = {k: num(V[k][b]) / num(V[k][a]) for k in V if lincoln(k)}
+    e = dict(name=name, n=len(t), before=int(sum(num(V[k][a]) for k in t)), after=int(sum(num(V[k][b]) for k in t)), quarters=[pc(mean([t[k] for k in g])) for g in quarters([k for k in t if k in A])], fewer=sum(v < 1 for v in t.values()), low=pc(min(t.values()), 0), high=pc(max(t.values()), 0))
+    e['per100'] = pc(e['after'] / e['before'])
+    OUT['back'].append(e)
+    print(' ', e)
 if os.path.exists(f'{D}/turnout_by_age_2023_2024.csv'):
     R = list(csv.DictReader(open(f'{D}/turnout_by_age_2023_2024.csv', encoding='utf-8')))
     OUT['age'] = {}
@@ -149,7 +188,11 @@ if os.path.exists(f'{D}/turnout_by_age_2023_2024.csv'):
     for el in dict.fromkeys(r['election'] for r in R):
         q = [r for r in R if r['election'] == el]
         reg, vot = sum(int(r['registered']) for r in q), sum(int(r['voted']) for r in q)
-        OUT['age'][el] = dict(total=pc(vot / reg), rows=[dict(age=r['age'], turnout=pc(int(r['voted']) / int(r['registered'])), of_registered=pc(int(r['registered']) / reg), of_voters=pc(int(r['voted']) / vot)) for r in q if r['age'] != 'under 18'])
+        OUT['age'][el] = dict(total=pc(vot / reg), registered=reg, voted=vot, rows=[dict(age=r['age'], turnout=pc(int(r['voted']) / int(r['registered'])), of_registered=pc(int(r['registered']) / reg), of_voters=pc(int(r['voted']) / vot)) for r in q if r['age'] != 'under 18'])
+        young = [r for r in q if r['age'] in ('under 18', '18 to 24', '25 to 44')]
+        old = [r for r in q if r['age'] == 'over 65']
+        OUT['age'][el]['counts'] = dict(under45=[sum(int(r[c]) for r in young) for c in ('voted', 'registered')], over65=[sum(int(r[c]) for r in old) for c in ('voted', 'registered')])
+        print(' ', el, 'voted and registered, under 45 and over 65', OUT['age'][el]['counts'])
         print(' ', el, 'all', OUT['age'][el]['total'], [(r['age'], r['turnout'], 'share of registered', r['of_registered'], 'share of voters', r['of_voters']) for r in OUT['age'][el]['rows']])
 
 # ---- 4. the 2025 council race: each candidate's share of all council votes cast in a precinct
